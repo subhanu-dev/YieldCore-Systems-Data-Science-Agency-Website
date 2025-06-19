@@ -1,274 +1,319 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { IoAnalyticsSharp, IoCodeSlashOutline, IoBarChartOutline, IoServerOutline, IoSpeedometerOutline } from 'react-icons/io5';
-import { HiOutlineArrowNarrowRight } from 'react-icons/hi';
+import { FiArrowRight, FiBarChart2, FiCpu, FiDatabase, FiPieChart, FiTrendingUp } from 'react-icons/fi';
+import Button from '../components/Button';
 
 const Services = () => {
+  // Animation references
+  const servicesRef = useRef(null);
+  const isServicesInView = useInView(servicesRef, { once: true, amount: 0.2 });
+  
   // Services data
   const services = [
     {
       id: 'data-strategy',
-      title: 'Data Strategy & Consulting',
-      description: 'Develop a comprehensive data roadmap aligned with your business objectives.',
-      icon: <IoAnalyticsSharp className="h-12 w-12" />,
-      benefits: [
-        'Identify untapped data opportunities',
-        'Align data initiatives with business goals',
-        'Create governance frameworks and best practices',
-        'Modernize data architecture'
+      icon: <FiBarChart2 className="w-8 h-8" />,
+      title: "Data Strategy & Consulting",
+      description: "Building comprehensive data roadmaps aligned with your business objectives to maximize the value of your data assets.",
+      features: [
+        "Data maturity assessments",
+        "Data governance frameworks",
+        "Technology stack evaluation",
+        "Data integration strategies",
+        "ROI analysis for data initiatives"
       ],
-      process: [
-        'Discovery workshop',
-        'Current state assessment',
-        'Future state architecture design',
-        'Implementation roadmap',
-        'Value realization framework'
-      ],
-      caseStudyId: 'fintech-data-strategy'
+      color: "from-blue-500 to-cyan-400",
+      image: "https://dummyimage.com/720x480/083675/ffffff&text=Data+Strategy"
     },
     {
       id: 'machine-learning',
-      title: 'Machine Learning Model Development',
-      description: 'Custom AI solutions trained on your specific business data to solve complex problems.',
-      icon: <IoCodeSlashOutline className="h-12 w-12" />,
-      benefits: [
-        'Predictive analytics for business forecasting',
-        'Computer vision for image/video analysis',
-        'Natural language processing for text data',
-        'Anomaly detection for fraud prevention',
-        'Recommendation engines for personalization'
+      icon: <FiCpu className="w-8 h-8" />,
+      title: "Machine Learning Model Development",
+      description: "Creating custom AI solutions trained on your specific business data to solve complex problems and automate decision-making.",
+      features: [
+        "Predictive analytics models", 
+        "Natural language processing",
+        "Computer vision solutions", 
+        "Recommendation engines",
+        "Anomaly detection systems"
       ],
-      process: [
-        'Problem definition',
-        'Data collection and preparation',
-        'Algorithm selection and model development',
-        'Training and validation',
-        'Deployment and integration',
-        'Ongoing monitoring and refinement'
-      ],
-      caseStudyId: 'retail-recommendation-engine'
+      color: "from-violet-500 to-purple-500",
+      image: "https://dummyimage.com/720x480/083675/ffffff&text=Machine+Learning"
     },
     {
       id: 'business-intelligence',
-      title: 'Business Intelligence Dashboards',
-      description: 'Transform raw data into actionable insights through interactive dashboards and visualizations.',
-      icon: <IoBarChartOutline className="h-12 w-12" />,
-      benefits: [
-        'Real-time business performance monitoring',
-        'Self-service analytics for all stakeholders',
-        'Interactive data exploration',
-        'Automated reporting and alerts',
-        'Mobile-ready insights'
+      icon: <FiPieChart className="w-8 h-8" />,
+      title: "Business Intelligence Dashboards",
+      description: "Transforming raw data into actionable insights through interactive dashboards and visualizations that drive better decisions.",
+      features: [
+        "Interactive data visualizations",
+        "Real-time KPI tracking",
+        "Custom dashboard development",
+        "Data storytelling",
+        "Executive reporting systems"
       ],
-      process: [
-        'Requirements gathering',
-        'Data source integration',
-        'Dashboard design and development',
-        'Testing and validation',
-        'User training and adoption'
-      ],
-      caseStudyId: 'healthcare-analytics-dashboard'
+      color: "from-amber-500 to-orange-400",
+      image: "https://dummyimage.com/720x480/083675/ffffff&text=Business+Intelligence"
     },
     {
       id: 'big-data',
-      title: 'Big Data Solutions',
-      description: 'Harness the power of large-scale data processing and analytics for actionable insights.',
-      icon: <IoServerOutline className="h-12 w-12" />,
-      benefits: [
-        'Scale to handle petabytes of structured and unstructured data',
-        'Batch and streaming data processing',
-        'Data lake and warehouse implementation',
-        'Integration of disparate data sources',
-        'Cost-effective cloud-based solutions'
+      icon: <FiDatabase className="w-8 h-8" />,
+      title: "Big Data Solutions",
+      description: "Harnessing the power of large-scale data processing to extract valuable insights from massive and complex datasets.",
+      features: [
+        "Distributed computing architectures",
+        "Data lake implementation",
+        "Stream processing systems",
+        "Scalable ETL pipelines",
+        "Cloud-based data platforms"
       ],
-      process: [
-        'Architecture design',
-        'Infrastructure setup',
-        'ETL pipeline development',
-        'Data modeling and optimization',
-        'Analytics integration',
-        'Performance tuning'
-      ],
-      caseStudyId: 'telecom-big-data'
+      color: "from-emerald-500 to-green-400",
+      image: "https://dummyimage.com/720x480/083675/ffffff&text=Big+Data"
     },
     {
       id: 'ai-automation',
-      title: 'AI Automation Solutions',
-      description: 'Streamline operations and reduce manual effort through intelligent process automation.',
-      icon: <IoSpeedometerOutline className="h-12 w-12" />,
-      benefits: [
-        'Reduce operational costs',
-        'Minimize human error',
-        'Accelerate business processes',
-        'Free up resources for strategic work',
-        'Scale operations efficiently'
+      icon: <FiTrendingUp className="w-8 h-8" />,
+      title: "AI Automation Solutions",
+      description: "Leveraging artificial intelligence to automate repetitive tasks, optimize workflows, and increase operational efficiency.",
+      features: [
+        "Intelligent process automation",
+        "Document processing with AI",
+        "Conversational AI assistants",
+        "Automated decision systems",
+        "Robotic process automation"
       ],
-      process: [
-        'Process analysis and opportunity identification',
-        'Solution architecture',
-        'AI/ML component development',
-        'Workflow automation implementation',
-        'Integration with existing systems',
-        'Continuous improvement cycle'
-      ],
-      caseStudyId: 'finance-automation'
+      color: "from-rose-500 to-pink-500",
+      image: "https://dummyimage.com/720x480/083675/ffffff&text=AI+Automation"
+    }
+  ];
+
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.3,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+      }
+    }
+  };
+
+  // Define process steps separately to avoid syntax issues in JSX
+  const processSteps = [
+    { 
+      title: "Discovery & Planning", 
+      description: "We start by understanding your business goals and data environment to define clear objectives and success metrics.",
+      icon: "🔍"
+    },
+    { 
+      title: "Data Acquisition & Integration", 
+      description: "We collect, clean, and integrate data from various sources to create a unified foundation for analysis.",
+      icon: "📊"
+    },
+    { 
+      title: "Model Development & Testing", 
+      description: "Our experts develop and rigorously test custom algorithms and models tailored to your specific needs.",
+      icon: "⚙️"
+    },
+    { 
+      title: "Deployment & Integration", 
+      description: "We implement solutions into your existing infrastructure with minimal disruption to your operations.",
+      icon: "🚀"
+    },
+    { 
+      title: "Monitoring & Optimization", 
+      description: "We continuously monitor performance and refine models to ensure long-term success and ROI.",
+      icon: "📈"
     }
   ];
 
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-primary-900 to-primary-700 text-white">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="mb-6 font-bold text-white">Our Services</h1>
-            <p className="text-xl text-primary-100">
-              End-to-end data science solutions customized for your unique business challenges.
-            </p>
-          </div>
+      <section className="pt-32 pb-20 bg-gradient-to-br from-primary-900 to-primary-700 text-white relative overflow-hidden">
+        {/* Background elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary-600 rounded-full opacity-20 blur-3xl"></div>
+          <div className="absolute -bottom-48 -left-48 w-96 h-96 bg-primary-500 rounded-full opacity-20 blur-3xl"></div>
+          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://dummyimage.com/1920x600/000000/ffffff&text=+')] opacity-10 mix-blend-overlay"></div>
         </div>
-      </section>
-
-      {/* Services Overview */}
-      <section className="py-16 bg-white">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.slice(0, 3).map((service, index) => (
-              <motion.div 
-                key={service.id}
-                className="text-center p-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <div className="text-primary-600 flex justify-center mb-4">
-                  {service.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                <p className="text-secondary-600">{service.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Individual Service Sections */}
-      {services.map((service, index) => (
-        <section 
-          id={service.id} 
-          key={service.id} 
-          className={`section ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
-        >
-          <div className="container-custom">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className={index % 2 === 1 ? 'order-2 lg:order-1' : ''}
-              >
-                <h2 className="text-3xl font-bold mb-6">{service.title}</h2>
-                <p className="text-lg text-secondary-600 mb-8">{service.description}</p>
-                
-                <h3 className="text-xl font-semibold mb-4 text-primary-700">Key Benefits</h3>
-                <ul className="space-y-3 mb-8">
-                  {service.benefits.map((benefit, i) => (
-                    <li key={i} className="flex items-start">
-                      <span className="mr-2 text-primary-600 mt-1">•</span>
-                      <span className="text-secondary-600">{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-                
-                <h3 className="text-xl font-semibold mb-4 text-primary-700">Our Approach</h3>
-                <ol className="space-y-3 mb-8">
-                  {service.process.map((step, i) => (
-                    <li key={i} className="flex items-start">
-                      <span className="mr-2 font-semibold">{i + 1}.</span>
-                      <span className="text-secondary-600">{step}</span>
-                    </li>
-                  ))}
-                </ol>
-                
-                <Link to={`/case-studies/${service.caseStudyId}`} className="btn btn-primary inline-flex items-center">
-                  See this in action <HiOutlineArrowNarrowRight className="ml-2" />
-                </Link>
-              </motion.div>
-              
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className={index % 2 === 1 ? 'order-1 lg:order-2' : ''}
-              >
-                <img 
-                  src={`https://via.placeholder.com/600x400?text=${service.title.replace(/\s/g, '+')}`}
-                  alt={service.title} 
-                  className="rounded-lg shadow-xl w-full"
-                />
-              </motion.div>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      {/* Technologies Section */}
-      <section className="section bg-gray-50">
-        <div className="container-custom">
+        
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-3xl mx-auto text-center"
           >
-            <h2 className="section-title">Technologies We Use</h2>
-            <p className="section-subtitle">
-              We leverage the latest tools and frameworks to deliver scalable, enterprise-grade solutions.
+            <h1 className="mb-6 font-bold text-white leading-tight">Our Services</h1>
+            <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+              Comprehensive data science solutions designed to transform your business with cutting-edge technology and expert insights.
             </p>
           </motion.div>
-
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-            {['Python', 'TensorFlow', 'PyTorch', 'AWS', 'Azure', 'GCP', 'Spark', 'Hadoop', 'Kubernetes', 'Docker', 'Tableau', 'Power BI'].map((tech, index) => (
-              <motion.div
-                key={tech}
-                className="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
+        </div>
+        
+        {/* Wave decoration */}
+        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none transform rotate-180">
+          <svg className="relative w-full h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-white"></path>
+          </svg>
+        </div>
+      </section>
+      
+      {/* Services Overview */}
+      <section className="py-20 bg-white" id="services">
+        <div className="container-custom">
+          <motion.div 
+            ref={servicesRef}
+            variants={containerVariants}
+            initial="hidden"
+            animate={isServicesInView ? "visible" : "hidden"}
+            className="space-y-32"
+          >
+            {services.map((service, index) => (
+              <motion.div 
+                key={service.id} 
+                id={service.id} 
+                variants={itemVariants} 
+                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-16 items-center`}
               >
-                <img 
-                  src={`https://via.placeholder.com/60x60?text=${tech}`} 
-                  alt={tech} 
-                  className="h-12 w-12 mb-4"
-                />
-                <span className="text-secondary-800 font-medium">{tech}</span>
+                {/* Service image */}
+                <div className="lg:w-1/2 relative">
+                  <div className={`absolute -top-10 -left-10 w-24 h-24 rounded-xl bg-gradient-to-r ${service.color} opacity-20`}></div>
+                  <div className={`absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-r ${service.color} opacity-10`}></div>
+                  <img 
+                    src={service.image} 
+                    alt={service.title} 
+                    className="w-full h-auto rounded-xl shadow-xl relative z-10"
+                  />
+                </div>
+                
+                {/* Service content */}
+                <div className="lg:w-1/2">
+                  <div className={`inline-flex items-center justify-center p-4 rounded-lg bg-gradient-to-r ${service.color} text-white mb-6`}>
+                    {service.icon}
+                  </div>
+                  <h2 className="text-3xl font-bold mb-4">{service.title}</h2>
+                  <p className="text-lg text-secondary-600 mb-6">{service.description}</p>
+                  
+                  <h3 className="text-xl font-semibold mb-3">Key Features</h3>
+                  <ul className="space-y-2 mb-8">
+                    {service.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center">
+                        <div className={`h-2 w-2 rounded-full bg-gradient-to-r ${service.color} mr-3`}></div>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <Button to={`/contact?service=${service.id}`} variant="outline" className="group">
+                    Learn more about this service
+                    <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+      
+      {/* Process Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="section-title">Our Data Science Process</h2>
+              <p className="section-subtitle">
+                We follow a systematic approach to solving complex data problems, ensuring reliable 
+                and valuable insights for your business.
+              </p>
+            </motion.div>
+          </div>
+          
+          <div className="relative">
+            {/* Timeline line */}
+            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary-100"></div>
+            
+            {/* Timeline items */}
+            {processSteps.map((step, index) => (
+              <motion.div 
+                key={index}
+                className={`flex items-center mb-16 last:mb-0 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                {/* Step content */}
+                <div className={`md:w-5/12 ${index % 2 === 0 ? 'md:text-right md:pr-16' : 'md:text-left md:pl-16'}`}>
+                  <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
+                  <p className="text-secondary-600">{step.description}</p>
+                </div>
+                
+                {/* Center icon */}
+                <div className="hidden md:flex w-2/12 justify-center">
+                  <div className="bg-primary-600 w-12 h-12 rounded-full flex items-center justify-center text-white text-xl shadow-lg">
+                    <span>{step.icon}</span>
+                  </div>
+                </div>
+                
+                {/* Right space for even items, left space for odd items */}
+                <div className="md:w-5/12"></div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-
+      
       {/* CTA Section */}
-      <section className="py-20 bg-primary-800 text-white">
+      <section className="py-20 bg-white">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
-              Ready to leverage your data for business growth?
-            </h2>
-            <p className="text-lg text-primary-100 mb-10">
-              Let's discuss how our data science expertise can help solve your unique business challenges.
-            </p>
-            <Link 
-              to="/contact" 
-              className="btn bg-white text-primary-700 hover:bg-primary-50 btn-lg"
-            >
-              Schedule a Free Consultation
-            </Link>
+          <div className="bg-gradient-to-br from-primary-800 to-primary-900 text-white rounded-2xl p-8 md:p-12 lg:p-16 relative overflow-hidden">
+            {/* Background elements */}
+            <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full opacity-10 blur-3xl"></div>
+              <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary-600 rounded-full opacity-20 blur-3xl"></div>
+            </div>
+            
+            <div className="relative z-10 max-w-3xl mx-auto text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Ready to Transform Your Data?</h2>
+                <p className="text-lg text-primary-100 mb-10">
+                  Schedule a free consultation with our data science experts to explore how
+                  our services can drive innovation and growth for your business.
+                </p>
+                <Button 
+                  to="/contact" 
+                  variant="primary"
+                  size="lg"
+                  className="bg-white text-primary-700 hover:bg-primary-50"
+                >
+                  Schedule a Consultation
+                </Button>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>

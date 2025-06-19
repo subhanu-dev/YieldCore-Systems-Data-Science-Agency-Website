@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './index.css';
-import './global.css'; // Add this import for fallback styles
+import './animations.css';  // Import the animations CSS file
 import 'aos/dist/aos.css';
 import AOS from 'aos';
 
