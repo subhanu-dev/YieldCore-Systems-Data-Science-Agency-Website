@@ -5,50 +5,15 @@ import Button from '../components/Button';
 import ServiceCard from '../components/ServiceCard';
 import Testimonial from '../components/Testimonial';
 import BlogCard from '../components/BlogCard';
-import { 
-  FiChevronRight, 
-  FiArrowRight, 
-  FiBarChart2, 
-  FiCpu, 
-  FiDatabase, 
-  FiPieChart, 
-  FiTrendingUp 
+import {
+  FiChevronRight,
+  FiArrowRight,
+  FiBarChart2,
+  FiCpu,
+  FiDatabase,
+  FiPieChart,
+  FiTrendingUp
 } from 'react-icons/fi';
-
-// Hero Text Animation Component
-const AnimatedText = () => {
-  const [index, setIndex] = useState(0);
-  const phrases = [
-    "Predictive Analytics",
-    "Machine Learning",
-    "Data Visualization",
-    "Business Intelligence"
-  ];
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setIndex(prevIndex => (prevIndex + 1) % phrases.length);
-    }, 3000);
-    return () => clearInterval(intervalId);
-  }, []);
-
-  return (
-    <div className="relative h-[60px] md:h-[70px] overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={index}
-          className="absolute left-0 text-cta font-bold"
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -50, opacity: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          {phrases[index]}
-        </motion.span>
-      </AnimatePresence>
-    </div>
-  );
-};
 
 const Home = () => {
   // Animation references
@@ -57,18 +22,18 @@ const Home = () => {
   const statsRef = useRef(null);
   const isServicesInView = useInView(servicesRef, { once: false, amount: 0.2 });
   const isStatsInView = useInView(statsRef, { once: false, amount: 0.5 });
-  
+
   // Scroll progress for parallax effects
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"]
   });
-  
+
   // Scroll transformations
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.1]);
   const heroY = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
-  
+
   // Client logos
   const clientLogos = [
     { name: 'Microsoft', image: 'https://dummyimage.com/150x50/003fff/ffffff&text=Microsoft' },
@@ -147,33 +112,33 @@ const Home = () => {
   // Counter animation component
   const Counter = ({ value, symbol, isInView }) => {
     const [count, setCount] = useState(0);
-    
+
     useEffect(() => {
       if (!isInView) return;
-      
+
       let start = 0;
       const duration = 2000; // 2 seconds
       const end = Math.floor(value);
-      
+
       // Animation speed will vary based on the target value
       const incrementTime = Math.floor(duration / end);
-      
+
       let timer;
-      
+
       const updateCount = () => {
         start += 1;
         setCount(start);
-        
+
         if (start < end) {
           timer = setTimeout(updateCount, incrementTime);
         }
       };
-      
+
       timer = setTimeout(updateCount, incrementTime);
-      
+
       return () => clearTimeout(timer);
     }, [value, isInView]);
-    
+
     return (
       <span>{count}{symbol}</span>
     );
@@ -190,77 +155,77 @@ const Home = () => {
             <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
-                  <path d="M 50 0 L 0 0 0 50" fill="none" stroke="white" strokeWidth="0.5" opacity="0.3"/>
+                  <path d="M 50 0 L 0 0 0 50" fill="none" stroke="white" strokeWidth="0.5" opacity="0.3" />
                 </pattern>
               </defs>
               <rect width="100%" height="100%" fill="url(#grid)" />
             </svg>
           </div>
-          
+
           {/* Animated gradient orbs */}
-          <motion.div 
+          <motion.div
             className="absolute top-1/4 right-1/4 w-96 h-96 bg-accent rounded-full opacity-10 blur-[100px]"
-            animate={{ 
+            animate={{
               x: [0, 30, 0],
               y: [0, -20, 0],
             }}
-            transition={{ 
+            transition={{
               duration: 15,
               repeat: Infinity,
               ease: "easeInOut"
             }}
           />
-          <motion.div 
+          <motion.div
             className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-cta rounded-full opacity-10 blur-[80px]"
-            animate={{ 
+            animate={{
               x: [0, -20, 0],
               y: [0, 30, 0],
             }}
-            transition={{ 
+            transition={{
               duration: 20,
               repeat: Infinity,
-              ease: "easeInOut", 
+              ease: "easeInOut",
               delay: 2
             }}
           />
         </div>
-        
+
         <div className="container-custom relative z-10">
           <div className="flex flex-col lg:flex-row items-center">
-            <motion.div 
+            <motion.div
               className="lg:w-1/2 mb-12 lg:mb-0 text-background"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <motion.h1 
+              <motion.h1
                 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-background"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
                 Transform Your Business with Advanced<br />
-                <AnimatedText />
+                {/* <AnimatedText /> */}
               </motion.h1>
-              
-              <motion.p 
+
+              <motion.p
                 className="text-xl text-subtext mb-8 max-w-lg"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
-                We build cutting-edge data science solutions that help enterprises extract valuable insights 
+                We build cutting-edge data science solutions that help enterprises extract valuable insights
                 and drive strategic decisions in today's data-driven world.
               </motion.p>
-              
-              <motion.div 
+
+              <motion.div
                 className="flex flex-wrap gap-4"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
-                <Button 
-                  to="/services" 
+                <Button
+                  to="/services"
                   variant="primary"
                   size="lg"
                   className="bg-cta text-background hover:bg-accent shadow-lg shadow-accent/20 group"
@@ -274,8 +239,8 @@ const Home = () => {
                     <FiArrowRight />
                   </motion.span>
                 </Button>
-                
-                <Button 
+
+                <Button
                   to="/contact"
                   variant="outline"
                   size="lg"
@@ -285,10 +250,10 @@ const Home = () => {
                 </Button>
               </motion.div>
             </motion.div>
-            
+
             <div className="lg:w-1/2 relative">
               {/* Data visualization dashboard with updated colors */}
-              <motion.div 
+              <motion.div
                 className="relative z-10 rounded-2xl overflow-hidden shadow-2xl"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -296,24 +261,24 @@ const Home = () => {
               >
                 <div className="relative">
                   {/* Decorative elements */}
-                  <motion.div 
+                  <motion.div
                     className="absolute -top-6 -left-6 w-20 h-20 bg-primary-300 rounded-lg opacity-30"
-                    animate={{ 
+                    animate={{
                       opacity: [0.3, 0.6, 0.3],
                       rotate: [0, 5, 0],
                       scale: [1, 1.05, 1]
                     }}
                     transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                   />
-                  <motion.div 
+                  <motion.div
                     className="absolute -bottom-8 -right-8 w-32 h-32 bg-primary-400 rounded-full opacity-30"
-                    animate={{ 
+                    animate={{
                       opacity: [0.3, 0.5, 0.3],
                       scale: [1, 1.1, 1]
                     }}
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                   />
-                  
+
                   <div className="bg-card p-8 rounded-2xl shadow-lg relative">
                     <div className="grid grid-cols-3 gap-4 mb-6">
                       {/* Sales Data with updated colors */}
@@ -325,7 +290,7 @@ const Home = () => {
                               className="bg-cta w-4 mx-1 rounded-t-sm"
                               initial={{ height: 0 }}
                               animate={{ height: `${height}%` }}
-                              transition={{ 
+                              transition={{
                                 duration: 1.2,
                                 delay: i * 0.1,
                                 ease: "easeOut"
@@ -335,7 +300,7 @@ const Home = () => {
                         </div>
                         <div className="mt-2 text-center text-background font-medium text-xs">Sales Data</div>
                       </div>
-                      
+
                       {/* User Growth with updated colors */}
                       <div>
                         <div className="h-32 rounded-md overflow-hidden bg-primary/50 relative p-2">
@@ -364,7 +329,7 @@ const Home = () => {
                         </div>
                         <div className="mt-2 text-center text-background font-medium text-xs">User Growth</div>
                       </div>
-                      
+
                       {/* Market Share with updated colors */}
                       <div>
                         <div className="h-32 rounded-md overflow-hidden bg-primary/50 flex items-center justify-center">
@@ -401,7 +366,7 @@ const Home = () => {
                         <div className="mt-2 text-center text-background font-medium text-xs">Market Share</div>
                       </div>
                     </div>
-                    
+
                     <div className="flex items-center justify-between text-background text-sm">
                       <div className="flex items-center">
                         <div className="w-3 h-3 rounded-full bg-cta mr-2"></div>
@@ -411,7 +376,7 @@ const Home = () => {
                         <div className="w-3 h-3 rounded-full bg-accent mr-2"></div>
                         <span>Q4 Projections</span>
                       </div>
-                      <motion.div 
+                      <motion.div
                         className="px-3 py-1 bg-white/10 rounded-full text-xs"
                         animate={{ opacity: [0.7, 1, 0.7] }}
                         transition={{ duration: 2, repeat: Infinity }}
@@ -425,15 +390,15 @@ const Home = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Scroll indicator */}
-        <motion.div 
+        <motion.div
           className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
           <div className="w-8 h-14 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
-            <motion.div 
+            <motion.div
               className="w-1.5 h-3 bg-white rounded-full"
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
@@ -445,7 +410,7 @@ const Home = () => {
       {/* Client Logos Section with infinite marquee animation */}
       <section className="py-16 bg-gray-50 relative overflow-hidden">
         <div className="container-custom">
-          <motion.h3 
+          <motion.h3
             className="text-center text-secondary-600 mb-12 font-medium"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -454,7 +419,7 @@ const Home = () => {
           >
             Trusted by leading companies worldwide
           </motion.h3>
-          
+
           {/* Infinite logo marquee */}
           <div className="overflow-hidden relative">
             <motion.div
@@ -473,9 +438,9 @@ const Home = () => {
               {/* Double the logos to create seamless loop */}
               {[...clientLogos, ...clientLogos].map((client, index) => (
                 <div key={`${client.name}-${index}`} className="flex-shrink-0">
-                  <img 
-                    src={client.image} 
-                    alt={client.name} 
+                  <img
+                    src={client.image}
+                    alt={client.name}
                     className="h-10 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 hover:scale-110"
                   />
                 </div>
@@ -483,7 +448,7 @@ const Home = () => {
             </motion.div>
           </div>
         </div>
-        
+
         {/* Background elements */}
         <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
         <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
@@ -500,17 +465,17 @@ const Home = () => {
           >
             <h2 className="section-title">Our Services</h2>
             <p className="section-subtitle">
-              We deliver end-to-end data science solutions to help organizations 
+              We deliver end-to-end data science solutions to help organizations
               unlock the full potential of their data.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
             {services.map((service, index) => (
-              <ServiceCard 
-                key={service.id} 
-                service={service} 
-                index={index} 
+              <ServiceCard
+                key={service.id}
+                service={service}
+                index={index}
                 isInView={isServicesInView}
               />
             ))}
@@ -529,7 +494,7 @@ const Home = () => {
             </motion.div>
           </div>
         </div>
-        
+
         {/* Background elements */}
         <div className="absolute top-1/4 left-0 h-64 w-64 rounded-full bg-primary-100 opacity-20 blur-3xl"></div>
         <div className="absolute bottom-1/4 right-0 h-64 w-64 rounded-full bg-primary-100 opacity-20 blur-3xl"></div>
@@ -540,7 +505,7 @@ const Home = () => {
         <div className="container-custom">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 className="text-center"
                 initial={{ opacity: 0, y: 20 }}
@@ -570,40 +535,40 @@ const Home = () => {
             <rect id="rect" x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)"></rect>
           </svg>
         </div>
-        
+
         {/* Animated patterns */}
         <div className="absolute inset-0 overflow-hidden">
-          <motion.div 
+          <motion.div
             className="absolute -top-40 -right-40 w-80 h-80 bg-primary-600 rounded-full opacity-20 blur-3xl"
-            animate={{ 
-              x: [0, -30, 0], 
+            animate={{
+              x: [0, -30, 0],
               y: [0, 30, 0],
               scale: [1, 1.1, 1]
             }}
             transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
           ></motion.div>
-          <motion.div 
+          <motion.div
             className="absolute top-1/2 left-0 w-64 h-64 bg-white rounded-full opacity-5 blur-3xl"
-            animate={{ 
-              x: [0, 30, 0], 
+            animate={{
+              x: [0, 30, 0],
               y: [0, -30, 0],
               scale: [1, 1.2, 1]
             }}
             transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           ></motion.div>
-          <motion.div 
+          <motion.div
             className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary-500 rounded-full opacity-10 blur-3xl"
-            animate={{ 
-              scale: [1, 1.2, 1], 
-              rotate: [0, 45, 0] 
+            animate={{
+              scale: [1, 1.2, 1],
+              rotate: [0, 45, 0]
             }}
             transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 5 }}
           ></motion.div>
         </div>
-        
+
         <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <motion.h2 
+            <motion.h2
               className="text-3xl md:text-5xl font-bold mb-6 text-white"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -612,26 +577,26 @@ const Home = () => {
             >
               Ready to unleash the power of your data?
             </motion.h2>
-            
-            <motion.p 
+
+            <motion.p
               className="text-lg md:text-xl text-primary-100 mb-10"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Get in touch with our team of data scientists and AI experts to discover 
+              Get in touch with our team of data scientists and AI experts to discover
               how we can help your business grow with data-driven insights.
             </motion.p>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <Button 
-                to="/contact" 
+              <Button
+                to="/contact"
                 variant="primary"
                 size="lg"
                 className="bg-white text-primary-700 hover:bg-primary-50 group"
@@ -661,15 +626,15 @@ const Home = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-16">
             {testimonials.map((testimonial, index) => (
-              <Testimonial 
-                key={testimonial.id} 
-                testimonial={testimonial} 
-                index={index} 
+              <Testimonial
+                key={testimonial.id}
+                testimonial={testimonial}
+                index={index}
               />
             ))}
           </div>
         </div>
-        
+
         {/* Background elements */}
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
@@ -678,7 +643,7 @@ const Home = () => {
       {/* Contact CTA with glass card effect */}
       <section className="section bg-gray-50">
         <div className="container-custom">
-          <motion.div 
+          <motion.div
             className="glass-card p-8 md:p-12 lg:p-16 relative overflow-hidden"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -687,6 +652,41 @@ const Home = () => {
           >
             {/* Background design elements */}
             <div className="absolute -top-16 -right-16 w-32 h-32 bg-primary-500 rounded-full opacity-10"></div>
+            <div className="absolute -bottom-16 -left-16 w-32 h-32 bg-primary-500 rounded-full opacity-10"></div>
+
+            <div className="flex flex-col lg:flex-row items-center justify-between relative z-10">
+              <div className="lg:w-2/3 mb-8 lg:mb-0">
+                <h3 className="text-2xl md:text-3xl font-bold mb-4 gradient-text">
+                  Transform your business with data-driven insights
+                </h3>
+                <p className="text-lg text-secondary-600">
+                  Schedule a free consultation with our data science experts to explore how
+                  we can help you achieve your business goals.
+                </p>
+              </div>
+              <Button
+                to="/contact"
+                variant="primary"
+                size="lg"
+                className="group"
+              >
+                Contact Us Today
+                <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Home;
+viewport = {{ once: true }}
+transition = {{ duration: 0.8 }}
+          >
+  {/* Background design elements */ }
+  < div className = "absolute -top-16 -right-16 w-32 h-32 bg-primary-500 rounded-full opacity-10" ></div >
             <div className="absolute -bottom-16 -left-16 w-32 h-32 bg-primary-500 rounded-full opacity-10"></div>
             
             <div className="flex flex-col lg:flex-row items-center justify-between relative z-10">
@@ -709,12 +709,11 @@ const Home = () => {
                 <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
-          </motion.div>
-        </div>
-      </section>
+          </motion.div >
+        </div >
+      </section >
     </>
   );
 };
 
 export default Home;
-             

@@ -36,32 +36,40 @@ const Footer = () => {
               </a>
             </div>
           </div>
-          
+
           {/* Quick Links */}
           <div>
             <h3 className="font-semibold text-lg mb-4 text-background">Company</h3>
             <ul className="space-y-3">
-              {['About', 'Team', 'Careers', 'Contact'].map((item) => (
+              {['About', 'Careers', 'Contact'].map((item) => (
                 <li key={item}>
-                  <Link 
-                    to={`/${item.toLowerCase()}`} 
+                  <Link
+                    to={`/${item.toLowerCase()}`}
                     className="text-subtext hover:text-cta transition-colors"
                   >
                     {item}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/about#team"
+                  className="text-subtext hover:text-cta transition-colors"
+                >
+                  Team
+                </Link>
+              </li>
             </ul>
           </div>
-          
+
           {/* Services */}
           <div>
             <h3 className="font-semibold text-lg mb-4 text-background">Services</h3>
             <ul className="space-y-3">
               {['Data Strategy', 'Machine Learning', 'Business Intelligence', 'Big Data Solutions', 'AI Automation'].map((item) => (
                 <li key={item}>
-                  <Link 
-                    to={`/services#${item.toLowerCase().replace(/\s+/g, '-')}`} 
+                  <Link
+                    to={`/services#${item.toLowerCase().replace(/\s+/g, '-')}`}
                     className="text-subtext hover:text-cta transition-colors"
                   >
                     {item}
@@ -70,7 +78,7 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          
+
           {/* Contact */}
           <div>
             <h3 className="font-semibold text-lg mb-4 text-background">Contact</h3>
@@ -94,7 +102,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        
+
         <div className="border-t border-card/30 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-subtext text-sm mb-4 md:mb-0">
             &copy; {new Date().getFullYear()} Yieldcore Systems. All rights reserved.

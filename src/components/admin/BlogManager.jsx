@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { v4 as uuidv4 } from '../../utils/uuid';
-import { getAllBlogs, saveBlog, deleteBlog } from '../../utils/blogUtils';
+import { getAllBlogs, saveBlog, deleteBlog, getBlog } from '../../services/blogService';
+import { useParams, useNavigate } from 'react-router-dom';
 
 const BlogManager = () => {
   const [blogs, setBlogs] = useState([]);
@@ -14,23 +15,48 @@ const BlogManager = () => {
       role: '',
     }
   });
-  const [editingId, setEditingId] = useState(null);
-  
+  const { id: editingId } = useParams();
+  const navigate = useNavigate();
+
   useEffect(() => {
     // Load all blogs when component mounts
     loadBlogs();
-  }, []);
-  
-  const loadBlogs = () => {
-    const allBlogs = getAllBlogs();
+    if (editingId) {
+      loadBlogForEdit(editingId);
+    }
+  }, [editingId]);
+
+  const loadBlogs = async () => {
+    const allBlogs = await getAllBlogs();
     // Only show blogs created by admin (those in localStorage)
     const adminBlogs = JSON.parse(localStorage.getItem('blogs') || '[]');
     setBlogs(adminBlogs);
   };
-  
+
+  const loadBlogForEdit = async (id) => {
+    try {
+      const blog = await getBlog(id);
+      if (blog) {
+        setFormData({
+          title: blog.title,
+          excerpt: blog.excerpt,
+          category: blog.category,
+          content: blog.content.find(c => c.type === 'paragraph')?.content || '',
+          author: {
+            name: blog.author.name,
+            role: blog.author.role,
+          }
+        });
+      }
+    } catch (error) {
+      console.error("Failed to load blog for editing:", error);
+      navigate('/admin/dashboard');
+    }
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    
+
     if (name.startsWith('author.')) {
       const authorField = name.split('.')[1];
       setFormData({
@@ -47,10 +73,10 @@ const BlogManager = () => {
       });
     }
   };
-  
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     const blogToSave = {
       ...formData,
       id: editingId || uuidv4(),
@@ -64,10 +90,10 @@ const BlogManager = () => {
         }
       ]
     };
-    
+
     // Save blog
     saveBlog(blogToSave);
-    
+
     // Reset form
     setFormData({
       title: '',
@@ -80,40 +106,30 @@ const BlogManager = () => {
       }
     });
     setEditingId(null);
-    
-    // Reload blogs
+
+    // Reload blogs and navigate
     loadBlogs();
+    navigate('/admin/dashboard');
   };
-  
+
   const handleEdit = (blog) => {
-    // Prepare blog data for editing form
-    setFormData({
-      title: blog.title,
-      excerpt: blog.excerpt,
-      category: blog.category,
-      content: blog.content[0]?.content || '',
-      author: {
-        name: blog.author.name,
-        role: blog.author.role,
-      }
-    });
-    setEditingId(blog.id);
+    navigate(`/admin/edit-blog/${blog.id}`);
   };
-  
+
   const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this blog post?')) {
       deleteBlog(id);
       loadBlogs();
     }
   };
-  
+
   return (
     <div className="container mx-auto p-4">
       <div className="bg-white rounded-lg shadow-md p-6 mb-8">
         <h2 className="text-2xl font-bold mb-4 text-primary">
           {editingId ? 'Edit Blog Post' : 'Create New Blog Post'}
         </h2>
-        
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
@@ -126,7 +142,7 @@ const BlogManager = () => {
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
             <select
@@ -145,7 +161,7 @@ const BlogManager = () => {
               <option value="Strategy">Strategy</option>
             </select>
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Excerpt</label>
             <textarea
@@ -157,7 +173,7 @@ const BlogManager = () => {
               required
             ></textarea>
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Content</label>
             <textarea
@@ -169,7 +185,7 @@ const BlogManager = () => {
               required
             ></textarea>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Author Name</label>
@@ -182,7 +198,7 @@ const BlogManager = () => {
                 required
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Author Role</label>
               <input
@@ -195,7 +211,7 @@ const BlogManager = () => {
               />
             </div>
           </div>
-          
+
           <div className="pt-2">
             <button
               type="submit"
@@ -203,7 +219,7 @@ const BlogManager = () => {
             >
               {editingId ? 'Update Blog Post' : 'Create Blog Post'}
             </button>
-            
+
             {editingId && (
               <button
                 type="button"
@@ -228,10 +244,10 @@ const BlogManager = () => {
           </div>
         </form>
       </div>
-      
+
       <div className="bg-white rounded-lg shadow-md p-6">
         <h2 className="text-2xl font-bold mb-4 text-primary">Your Blog Posts</h2>
-        
+
         {blogs.length === 0 ? (
           <p className="text-gray-500 italic">No blog posts yet. Create your first one!</p>
         ) : (

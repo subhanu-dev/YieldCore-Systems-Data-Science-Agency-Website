@@ -11,7 +11,7 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  
+
   const [formStatus, setFormStatus] = useState({
     submitted: false,
     success: false
@@ -52,7 +52,7 @@ const Contact = () => {
       city: 'San Francisco',
       address: '525 Market St, Suite 1000, San Francisco, CA 94105',
       phone: '+1 (415) 555-1234',
-      email: 'sf@neurolytix.ai',
+      email: 'sf@yieldcoresystems.com',
       coordinates: { lat: 37.789925, lng: -122.399015 }
     },
     {
@@ -60,7 +60,7 @@ const Contact = () => {
       city: 'London',
       address: '30 St Mary Axe, London, EC3A 8BF, United Kingdom',
       phone: '+44 20 7123 4567',
-      email: 'london@neurolytix.ai',
+      email: 'london@yieldcoresystems.com',
       coordinates: { lat: 51.5194, lng: -0.0871 }
     },
     {
@@ -68,7 +68,7 @@ const Contact = () => {
       city: 'Singapore',
       address: '1 Raffles Quay, #20-01, Singapore 048583',
       phone: '+65 6123 4567',
-      email: 'singapore@neurolytix.ai',
+      email: 'singapore@yieldcoresystems.com',
       coordinates: { lat: 1.2825, lng: 103.8501 }
     }
   ];
@@ -78,8 +78,8 @@ const Contact = () => {
   // FAQ items
   const faqItems = [
     {
-      question: "What services does Neurolytix provide?",
-      answer: "Neurolytix offers a comprehensive range of data science and AI services including data strategy consulting, machine learning model development, business intelligence dashboards, big data solutions, and AI automation. We work across industries to help businesses leverage their data assets for growth and efficiency."
+      question: "What services does Yieldcore Systems provide?",
+      answer: "Yieldcore Systems offers a comprehensive range of data science and AI services including data strategy consulting, machine learning model development, business intelligence dashboards, big data solutions, and AI automation. We work across industries to help businesses leverage their data assets for growth and efficiency."
     },
     {
       question: "How long does a typical project take?",
@@ -117,7 +117,7 @@ const Contact = () => {
       <section className="py-16 bg-white">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div 
+            <motion.div
               className="text-center p-8 bg-gray-50 rounded-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -129,12 +129,12 @@ const Contact = () => {
               </div>
               <h3 className="text-xl font-semibold mb-2">Email Us</h3>
               <p className="text-secondary-600 mb-4">Our team will respond within 24 hours</p>
-              <a href="mailto:info@neurolytix.ai" className="text-primary-600 font-medium hover:text-primary-700">
-                info@neurolytix.ai
+              <a href="mailto:info@yieldcoresystems.com" className="text-primary-600 font-medium hover:text-primary-700">
+                info@yieldcoresystems.com
               </a>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="text-center p-8 bg-gray-50 rounded-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -152,7 +152,7 @@ const Contact = () => {
               </address>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="text-center p-8 bg-gray-50 rounded-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -186,7 +186,7 @@ const Contact = () => {
               <p className="text-lg text-secondary-600 mb-8">
                 Fill out the form below, and one of our data science experts will reach out to discuss how we can help solve your business challenges.
               </p>
-              
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
@@ -202,7 +202,7 @@ const Contact = () => {
                       required
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-secondary-700 mb-1">
                       Email Address *
@@ -217,7 +217,7 @@ const Contact = () => {
                     />
                   </div>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-secondary-700 mb-1">
@@ -231,7 +231,7 @@ const Contact = () => {
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="company" className="block text-sm font-medium text-secondary-700 mb-1">
                       Company
@@ -245,7 +245,7 @@ const Contact = () => {
                     />
                   </div>
                 </div>
-                
+
                 <div>
                   <label htmlFor="subject" className="block text-sm font-medium text-secondary-700 mb-1">
                     Subject *
@@ -259,7 +259,7 @@ const Contact = () => {
                     required
                   />
                 </div>
-                
+
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-secondary-700 mb-1">
                     Message *
@@ -273,7 +273,7 @@ const Contact = () => {
                     required
                   ></textarea>
                 </div>
-                
+
                 <div>
                   <button
                     type="submit"
@@ -281,7 +281,7 @@ const Contact = () => {
                   >
                     Send Message
                   </button>
-                  
+
                   {formStatus.submitted && formStatus.success && (
                     <span className="ml-4 text-green-600">
                       Thank you! Your message has been sent successfully.
@@ -290,7 +290,7 @@ const Contact = () => {
                 </div>
               </form>
             </motion.div>
-            
+
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -300,7 +300,7 @@ const Contact = () => {
             >
               <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
                 <div className="h-[400px] w-full relative">
-                  <iframe 
+                  <iframe
                     src={`https://maps.google.com/maps?q=${activeOffice.coordinates.lat},${activeOffice.coordinates.lng}&z=15&output=embed`}
                     className="w-full h-full"
                     title={`${activeOffice.city} office location`}
@@ -308,12 +308,12 @@ const Contact = () => {
                   ></iframe>
                 </div>
               </div>
-              
+
               <h3 className="text-xl font-bold mb-6">Our Offices</h3>
-              
+
               <div className="flex flex-wrap gap-4">
                 {offices.map((office) => (
-                  <motion.div 
+                  <motion.div
                     key={office.id}
                     className={`p-4 rounded-lg cursor-pointer transition-all ${activeOffice.id === office.id ? 'bg-primary-50 shadow-md border-l-4 border-primary-600' : 'bg-white shadow-sm hover:shadow-md'}`}
                     onClick={() => setActiveOffice(office)}
@@ -351,10 +351,10 @@ const Contact = () => {
               <h2 className="section-title">Frequently Asked Questions</h2>
               <p className="section-subtitle">Find answers to common questions about our services and how we work.</p>
             </motion.div>
-            
+
             <div className="space-y-6">
               {faqItems.map((item, index) => (
-                <motion.div 
+                <motion.div
                   key={index}
                   className="card py-6 px-8"
                   initial={{ opacity: 0, y: 20 }}
