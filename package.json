@@ -1,11 +1,14 @@
 {
-  "name": "neurolytix",
+  "homepage": "https://SakithLiyanage.github.io/YieldCore-Systems-Data-Science-Agency-Website",
+  "name": "yieldcore",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "start": "vite",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "build": "vite build",
     "preview": "vite preview",
     "setup": "npm install && npm install -D tailwindcss postcss autoprefixer && npx tailwindcss init -p"
