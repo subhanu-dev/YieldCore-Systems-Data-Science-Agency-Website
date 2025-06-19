@@ -6,6 +6,13 @@ import Footer from './components/Footer';
 import FloatingCTA from './components/FloatingCTA';
 import Loader from './components/Loader';
 
+// Admin Components
+import AdminLogin from './components/admin/AdminLogin';
+import AdminDashboard from './components/admin/AdminDashboard';
+import BlogEditor from './components/admin/BlogEditor';
+import BlogManager from './components/admin/BlogManager';
+import AdminRoute from './components/admin/AdminRoute';
+
 // Pages
 import Home from './pages/Home';
 import About from './pages/About';
@@ -19,6 +26,7 @@ import Contact from './pages/Contact';
 function App() {
   const location = useLocation();
   const [loading, setLoading] = useState(true);
+  const [isAdminPage, setIsAdminPage] = useState(false);
   
   // Simulate initial loading
   useEffect(() => {
@@ -29,6 +37,11 @@ function App() {
     
     return () => clearTimeout(timer);
   }, []);
+  
+  // Check if current page is an admin page
+  useEffect(() => {
+    setIsAdminPage(location.pathname.startsWith('/admin'));
+  }, [location.pathname]);
   
   // Scroll to top on route change
   useEffect(() => {
@@ -64,7 +77,7 @@ function App() {
 
   return (
     <>
-      <Header />
+      {!isAdminPage && <Header />}
       <main>
         <AnimatePresence mode="wait">
           <motion.div
@@ -75,6 +88,7 @@ function App() {
             variants={pageVariants}
           >
             <Routes location={location}>
+              {/* Public routes */}
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
@@ -83,15 +97,34 @@ function App() {
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:id" element={<BlogDetail />} />
               <Route path="/contact" element={<Contact />} />
+              
+              {/* Admin routes */}
+              <Route path="/admin" element={<AdminLogin />} />
+              <Route 
+                path="/admin/dashboard" 
+                element={<AdminRoute><AdminDashboard /></AdminRoute>} 
+              />
+              <Route 
+                path="/admin/create-blog" 
+                element={<AdminRoute><BlogEditor /></AdminRoute>} 
+              />
+              <Route 
+                path="/admin/edit-blog/:id" 
+                element={<AdminRoute><BlogEditor /></AdminRoute>} 
+              />
+              <Route 
+                path="/admin/blog-manager" 
+                element={<AdminRoute><BlogManager /></AdminRoute>} 
+              />
             </Routes>
           </motion.div>
         </AnimatePresence>
       </main>
-      <FloatingCTA />
-      <Footer />
+      {!isAdminPage && <FloatingCTA />}
+      {!isAdminPage && <Footer />}
     </>
   );
 }
 
 export default App;
-              
+
