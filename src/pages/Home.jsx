@@ -1,195 +1,54 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useInView, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useInView, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import ServiceCard from '../components/ServiceCard';
 import Testimonial from '../components/Testimonial';
 import BlogCard from '../components/BlogCard';
-import ImageLoader from '../components/ImageLoader';
-import { FiChevronRight, FiArrowRight, FiDatabase, FiBarChart2, FiPieChart, FiCpu, FiTrendingUp } from 'react-icons/fi';
+import { 
+  FiChevronRight, 
+  FiArrowRight, 
+  FiBarChart2, 
+  FiCpu, 
+  FiDatabase, 
+  FiPieChart, 
+  FiTrendingUp 
+} from 'react-icons/fi';
 
-// Animated Background Shapes Component
-const AnimatedShapes = () => (
-  <div className="absolute inset-0 overflow-hidden -z-10">
-    {/* Large gradient blob */}
-    <motion.div
-      className="absolute -top-40 -right-40 w-96 h-96 bg-primary-300 rounded-full opacity-20 blur-[100px]"
-      animate={{
-        x: [0, 30, 0],
-        y: [0, -30, 0],
-      }}
-      transition={{
-        duration: 20,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-    />
-    
-    {/* Medium gradient blob */}
-    <motion.div
-      className="absolute top-1/3 -left-20 w-72 h-72 bg-purple-300 rounded-full opacity-20 blur-[80px]"
-      animate={{
-        x: [0, -30, 0],
-        y: [0, 30, 0],
-      }}
-      transition={{
-        duration: 15,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 1,
-      }}
-    />
-    
-    {/* Small gradient blob */}
-    <motion.div
-      className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-200 rounded-full opacity-20 blur-[60px]"
-      animate={{
-        x: [0, 40, 0],
-        y: [0, 40, 0],
-      }}
-      transition={{
-        duration: 18,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: 2,
-      }}
-    />
+// Hero Text Animation Component
+const AnimatedText = () => {
+  const [index, setIndex] = useState(0);
+  const phrases = [
+    "Predictive Analytics",
+    "Machine Learning",
+    "Data Visualization",
+    "Business Intelligence"
+  ];
 
-    {/* Grid pattern */}
-    <div
-      className="absolute inset-0 opacity-[0.03]"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, #6b7280 1px, transparent 1px), linear-gradient(to bottom, #6b7280 1px, transparent 1px)",
-        backgroundSize: "40px 40px",
-      }}
-    />
-  </div>
-);
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setIndex(prevIndex => (prevIndex + 1) % phrases.length);
+    }, 3000);
+    return () => clearInterval(intervalId);
+  }, []);
 
-// Data visualization animation
-const DataVisualizationAnimation = () => (
-  <motion.div 
-    className="relative z-10 rounded-2xl overflow-hidden shadow-2xl"
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8, delay: 0.3 }}
-  >
-    <div className="relative">
-      <div className="absolute -top-6 -left-6 w-24 h-24 bg-primary-300 rounded-lg opacity-30 animate-pulse"></div>
-      <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-primary-400 rounded-full opacity-30 animate-pulse delay-300"></div>
-      
-      <div className="bg-gradient-to-br from-primary-800 to-primary-900 p-8 rounded-2xl shadow-lg relative">
-        <div className="grid grid-cols-3 gap-4 mb-6">
-          {/* Animated chart bars */}
-          <div>
-            <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 relative">
-              {[65, 40, 85, 30, 60].map((height, index) => (
-                <motion.div
-                  key={index}
-                  className="absolute bottom-0 w-3 bg-primary-400"
-                  style={{ left: `${index * 6 + 4}px`, height: 0 }}
-                  animate={{ height: `${height}%` }}
-                  transition={{
-                    duration: 1,
-                    delay: 0.2 * index,
-                    ease: "easeOut",
-                  }}
-                />
-              ))}
-            </div>
-            <div className="mt-2 text-center text-white font-medium text-xs">Sales Data</div>
-          </div>
-          
-          {/* Animated line graph */}
-          <div>
-            <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 relative">
-              <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <motion.path
-                  d="M0,50 C20,30 40,70 60,40 S80,50 100,30"
-                  fill="none"
-                  stroke="#38bdf8"
-                  strokeWidth="2"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 2, ease: "easeInOut" }}
-                />
-                <motion.path
-                  d="M0,70 C20,60 40,90 60,60 S80,60 100,50"
-                  fill="none"
-                  stroke="#818cf8"
-                  strokeWidth="2"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 2.2, delay: 0.3, ease: "easeInOut" }}
-                />
-              </svg>
-            </div>
-            <div className="mt-2 text-center text-white font-medium text-xs">User Growth</div>
-          </div>
-          
-          {/* Animated donut chart */}
-          <div>
-            <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 flex items-center justify-center">
-              <motion.svg
-                width="70"
-                height="70"
-                viewBox="0 0 100 100"
-                initial={{ rotate: -90 }}
-                animate={{ rotate: 270 }}
-                transition={{ duration: 2, ease: "easeInOut" }}
-              >
-                <motion.circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  fill="transparent"
-                  stroke="#38bdf8"
-                  strokeWidth="15"
-                  strokeDasharray="251"
-                  initial={{ strokeDashoffset: 251 }}
-                  animate={{ strokeDashoffset: 75 }}
-                  transition={{ duration: 2, ease: "easeInOut" }}
-                />
-                <motion.circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  fill="transparent"
-                  stroke="#818cf8"
-                  strokeWidth="15"
-                  strokeDasharray="251"
-                  initial={{ strokeDashoffset: 0 }}
-                  animate={{ strokeDashoffset: 175 }}
-                  transition={{ duration: 2, ease: "easeInOut" }}
-                />
-              </motion.svg>
-            </div>
-            <div className="mt-2 text-center text-white font-medium text-xs">Market Share</div>
-          </div>
-        </div>
-        
-        <div className="flex items-center justify-between text-white text-sm">
-          <div className="flex items-center">
-            <div className="w-3 h-3 rounded-full bg-primary-400 mr-2"></div>
-            <span>Q3 Results</span>
-          </div>
-          <div className="flex items-center">
-            <div className="w-3 h-3 rounded-full bg-purple-400 mr-2"></div>
-            <span>Q4 Projections</span>
-          </div>
-          <motion.div 
-            className="px-3 py-1 bg-white/10 rounded-full"
-            animate={{ opacity: [0.7, 1, 0.7] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            Live Data
-          </motion.div>
-        </div>
-      </div>
+  return (
+    <div className="relative h-[60px] md:h-[70px] overflow-hidden">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={index}
+          className="absolute left-0 text-primary-200 font-bold"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -50, opacity: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          {phrases[index]}
+        </motion.span>
+      </AnimatePresence>
     </div>
-  </motion.div>
-);
+  );
+};
 
 const Home = () => {
   // Animation references
@@ -210,22 +69,6 @@ const Home = () => {
   const heroScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.1]);
   const heroY = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
   
-  // Animated text for hero section
-  const [heroTextIndex, setHeroTextIndex] = useState(0);
-  const heroTexts = [
-    'Predictive Analytics',
-    'Machine Learning',
-    'Data Visualization',
-    'Business Intelligence'
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setHeroTextIndex((prev) => (prev + 1) % heroTexts.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
   // Client logos
   const clientLogos = [
     { name: 'Microsoft', image: 'https://dummyimage.com/150x50/003fff/ffffff&text=Microsoft' },
@@ -353,48 +196,75 @@ const Home = () => {
 
   return (
     <>
-      {/* Hero Section with parallax effect */}
-      <section 
-        className="relative min-h-screen pt-40 pb-20 flex items-center overflow-hidden"
-        ref={heroRef}
-      >
-        {/* Background Elements */}
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <AnimatedShapes />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary-900/80 to-primary-700/90"></div>
+      {/* Hero Section with enhanced styling */}
+      <section className="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden bg-gradient-to-br from-primary-900 to-primary-800">
+        {/* Animated background elements */}
+        <div className="absolute inset-0 overflow-hidden z-0">
+          {/* Abstract network pattern */}
+          <div className="absolute w-full h-full opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <path d="M 50 0 L 0 0 0 50" fill="none" stroke="white" strokeWidth="0.5" opacity="0.3"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+          </div>
+          
+          {/* Animated gradient orbs */}
+          <motion.div 
+            className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary-700 rounded-full opacity-30 blur-[100px]"
+            animate={{ 
+              x: [0, 30, 0],
+              y: [0, -20, 0],
+            }}
+            transition={{ 
+              duration: 15,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div 
+            className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-primary-600 rounded-full opacity-20 blur-[80px]"
+            animate={{ 
+              x: [0, -20, 0],
+              y: [0, 30, 0],
+            }}
+            transition={{ 
+              duration: 20,
+              repeat: Infinity,
+              ease: "easeInOut", 
+              delay: 2
+            }}
+          />
         </div>
         
-        <div className="container-custom relative">
+        <div className="container-custom relative z-10">
+          
           <div className="flex flex-col lg:flex-row items-center">
+            
             <motion.div 
-              className="lg:w-1/2 mb-12 lg:mb-0 z-10"
-              style={{ y: heroY, opacity: heroOpacity }}
+              className="lg:w-1/2 mb-12 lg:mb-0 text-white"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
             >
               <motion.h1 
-                className="mb-6 font-bold text-white leading-tight"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
+                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
               >
                 Transform Your Business with Advanced<br />
-                <span className="relative inline-block h-[1.2em] overflow-hidden">
-                  {heroTexts.map((text, index) => (
-                    <span 
-                      key={text}
-                      className={`absolute left-0 transition-all duration-500 ease-out text-primary-200
-                        ${index === heroTextIndex ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                    >
-                      {text}
-                    </span>
-                  ))}
-                </span>
+                <AnimatedText />
               </motion.h1>
               
               <motion.p 
                 className="text-xl text-primary-100 mb-8 max-w-lg"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
               >
                 We build cutting-edge data science solutions that help enterprises extract valuable insights 
                 and drive strategic decisions in today's data-driven world.
@@ -402,33 +272,173 @@ const Home = () => {
               
               <motion.div 
                 className="flex flex-wrap gap-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
               >
                 <Button 
                   to="/services" 
                   variant="primary"
                   size="lg"
-                  className="bg-white text-primary-700 hover:bg-primary-50 group"
+                  className="bg-white text-primary-700 hover:bg-primary-50 shadow-lg shadow-primary-900/20 group"
                 >
                   Explore Our Services
-                  <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  <motion.span
+                    className="inline-block ml-2"
+                    animate={{ x: [0, 4, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <FiArrowRight />
+                  </motion.span>
                 </Button>
                 
                 <Button 
                   to="/contact"
                   variant="outline"
                   size="lg"
-                  className="border-white text-white hover:bg-white/10"
+                  className="border-2 border-white text-white hover:bg-white/10"
                 >
                   Schedule a Consultation
                 </Button>
               </motion.div>
             </motion.div>
             
-            <div className="lg:w-1/2 z-10">
-              <DataVisualizationAnimation />
+            <div className="lg:w-1/2 relative">
+              {/* Data visualization dashboard */}
+              <motion.div 
+                className="relative z-10 rounded-2xl overflow-hidden shadow-2xl"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+              >
+                <div className="relative">
+                  {/* Decorative elements */}
+                  <motion.div 
+                    className="absolute -top-6 -left-6 w-20 h-20 bg-primary-300 rounded-lg opacity-30"
+                    animate={{ 
+                      opacity: [0.3, 0.6, 0.3],
+                      rotate: [0, 5, 0],
+                      scale: [1, 1.05, 1]
+                    }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  <motion.div 
+                    className="absolute -bottom-8 -right-8 w-32 h-32 bg-primary-400 rounded-full opacity-30"
+                    animate={{ 
+                      opacity: [0.3, 0.5, 0.3],
+                      scale: [1, 1.1, 1]
+                    }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                  />
+                  
+                  <div className="bg-primary-800 p-8 rounded-2xl shadow-lg relative">
+                    <div className="grid grid-cols-3 gap-4 mb-6">
+                      {/* Sales Data */}
+                      <div>
+                        <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 relative flex items-end p-2">
+                          {[65, 40, 85, 30, 60].map((height, i) => (
+                            <motion.div
+                              key={i}
+                              className="bg-blue-400 w-4 mx-1 rounded-t-sm"
+                              initial={{ height: 0 }}
+                              animate={{ height: `${height}%` }}
+                              transition={{ 
+                                duration: 1.2,
+                                delay: i * 0.1,
+                                ease: "easeOut"
+                              }}
+                            />
+                          ))}
+                        </div>
+                        <div className="mt-2 text-center text-white font-medium text-xs">Sales Data</div>
+                      </div>
+                      
+                      {/* User Growth */}
+                      <div>
+                        <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 relative p-2">
+                          <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <motion.path
+                              d="M0,50 C20,30 40,70 60,40 S80,50 100,30"
+                              fill="none"
+                              stroke="#38bdf8"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              initial={{ pathLength: 0, opacity: 0 }}
+                              animate={{ pathLength: 1, opacity: 1 }}
+                              transition={{ duration: 2 }}
+                            />
+                            <motion.path
+                              d="M0,70 C20,60 40,90 60,60 S80,70 100,50"
+                              fill="none"
+                              stroke="#818cf8"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              initial={{ pathLength: 0, opacity: 0 }}
+                              animate={{ pathLength: 1, opacity: 1 }}
+                              transition={{ duration: 2, delay: 0.5 }}
+                            />
+                          </svg>
+                        </div>
+                        <div className="mt-2 text-center text-white font-medium text-xs">User Growth</div>
+                      </div>
+                      
+                      {/* Market Share */}
+                      <div>
+                        <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 flex items-center justify-center">
+                          <motion.svg
+                            width="80"
+                            height="80"
+                            viewBox="0 0 100 100"
+                            initial={{ rotate: -90 }}
+                          >
+                            <motion.circle
+                              cx="50"
+                              cy="50"
+                              r="40"
+                              stroke="#38bdf8"
+                              strokeWidth="12"
+                              fill="transparent"
+                              initial={{ pathLength: 0 }}
+                              animate={{ pathLength: 0.65 }}
+                              transition={{ duration: 2, ease: "easeInOut" }}
+                            />
+                            <motion.circle
+                              cx="50"
+                              cy="50"
+                              r="40"
+                              stroke="#818cf8"
+                              strokeWidth="12"
+                              fill="transparent"
+                              initial={{ pathLength: 0 }}
+                              animate={{ pathLength: 0.35 }}
+                              transition={{ duration: 2, ease: "easeInOut", delay: 0.5 }}
+                            />
+                          </motion.svg>
+                        </div>
+                        <div className="mt-2 text-center text-white font-medium text-xs">Market Share</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-white text-sm">
+                      <div className="flex items-center">
+                        <div className="w-3 h-3 rounded-full bg-blue-400 mr-2"></div>
+                        <span>Q3 Results</span>
+                      </div>
+                      <div className="flex items-center">
+                        <div className="w-3 h-3 rounded-full bg-purple-400 mr-2"></div>
+                        <span>Q4 Projections</span>
+                      </div>
+                      <motion.div 
+                        className="px-3 py-1 bg-white/10 rounded-full text-xs"
+                        animate={{ opacity: [0.7, 1, 0.7] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                      >
+                        Live Data
+                      </motion.div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -436,11 +446,15 @@ const Home = () => {
         {/* Scroll indicator */}
         <motion.div 
           className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <div className="w-8 h-12 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
-            <div className="w-1 h-3 bg-white rounded-full animate-bounce"></div>
+          <div className="w-8 h-14 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
+            <motion.div 
+              className="w-1.5 h-3 bg-white rounded-full"
+              animate={{ y: [0, 5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            />
           </div>
         </motion.div>
       </section>
