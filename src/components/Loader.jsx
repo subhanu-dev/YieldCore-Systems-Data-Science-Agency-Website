@@ -3,121 +3,122 @@ import { motion } from 'framer-motion';
 
 const Loader = () => {
   return (
-    <div className="fixed inset-0 bg-white z-50 flex items-center justify-center">
-      <div className="relative">
-        {/* Neural network animation */}
-        <svg width="120" height="120" viewBox="0 0 120 120" className="opacity-20">
-          <motion.circle cx="20" cy="20" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0 }}
-          />
-          <motion.circle cx="60" cy="20" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.2 }}
-          />
-          <motion.circle cx="100" cy="20" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}
-          />
-          
-          <motion.circle cx="20" cy="60" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-          />
-          <motion.circle cx="60" cy="60" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-          />
-          <motion.circle cx="100" cy="60" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.7 }}
-          />
-          
-          <motion.circle cx="20" cy="100" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-          />
-          <motion.circle cx="60" cy="100" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.7 }}
-          />
-          <motion.circle cx="100" cy="100" r="4" fill="#1167f1" 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.9 }}
-          />
-          
-          {/* Connection lines */}
-          <motion.line x1="20" y1="20" x2="60" y2="20" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.1 }}
-          />
-          <motion.line x1="60" y1="20" x2="100" y2="20" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-          />
-          
-          {/* More connection lines - vertical and diagonal */}
-          <motion.line x1="20" y1="20" x2="20" y2="60" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.2 }}
-          />
-          <motion.line x1="20" y1="20" x2="60" y2="60" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}
-          />
-          
-          {/* Additional connections */}
-          <motion.line x1="60" y1="20" x2="60" y2="60" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-          />
-          <motion.line x1="60" y1="20" x2="100" y2="60" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-          />
-          
-          {/* More connections throughout the grid */}
-          <motion.line x1="20" y1="60" x2="60" y2="60" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}
-          />
-          <motion.line x1="60" y1="60" x2="100" y2="60" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
-          />
-          
-          <motion.line x1="20" y1="60" x2="20" y2="100" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}
-          />
-          <motion.line x1="20" y1="60" x2="60" y2="100" stroke="#1167f1" strokeWidth="1"
-            animate={{ opacity: [0.1, 0.5, 0.1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
-          />
-        </svg>
+    <div className="fixed inset-0 bg-primary z-50 flex flex-col items-center justify-center">
+      {/* Background elements */}
+      <motion.div
+        className="absolute w-64 h-64 rounded-full bg-accent opacity-5 blur-3xl"
+        animate={{ 
+          scale: [1, 1.2, 1],
+          opacity: [0.05, 0.08, 0.05] 
+        }}
+        transition={{ 
+          duration: 4, 
+          repeat: Infinity,
+          ease: "easeInOut" 
+        }}
+      />
+      
+      <motion.div
+        className="absolute w-80 h-80 rounded-full bg-cta opacity-5 blur-3xl -translate-x-20 translate-y-20"
+        animate={{ 
+          scale: [1.2, 1, 1.2],
+          opacity: [0.05, 0.08, 0.05] 
+        }}
+        transition={{ 
+          duration: 4, 
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 0.5 
+        }}
+      />
+
+      {/* Logo and animation container */}
+      <div className="relative z-10">
+        {/* Pulsing rings */}
+        <motion.div
+          className="absolute inset-0 rounded-full border border-cta/20"
+          animate={{ 
+            scale: [1, 1.5, 1],
+            opacity: [0.3, 0, 0.3]
+          }}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
         
-        {/* Logo animation */}
-        <motion.div 
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-          animate={{ opacity: [0.7, 1, 0.7] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <div className="text-2xl font-bold text-primary-700">
-            Neuro<span className="text-primary-500">lytix</span>
+        <motion.div
+          className="absolute inset-0 rounded-full border border-accent/30"
+          animate={{ 
+            scale: [1, 1.8, 1],
+            opacity: [0.3, 0, 0.3]
+          }}
+          transition={{
+            duration: 2.5,
+            delay: 0.5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+
+        {/* Main circular loader */}
+        <div className="relative w-40 h-40 flex items-center justify-center">
+          {/* Spinning gradient circle */}
+          <motion.div 
+            className="absolute w-full h-full rounded-full"
+            style={{
+              background: `conic-gradient(from 0deg, #FF5722, #B02E0C, transparent)`,
+              backgroundSize: '100% 100%'
+            }}
+            animate={{ rotate: 360 }}
+            transition={{ 
+              duration: 2,
+              repeat: Infinity, 
+              ease: "linear"
+            }}
+          />
+          
+          {/* Inner circle with bg */}
+          <div className="absolute w-36 h-36 rounded-full bg-primary flex items-center justify-center">
+            {/* Logo */}
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="text-center"
+            >
+              <div className="text-3xl font-bold text-background">
+                Yield<span className="text-cta">core</span>
+              </div>
+              <div className="text-xs tracking-widest text-subtext mt-1">SYSTEMS</div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
       
-      {/* Loading text */}
-      <motion.p 
-        className="absolute bottom-10 text-primary-600"
-        animate={{ 
-          opacity: [0, 1, 0],
-        }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-      >
-        Loading...
-      </motion.p>
+      {/* Progress bar */}
+      <div className="relative mt-12 w-56">
+        <div className="h-1 bg-background/10 rounded-full overflow-hidden">
+          <motion.div
+            className="h-full bg-gradient-to-r from-cta to-accent"
+            initial={{ width: 0 }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 2.5, ease: "easeInOut" }}
+          />
+        </div>
+        
+        {/* Loading text */}
+        <motion.p 
+          className="absolute text-subtext text-sm mt-3 left-1/2 transform -translate-x-1/2"
+          animate={{ 
+            opacity: [0.5, 1, 0.5],
+          }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        >
+          Initializing...
+        </motion.p>
+      </div>
     </div>
   );
 };

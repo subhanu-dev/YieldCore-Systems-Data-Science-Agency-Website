@@ -16,30 +16,16 @@ import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
 import Contact from './pages/Contact';
 
-// Safety styles in case Tailwind fails to load
-const safetyStyles = {
-  main: {
-    minHeight: "100vh", 
-    paddingTop: "4rem",
-    backgroundColor: "#ffffff",
-    color: "#1f2937"
-  },
-  container: {
-    maxWidth: "1280px", 
-    margin: "0 auto", 
-    padding: "0 1rem"
-  }
-};
-
 function App() {
   const location = useLocation();
   const [loading, setLoading] = useState(true);
   
   // Simulate initial loading
   useEffect(() => {
+    // Simulate a minimum loading time to show the animation
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2000);
+    }, 2500);
     
     return () => clearTimeout(timer);
   }, []);
@@ -79,7 +65,7 @@ function App() {
   return (
     <>
       <Header />
-      <main style={safetyStyles.main}>
+      <main>
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -108,3 +94,4 @@ function App() {
 }
 
 export default App;
+              

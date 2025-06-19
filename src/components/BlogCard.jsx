@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import ImageLoader from './ImageLoader';
 
 const BlogCard = ({ post, index }) => {
   // Format date
@@ -12,7 +11,7 @@ const BlogCard = ({ post, index }) => {
 
   return (
     <motion.div 
-      className="card group h-full flex flex-col"
+      className="bg-background rounded-lg shadow-lg overflow-hidden h-full flex flex-col group hover:shadow-xl transition-all duration-300 border border-background-200/50"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -20,14 +19,14 @@ const BlogCard = ({ post, index }) => {
       whileHover={{ y: -8 }}
     >
       <div className="relative overflow-hidden aspect-video">
-        <ImageLoader
+        <img
           src={post.image} 
           alt={post.title} 
-          className="w-full h-full"
+          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute top-4 left-4 z-10">
           <motion.span 
-            className="bg-primary-600 text-white text-xs px-3 py-1.5 rounded-full font-medium"
+            className="bg-accent text-background text-xs px-3 py-1.5 rounded-full font-medium"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -37,7 +36,7 @@ const BlogCard = ({ post, index }) => {
         
         {/* Overlay gradient on hover */}
         <motion.div 
-          className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-0 group-hover:opacity-100"
           initial={{ opacity: 0 }}
           whileHover={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
@@ -46,29 +45,27 @@ const BlogCard = ({ post, index }) => {
       
       <div className="p-6 flex flex-col flex-grow">
         <div className="mb-auto">
-          <span className="text-sm text-secondary-500 mb-2 block">
+          <span className="text-sm text-subtext mb-2 block">
             {formatDate(post.date)}
           </span>
           
-          <h3 className="text-xl font-bold mb-3 group-hover:text-primary-600 transition-colors line-clamp-2">
-            <Link to={`/blog/${post.slug}`} className="block">
+          <h3 className="text-xl font-bold mb-3 text-primary group-hover:text-accent transition-colors line-clamp-2">
+            <Link to={`/blog/${post.slug || post.id}`} className="block">
               {post.title}
             </Link>
           </h3>
           
-          <p className="text-secondary-600 mb-6 line-clamp-3">{post.excerpt}</p>
+          <p className="text-subtext mb-6 line-clamp-3">{post.excerpt}</p>
         </div>
         
         <Link 
-          to={`/blog/${post.slug}`} 
-          className="text-primary-600 font-medium hover:text-primary-700 flex items-center group-hover:underline"
+          to={`/blog/${post.slug || post.id}`} 
+          className="text-cta font-medium hover:text-accent flex items-center group-hover:underline"
         >
           Read article 
           <motion.span
-            className="ml-1 inline-block"
-            initial={{ x: 0 }}
+            className="ml-1 inline-block transition-transform group-hover:translate-x-1"
             whileHover={{ x: 5 }}
-            transition={{ duration: 0.2 }}
           >
             →
           </motion.span>
@@ -79,3 +76,4 @@ const BlogCard = ({ post, index }) => {
 };
 
 export default BlogCard;
+

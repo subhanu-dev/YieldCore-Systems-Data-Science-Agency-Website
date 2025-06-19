@@ -4,11 +4,12 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 
 const ServiceCard = ({ service, index, isInView = true }) => {
+  // Update gradient maps to match color palette
   const gradientMap = {
     'from-blue-500 to-cyan-400': 'from-cta to-accent',
     'from-violet-500 to-purple-500': 'from-accent to-cta',
-    'from-amber-500 to-orange-400': 'from-cta to-accent-600',
-    'from-emerald-500 to-green-400': 'from-accent to-cta-600',
+    'from-amber-500 to-orange-400': 'from-cta/90 to-accent/90',
+    'from-emerald-500 to-green-400': 'from-accent/90 to-cta/90',
   };
 
   // Map any existing gradient to new color scheme
@@ -18,15 +19,12 @@ const ServiceCard = ({ service, index, isInView = true }) => {
 
   return (
     <motion.div 
-      className="card group hover:shadow-xl h-full border border-primary/10"
+      className="bg-background rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 h-full border border-background-200/50 overflow-hidden"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ 
-        y: -10, 
-        boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.1)"
-      }}
+      whileHover={{ y: -10 }}
     >
       <div className="p-8 flex flex-col h-full justify-between relative overflow-hidden">
         {/* Animated background gradient */}
@@ -38,7 +36,7 @@ const ServiceCard = ({ service, index, isInView = true }) => {
         />
         
         <div className="relative z-10">
-          <div className={`mb-6 relative`}>
+          <div className="mb-6 relative">
             {/* Icon background with gradient */}
             <div className={`h-16 w-16 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient} shadow-lg`}>
               <span className="text-background">{service.icon}</span>
@@ -59,17 +57,17 @@ const ServiceCard = ({ service, index, isInView = true }) => {
             />
           </div>
           
-          <h3 className="text-xl font-bold mb-3 group-hover:text-accent transition-colors">{service.title}</h3>
+          <h3 className="text-xl font-bold mb-3 text-primary group-hover:text-accent transition-colors">{service.title}</h3>
           <p className="text-subtext mb-5">{service.description}</p>
         </div>
         
         <Link 
           to={`/services#${service.title.toLowerCase().replace(/\s+/g, '-')}`} 
-          className="inline-flex items-center text-cta font-medium group-hover:text-accent transition-colors relative z-10"
+          className="inline-flex items-center text-cta font-medium hover:text-accent transition-colors relative z-10 group"
         >
           Learn more 
           <motion.span
-            className="ml-2 inline-block"
+            className="ml-2 inline-block transition-transform group-hover:translate-x-1"
             initial={{ x: 0 }}
             whileHover={{ x: 5 }}
             transition={{ duration: 0.2 }}

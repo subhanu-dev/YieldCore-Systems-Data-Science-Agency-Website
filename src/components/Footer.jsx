@@ -4,34 +4,34 @@ import { FaTwitter, FaLinkedinIn, FaFacebookF, FaInstagram, FaYoutube } from 're
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-background-100 pt-20 pb-6">
+    <footer className="bg-primary text-background pt-20 pb-6">
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-16">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center mb-6">
+            <Link to="/" className="flex items-center mb-6 group">
               <span className="text-3xl font-bold text-background">
-                Yield<span className="text-cta">core</span>
+                Yield<span className="text-cta group-hover:text-accent transition-colors duration-300">core</span>
               </span>
-              <span className="ml-1 text-sm tracking-wider mt-1 text-background-300">SYSTEMS</span>
+              <span className="ml-1 text-xs tracking-[0.25em] mt-1 text-background/70">SYSTEMS</span>
             </Link>
             <p className="text-subtext mb-6 max-w-md">
               Empowering businesses with advanced data science and AI solutions that deliver measurable results and drive strategic growth.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="bg-card hover:bg-accent transition-colors p-2 rounded-full">
+              <a href="#" className="bg-card hover:bg-accent transition-colors duration-300 p-2 rounded-full">
                 <FaTwitter className="text-background h-5 w-5" />
               </a>
-              <a href="#" className="bg-card hover:bg-accent transition-colors p-2 rounded-full">
+              <a href="#" className="bg-card hover:bg-accent transition-colors duration-300 p-2 rounded-full">
                 <FaLinkedinIn className="text-background h-5 w-5" />
               </a>
-              <a href="#" className="bg-card hover:bg-accent transition-colors p-2 rounded-full">
+              <a href="#" className="bg-card hover:bg-accent transition-colors duration-300 p-2 rounded-full">
                 <FaFacebookF className="text-background h-5 w-5" />
               </a>
-              <a href="#" className="bg-card hover:bg-accent transition-colors p-2 rounded-full">
+              <a href="#" className="bg-card hover:bg-accent transition-colors duration-300 p-2 rounded-full">
                 <FaInstagram className="text-background h-5 w-5" />
               </a>
-              <a href="#" className="bg-card hover:bg-accent transition-colors p-2 rounded-full">
+              <a href="#" className="bg-card hover:bg-accent transition-colors duration-300 p-2 rounded-full">
                 <FaYoutube className="text-background h-5 w-5" />
               </a>
             </div>
@@ -95,7 +95,7 @@ const Footer = () => {
           </div>
         </div>
         
-        <div className="border-t border-card pt-6 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-card/30 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-subtext text-sm mb-4 md:mb-0">
             &copy; {new Date().getFullYear()} Yieldcore Systems. All rights reserved.
           </p>
@@ -114,4 +114,3 @@ const Footer = () => {
 };
 
 export default Footer;
-         

@@ -212,7 +212,7 @@ const Home = () => {
 
   return (
     <>
-      {/* Hero Section with enhanced styling */}
+      {/* Hero Section with updated text color */}
       <section className="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden bg-gradient-to-br from-primary to-card">
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden z-0">
@@ -265,7 +265,7 @@ const Home = () => {
               transition={{ duration: 0.8 }}
             >
               <motion.h1 
-                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-background"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
@@ -318,7 +318,7 @@ const Home = () => {
             </motion.div>
             
             <div className="lg:w-1/2 relative">
-              {/* Data visualization dashboard */}
+              {/* Data visualization dashboard with updated colors */}
               <motion.div 
                 className="relative z-10 rounded-2xl overflow-hidden shadow-2xl"
                 initial={{ opacity: 0, y: 30 }}
@@ -345,15 +345,15 @@ const Home = () => {
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                   />
                   
-                  <div className="bg-primary-800 p-8 rounded-2xl shadow-lg relative">
+                  <div className="bg-card p-8 rounded-2xl shadow-lg relative">
                     <div className="grid grid-cols-3 gap-4 mb-6">
-                      {/* Sales Data */}
+                      {/* Sales Data with updated colors */}
                       <div>
-                        <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 relative flex items-end p-2">
+                        <div className="h-32 rounded-md overflow-hidden bg-primary/50 relative flex items-end p-2">
                           {[65, 40, 85, 30, 60].map((height, i) => (
                             <motion.div
                               key={i}
-                              className="bg-blue-400 w-4 mx-1 rounded-t-sm"
+                              className="bg-cta w-4 mx-1 rounded-t-sm"
                               initial={{ height: 0 }}
                               animate={{ height: `${height}%` }}
                               transition={{ 
@@ -364,17 +364,17 @@ const Home = () => {
                             />
                           ))}
                         </div>
-                        <div className="mt-2 text-center text-white font-medium text-xs">Sales Data</div>
+                        <div className="mt-2 text-center text-background font-medium text-xs">Sales Data</div>
                       </div>
                       
-                      {/* User Growth */}
+                      {/* User Growth with updated colors */}
                       <div>
-                        <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 relative p-2">
+                        <div className="h-32 rounded-md overflow-hidden bg-primary/50 relative p-2">
                           <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                             <motion.path
                               d="M0,50 C20,30 40,70 60,40 S80,50 100,30"
                               fill="none"
-                              stroke="#38bdf8"
+                              stroke="#FF5722"
                               strokeWidth="2"
                               strokeLinecap="round"
                               initial={{ pathLength: 0, opacity: 0 }}
@@ -384,7 +384,7 @@ const Home = () => {
                             <motion.path
                               d="M0,70 C20,60 40,90 60,60 S80,70 100,50"
                               fill="none"
-                              stroke="#818cf8"
+                              stroke="#B02E0C"
                               strokeWidth="2"
                               strokeLinecap="round"
                               initial={{ pathLength: 0, opacity: 0 }}
@@ -393,12 +393,12 @@ const Home = () => {
                             />
                           </svg>
                         </div>
-                        <div className="mt-2 text-center text-white font-medium text-xs">User Growth</div>
+                        <div className="mt-2 text-center text-background font-medium text-xs">User Growth</div>
                       </div>
                       
-                      {/* Market Share */}
+                      {/* Market Share with updated colors */}
                       <div>
-                        <div className="h-32 rounded-md overflow-hidden bg-primary-700/50 flex items-center justify-center">
+                        <div className="h-32 rounded-md overflow-hidden bg-primary/50 flex items-center justify-center">
                           <motion.svg
                             width="80"
                             height="80"
@@ -409,7 +409,7 @@ const Home = () => {
                               cx="50"
                               cy="50"
                               r="40"
-                              stroke="#38bdf8"
+                              stroke="#FF5722"
                               strokeWidth="12"
                               fill="transparent"
                               initial={{ pathLength: 0 }}
@@ -420,7 +420,7 @@ const Home = () => {
                               cx="50"
                               cy="50"
                               r="40"
-                              stroke="#818cf8"
+                              stroke="#B02E0C"
                               strokeWidth="12"
                               fill="transparent"
                               initial={{ pathLength: 0 }}
@@ -429,17 +429,17 @@ const Home = () => {
                             />
                           </motion.svg>
                         </div>
-                        <div className="mt-2 text-center text-white font-medium text-xs">Market Share</div>
+                        <div className="mt-2 text-center text-background font-medium text-xs">Market Share</div>
                       </div>
                     </div>
                     
-                    <div className="flex items-center justify-between text-white text-sm">
+                    <div className="flex items-center justify-between text-background text-sm">
                       <div className="flex items-center">
-                        <div className="w-3 h-3 rounded-full bg-blue-400 mr-2"></div>
+                        <div className="w-3 h-3 rounded-full bg-cta mr-2"></div>
                         <span>Q3 Results</span>
                       </div>
                       <div className="flex items-center">
-                        <div className="w-3 h-3 rounded-full bg-purple-400 mr-2"></div>
+                        <div className="w-3 h-3 rounded-full bg-accent mr-2"></div>
                         <span>Q4 Projections</span>
                       </div>
                       <motion.div 
