@@ -12,24 +12,26 @@ const Button = ({
   onClick, 
   ...props 
 }) => {
-  // Button styling classes
-  const baseClasses = 'btn';
+  // Base button styles
+  const baseStyles = "inline-flex items-center justify-center border border-transparent rounded-md font-medium focus:outline-none transition-all duration-200";
   
-  const variantClasses = {
-    primary: 'btn-primary',
-    secondary: 'btn-secondary',
-    outline: 'border border-primary-600 text-primary-600 hover:bg-primary-50 hover:border-primary-700',
-    text: 'text-primary-600 hover:text-primary-700 px-2 shadow-none',
-    glass: 'bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30',
+  // Size variations
+  const sizeStyles = {
+    sm: "px-4 py-2 text-sm",
+    md: "px-6 py-3 text-base",
+    lg: "px-8 py-4 text-lg"
   };
   
-  const sizeClasses = {
-    sm: 'text-sm px-4 py-2',
-    md: 'px-6 py-3',
-    lg: 'btn-lg',
+  // Variant styles with new color scheme
+  const variantStyles = {
+    primary: "bg-cta hover:bg-accent text-white shadow-md hover:shadow-lg",
+    secondary: "bg-background border-2 border-cta text-primary hover:bg-background-50",
+    outline: "bg-transparent border-2 border-current text-primary hover:bg-background-50",
+    dark: "bg-primary hover:bg-card text-background shadow-md hover:shadow-lg"
   };
   
-  const allClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  // Combine all styles
+  const buttonStyles = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
   
   // Animation properties
   const buttonAnimationProps = {
@@ -41,7 +43,7 @@ const Button = ({
   if (to) {
     return (
       <motion.div {...buttonAnimationProps}>
-        <Link to={to} className={allClasses} {...props}>
+        <Link to={to} className={buttonStyles} {...props}>
           {children}
         </Link>
       </motion.div>
@@ -51,7 +53,7 @@ const Button = ({
   if (href) {
     return (
       <motion.div {...buttonAnimationProps}>
-        <a href={href} className={allClasses} {...props}>
+        <a href={href} className={buttonStyles} {...props}>
           {children}
         </a>
       </motion.div>
@@ -60,7 +62,7 @@ const Button = ({
   
   return (
     <motion.button 
-      className={allClasses} 
+      className={buttonStyles} 
       onClick={onClick} 
       {...buttonAnimationProps}
       {...props}

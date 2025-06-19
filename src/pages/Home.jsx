@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useInView, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import ServiceCard from '../components/ServiceCard';
@@ -37,7 +37,7 @@ const AnimatedText = () => {
       <AnimatePresence mode="wait">
         <motion.span
           key={index}
-          className="absolute left-0 text-primary-200 font-bold"
+          className="absolute left-0 text-cta font-bold"
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -50, opacity: 0 }}
@@ -177,27 +177,43 @@ const Home = () => {
 
   // Counter animation component
   const Counter = ({ value, symbol, isInView }) => {
-    const springValue = useSpring(0, { 
-      stiffness: 50, 
-      damping: 10,
-      duration: 2
-    });
+    const [count, setCount] = useState(0);
     
     useEffect(() => {
-      if (isInView) {
-        springValue.set(value);
-      }
-    }, [isInView, value, springValue]);
+      if (!isInView) return;
+      
+      let start = 0;
+      const duration = 2000; // 2 seconds
+      const end = Math.floor(value);
+      
+      // Animation speed will vary based on the target value
+      const incrementTime = Math.floor(duration / end);
+      
+      let timer;
+      
+      const updateCount = () => {
+        start += 1;
+        setCount(start);
+        
+        if (start < end) {
+          timer = setTimeout(updateCount, incrementTime);
+        }
+      };
+      
+      timer = setTimeout(updateCount, incrementTime);
+      
+      return () => clearTimeout(timer);
+    }, [value, isInView]);
     
     return (
-      <motion.span>{springValue.get().toFixed(0)}{symbol}</motion.span>
+      <span>{count}{symbol}</span>
     );
   };
 
   return (
     <>
       {/* Hero Section with enhanced styling */}
-      <section className="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden bg-gradient-to-br from-primary-900 to-primary-800">
+      <section className="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden bg-gradient-to-br from-primary to-card">
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden z-0">
           {/* Abstract network pattern */}
@@ -214,7 +230,7 @@ const Home = () => {
           
           {/* Animated gradient orbs */}
           <motion.div 
-            className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary-700 rounded-full opacity-30 blur-[100px]"
+            className="absolute top-1/4 right-1/4 w-96 h-96 bg-accent rounded-full opacity-10 blur-[100px]"
             animate={{ 
               x: [0, 30, 0],
               y: [0, -20, 0],
@@ -226,7 +242,7 @@ const Home = () => {
             }}
           />
           <motion.div 
-            className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-primary-600 rounded-full opacity-20 blur-[80px]"
+            className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-cta rounded-full opacity-10 blur-[80px]"
             animate={{ 
               x: [0, -20, 0],
               y: [0, 30, 0],
@@ -241,11 +257,9 @@ const Home = () => {
         </div>
         
         <div className="container-custom relative z-10">
-          
           <div className="flex flex-col lg:flex-row items-center">
-            
             <motion.div 
-              className="lg:w-1/2 mb-12 lg:mb-0 text-white"
+              className="lg:w-1/2 mb-12 lg:mb-0 text-background"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
@@ -261,7 +275,7 @@ const Home = () => {
               </motion.h1>
               
               <motion.p 
-                className="text-xl text-primary-100 mb-8 max-w-lg"
+                className="text-xl text-subtext mb-8 max-w-lg"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -280,7 +294,7 @@ const Home = () => {
                   to="/services" 
                   variant="primary"
                   size="lg"
-                  className="bg-white text-primary-700 hover:bg-primary-50 shadow-lg shadow-primary-900/20 group"
+                  className="bg-cta text-background hover:bg-accent shadow-lg shadow-accent/20 group"
                 >
                   Explore Our Services
                   <motion.span
@@ -296,7 +310,7 @@ const Home = () => {
                   to="/contact"
                   variant="outline"
                   size="lg"
-                  className="border-2 border-white text-white hover:bg-white/10"
+                  className="border-2 border-background text-background hover:bg-background/10"
                 >
                   Schedule a Consultation
                 </Button>

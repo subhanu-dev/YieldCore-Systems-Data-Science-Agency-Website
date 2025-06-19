@@ -1,171 +1,128 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link, NavLink } from 'react-router-dom';
+import { Transition } from '@headlessui/react';
 import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai';
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
+      if (window.scrollY > 20) {
+        setScrolled(true);
       } else {
-        setIsScrolled(false);
+        setScrolled(false);
       }
     };
     
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  const navigationItems = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Case Studies', path: '/case-studies' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'Contact', path: '/contact' },
-  ];
-
-  // Animations
-  const logoVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
-  };
-
-  const navItemVariants = {
-    hidden: { opacity: 0, y: -10 },
-    visible: i => ({ opacity: 1, y: 0, transition: { duration: 0.3, delay: 0.1 * i } })
-  };
-
-  const mobileMenuVariants = {
-    hidden: { opacity: 0, height: 0 },
-    visible: { opacity: 1, height: "auto", transition: { duration: 0.3 } },
-    exit: { opacity: 0, height: 0, transition: { duration: 0.3 } }
-  };
-
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-500 backdrop-blur-md ${isScrolled ? 'bg-white/95 shadow-lg py-3' : 'bg-transparent py-5'}`}>
+    <header className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-primary shadow-lg py-2' : 'bg-transparent py-4'}`}>
       <div className="container-custom">
-        <div className="flex items-center justify-between">
-          <motion.div
-            variants={logoVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <Link to="/" className="flex items-center">
-              <span className={`text-2xl font-bold ${isScrolled ? 'text-primary-700' : 'text-primary-600'}`}>
-                Neuro<span className="gradient-text">lytix</span>
-              </span>
-            </Link>
-          </motion.div>
-
+        <div className="flex justify-between items-center">
+          {/* Logo */}
+          <Link to="/" className="flex items-center">
+            <span className={`text-2xl font-bold ${scrolled ? 'text-background' : 'text-primary'}`}>
+              Yield<span className="text-cta">core</span>
+            </span>
+            <span className={`ml-1 text-sm tracking-wider mt-1 ${scrolled ? 'text-background-100' : 'text-primary-600'}`}>SYSTEMS</span>
+          </Link>
+          
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
-            {navigationItems.map((item, index) => (
-              <motion.div
-                key={item.name}
-                custom={index}
-                variants={navItemVariants}
-                initial="hidden"
-                animate="visible"
+          <nav className="hidden md:flex space-x-10">
+            {['Services', 'Case Studies', 'Blog', 'About', 'Contact'].map((item) => (
+              <NavLink 
+                key={item}
+                to={`/${item.toLowerCase().replace(' ', '-')}`}
+                className={({ isActive }) => 
+                  `font-medium transition-colors ${
+                    scrolled 
+                      ? isActive 
+                        ? 'text-cta' 
+                        : 'text-background hover:text-cta' 
+                      : isActive 
+                        ? 'text-accent' 
+                        : 'text-primary hover:text-accent'
+                  }`
+                }
               >
-                <NavLink
-                  to={item.path}
-                  className={({ isActive }) => `
-                    relative px-3 py-2 mx-1 text-sm font-medium transition-colors rounded-md
-                    ${isActive 
-                      ? `text-primary-600 before:absolute before:bottom-0 before:left-0 before:h-0.5 before:w-full before:bg-primary-600` 
-                      : `${isScrolled ? 'text-secondary-800' : 'text-secondary-700'} hover:text-primary-600`
-                    }
-                  `}
-                >
-                  {item.name}
-                </NavLink>
-              </motion.div>
+                {item}
+              </NavLink>
             ))}
           </nav>
-
+          
+          {/* CTA Button */}
           <div className="hidden md:block">
-            <motion.div
-              variants={navItemVariants}
-              initial="hidden"
-              animate="visible"
-              custom={navigationItems.length}
+            <Link 
+              to="/contact"
+              className="bg-cta text-white px-6 py-2 rounded-lg font-medium hover:bg-accent transition-colors"
             >
-              <Link to="/contact" className="btn btn-primary">
-                Get Started
-              </Link>
-            </motion.div>
+              Get Started
+            </Link>
           </div>
-
+          
           {/* Mobile menu button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden rounded-full p-2 text-secondary-800 hover:bg-gray-100 transition-colors"
-            aria-label="Toggle menu"
+          <button 
+            className="md:hidden p-2 rounded-md focus:outline-none"
+            onClick={() => setIsOpen(!isOpen)}
           >
-            {isMobileMenuOpen ? (
-              <AiOutlineClose className="h-6 w-6" />
+            {isOpen ? (
+              <AiOutlineClose className={`h-6 w-6 ${scrolled ? 'text-background' : 'text-primary'}`} />
             ) : (
-              <AiOutlineMenu className="h-6 w-6" />
+              <AiOutlineMenu className={`h-6 w-6 ${scrolled ? 'text-background' : 'text-primary'}`} />
             )}
-          </motion.button>
+          </button>
         </div>
       </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="absolute top-full left-0 w-full bg-white shadow-xl md:hidden backdrop-blur-lg bg-white/95"
-          >
-            <div className="px-4 pt-2 pb-4 space-y-1 divide-y divide-gray-100">
-              <div className="py-2">
-                {navigationItems.map((item, index) => (
-                  <NavLink
-                    key={item.name}
-                    to={item.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={({ isActive }) => 
-                      `block px-4 py-3 my-1 rounded-lg text-base font-medium transition-all ${
-                        isActive 
-                          ? 'bg-primary-50 text-primary-600' 
-                          : 'text-secondary-800 hover:bg-gray-50 hover:text-primary-600'
-                      }`
-                    }
-                  >
-                    {item.name}
-                  </NavLink>
-                ))}
-              </div>
-              <div className="pt-4 mt-2">
-                <Link 
-                  to="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="btn btn-primary w-full justify-center"
+      
+      {/* Mobile Navigation */}
+      <Transition
+        show={isOpen}
+        enter="transition ease-out duration-200"
+        enterFrom="opacity-0 -translate-y-1"
+        enterTo="opacity-100 translate-y-0"
+        leave="transition ease-in duration-150"
+        leaveFrom="opacity-100 translate-y-0"
+        leaveTo="opacity-0 -translate-y-1"
+      >
+        <div className="md:hidden bg-primary shadow-xl">
+          <div className="container-custom py-4">
+            <nav className="flex flex-col space-y-4">
+              {['Services', 'Case Studies', 'Blog', 'About', 'Contact'].map((item) => (
+                <NavLink 
+                  key={item}
+                  to={`/${item.toLowerCase().replace(' ', '-')}`}
+                  className={({ isActive }) => 
+                    `p-2 font-medium ${isActive 
+                      ? 'text-cta bg-card rounded-lg' 
+                      : 'text-background hover:text-cta'
+                    }`
+                  }
+                  onClick={() => setIsOpen(false)}
                 >
-                  Get Started
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {item}
+                </NavLink>
+              ))}
+              <Link 
+                to="/contact"
+                className="bg-cta text-white px-4 py-3 rounded-lg font-medium text-center hover:bg-accent transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
+                Get Started
+              </Link>
+            </nav>
+          </div>
+        </div>
+      </Transition>
     </header>
   );
 };
 
 export default Header;
+          

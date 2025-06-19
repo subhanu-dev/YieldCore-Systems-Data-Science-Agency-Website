@@ -4,9 +4,21 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 
 const ServiceCard = ({ service, index, isInView = true }) => {
+  const gradientMap = {
+    'from-blue-500 to-cyan-400': 'from-cta to-accent',
+    'from-violet-500 to-purple-500': 'from-accent to-cta',
+    'from-amber-500 to-orange-400': 'from-cta to-accent-600',
+    'from-emerald-500 to-green-400': 'from-accent to-cta-600',
+  };
+
+  // Map any existing gradient to new color scheme
+  const gradient = service.gradient ? 
+    gradientMap[service.gradient] || 'from-cta to-accent' : 
+    'from-cta to-accent';
+
   return (
     <motion.div 
-      className="card group hover:shadow-xl h-full"
+      className="card group hover:shadow-xl h-full border border-primary/10"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -19,7 +31,7 @@ const ServiceCard = ({ service, index, isInView = true }) => {
       <div className="p-8 flex flex-col h-full justify-between relative overflow-hidden">
         {/* Animated background gradient */}
         <motion.div 
-          className={`absolute inset-0 opacity-0 group-hover:opacity-5 bg-gradient-to-br ${service.gradient}`}
+          className={`absolute inset-0 opacity-0 group-hover:opacity-5 bg-gradient-to-br ${gradient}`}
           initial={{ opacity: 0 }}
           whileHover={{ opacity: 0.05 }}
           transition={{ duration: 0.3 }}
@@ -28,32 +40,32 @@ const ServiceCard = ({ service, index, isInView = true }) => {
         <div className="relative z-10">
           <div className={`mb-6 relative`}>
             {/* Icon background with gradient */}
-            <div className={`h-16 w-16 rounded-xl flex items-center justify-center bg-gradient-to-br ${service.gradient} shadow-lg`}>
-              <span className="text-white">{service.icon}</span>
+            <div className={`h-16 w-16 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient} shadow-lg`}>
+              <span className="text-background">{service.icon}</span>
             </div>
             
             {/* Animated decorative elements */}
             <motion.div 
-              className="absolute w-3 h-3 bg-primary-200 rounded-full -top-1 -right-1 opacity-0 group-hover:opacity-100"
+              className="absolute w-3 h-3 bg-cta rounded-full -top-1 -right-1 opacity-0 group-hover:opacity-100"
               initial={{ scale: 0 }}
               whileHover={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.3 }}
             />
             <motion.div 
-              className="absolute w-2 h-2 bg-primary-300 rounded-full top-12 -right-2 opacity-0 group-hover:opacity-100"
+              className="absolute w-2 h-2 bg-accent rounded-full top-12 -right-2 opacity-0 group-hover:opacity-100"
               initial={{ scale: 0 }}
               whileHover={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.3, delay: 0.1 }}
             />
           </div>
           
-          <h3 className="text-xl font-bold mb-3 group-hover:text-primary-600 transition-colors">{service.title}</h3>
-          <p className="text-secondary-600 mb-5">{service.description}</p>
+          <h3 className="text-xl font-bold mb-3 group-hover:text-accent transition-colors">{service.title}</h3>
+          <p className="text-subtext mb-5">{service.description}</p>
         </div>
         
         <Link 
           to={`/services#${service.title.toLowerCase().replace(/\s+/g, '-')}`} 
-          className="inline-flex items-center text-primary-600 font-medium group-hover:text-primary-700 transition-colors relative z-10"
+          className="inline-flex items-center text-cta font-medium group-hover:text-accent transition-colors relative z-10"
         >
           Learn more 
           <motion.span
@@ -69,7 +81,7 @@ const ServiceCard = ({ service, index, isInView = true }) => {
       
       {/* Bottom accent border with gradient */}
       <motion.div 
-        className={`h-1 bg-gradient-to-r ${service.gradient}`}
+        className={`h-1 bg-gradient-to-r ${gradient}`}
         initial={{ width: 0 }}
         whileHover={{ width: "100%" }}
         transition={{ duration: 0.3 }}

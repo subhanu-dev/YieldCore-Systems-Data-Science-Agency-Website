@@ -4,49 +4,28 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --gradient-primary: linear-gradient(120deg, #1167f1 0%, #2b87fb 50%, #55acff 100%);
-    --gradient-dark: linear-gradient(120deg, #15398d 0%, #1142b3 100%);
-    --gradient-light: linear-gradient(120deg, #eef7ff 0%, #d9edff 100%);
+    scroll-behavior: smooth;
   }
   
   body {
-    @apply text-secondary-800 overflow-x-hidden bg-white;
+    @apply text-primary bg-background overflow-x-hidden;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold text-secondary-900;
+    @apply font-semibold text-primary;
   }
 
   h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+    @apply text-4xl md:text-5xl lg:text-6xl;
   }
   
   h2 {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
+    @apply text-3xl md:text-4xl lg:text-5xl;
   }
   
   h3 {
-    @apply text-2xl md:text-3xl font-bold;
-  }
-
-  /* Modern scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #f1f1f1;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #c5c5c5;
-    border-radius: 5px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #1167f1;
+    @apply text-2xl md:text-3xl;
   }
 }
 
@@ -55,48 +34,69 @@
     @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
   }
   
-  /* Enhanced section styling */
   .section {
-    @apply py-16 md:py-24 lg:py-32 relative overflow-hidden;
+    @apply py-16 md:py-24;
   }
   
   .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 lg:mb-10 text-center;
-  }
-  
-  .section-title::after {
-    content: '';
-    @apply block w-24 h-1 bg-primary-600 mx-auto mt-4;
+    @apply text-3xl md:text-4xl font-bold mb-4 md:mb-6 lg:mb-8 text-center;
   }
   
   .section-subtitle {
-    @apply text-lg md:text-xl text-secondary-600 max-w-3xl mx-auto text-center mb-12 md:mb-16;
+    @apply text-lg text-subtext max-w-3xl mx-auto text-center mb-12;
   }
   
-  /* Modern button styles */
   .btn {
     @apply inline-flex items-center justify-center px-6 py-3 border border-transparent 
     text-base font-medium rounded-md shadow-sm focus:outline-none 
-    transition-all duration-300 relative overflow-hidden z-10;
-  }
-  
-  .btn::after {
-    content: '';
-    @apply absolute inset-0 w-full h-full bg-white bg-opacity-20 transform scale-x-0 origin-left transition-transform duration-300 ease-out z-[-1];
-  }
-  
-  .btn:hover::after {
-    @apply scale-x-100;
+    focus:ring-2 focus:ring-offset-2 transition-all duration-200;
   }
   
   .btn-primary {
-    background: var(--gradient-primary);
-    @apply text-white hover:shadow-lg hover:shadow-primary-500/30 focus:ring-2 focus:ring-primary-500;
+    @apply bg-cta text-background hover:bg-accent focus:ring-accent;
   }
   
   .btn-secondary {
-    @apply bg-white text-primary-600 border-primary-600 hover:bg-gray-50 hover:shadow-md focus:ring-2 focus:ring-primary-500;
+    @apply bg-background text-primary border-cta hover:bg-background-50 focus:ring-cta;
   }
+  
+  .btn-lg {
+    @apply px-8 py-4 text-lg;
+  }
+  
+  .card {
+    @apply bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300;
+  }
+  
+  .card-dark {
+    @apply bg-card text-background rounded-lg shadow-lg overflow-hidden transition-all duration-300;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cta to-accent;
+  }
+  
+  /* Glass card effect */
+  .glass-card {
+    @apply relative bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
   
   .btn-lg {
     @apply px-8 py-4 text-lg;
@@ -151,7 +151,6 @@
   .split-layout {
     @apply grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center;
   }
-}
 
 @layer utilities {
   /* Animation keyframes */
