@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { FiSearch, FiArrowRight } from 'react-icons/fi';
 import BlogCard from '../components/BlogCard';
-import { getAllBlogs, getAllCategories } from '../utils/blogUtils';
+import * as blogService from '../services/blogService';
 
 const Blog = () => {
   const location = useLocation();
@@ -13,15 +13,29 @@ const Blog = () => {
   const [filteredPosts, setFilteredPosts] = useState([]);
   const [blogPosts, setBlogPosts] = useState([]);
   const [categories, setCategories] = useState(['All']);
+  const [isLoading, setIsLoading] = useState(true);
   
   // Load all blog posts
   useEffect(() => {
-    const allBlogPosts = getAllBlogs();
-    setBlogPosts(allBlogPosts);
+    const fetchBlogs = async () => {
+      setIsLoading(true);
+      
+      try {
+        // Get blogs from Firebase
+        const allBlogs = await blogService.getAllBlogs();
+        setBlogPosts(allBlogs);
+        
+        // Extract unique categories
+        const allCategories = ['All', ...new Set(allBlogs.map(blog => blog.category).filter(Boolean))];
+        setCategories(allCategories);
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
     
-    // Update categories based on available posts
-    const allCategories = getAllCategories();
-    setCategories(allCategories);
+    fetchBlogs();
   }, []);
   
   // Filter posts based on category and search query
@@ -251,32 +265,36 @@ const Blog = () => {
               </motion.div>
               
               {/* Blog Posts Grid */}
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-              >
-                {filteredPosts.map((post, index) => (
-                  <BlogCard key={post.id || post.slug} post={post} index={index} />
-                ))}
-                
-                {filteredPosts.length === 0 && (
-                  <div className="col-span-2 py-16 text-center">
-                    <p className="text-secondary-600 text-lg">No articles found matching your criteria.</p>
-                    <button 
-                      onClick={() => {
-                        setActiveCategory('All');
-                        setSearchQuery('');
-                      }}
-                      className="mt-4 text-cta font-medium hover:text-accent"
-                    >
-                      Clear filters
-                    </button>
-                  </div>
-                )}
-              </motion.div>
+              {isLoading ? (
+                <div className="flex justify-center items-center py-20">
+                  <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cta"></div>
+                </div>
+              ) : filteredPosts.length > 0 ? (
+                <motion.div 
+                  className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8"
+                  variants={containerVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-100px" }}
+                >
+                  {filteredPosts.map((post, index) => (
+                    <BlogCard key={post.id} post={post} index={index} />
+                  ))}
+                </motion.div>
+              ) : (
+                <div className="text-center py-16">
+                  <p className="text-secondary-600 text-lg mb-2">No articles found matching your criteria.</p>
+                  <button 
+                    onClick={() => {
+                      setActiveCategory('All');
+                      setSearchQuery('');
+                    }}
+                    className="mt-4 text-cta font-medium hover:text-accent"
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              )}
             </div>
             
             {/* Sidebar */}
@@ -350,4 +368,4 @@ const Blog = () => {
 };
 
 export default Blog;
-                  
+

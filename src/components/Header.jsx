@@ -1,177 +1,162 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowRight, FiExternalLink } from 'react-icons/fi';
 
 const Header = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
   
+  // Close mobile menu when route changes
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location]);
+  
+  // Add scroll event listener
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 10);
     };
     
     window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
+  
+  const navItems = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Services", path: "/services" },
+    { name: "Case Studies", path: "/case-studies" },
+    { name: "Contact", path: "/contact" }
+  ];
+  
   return (
     <header 
-      className={`fixed w-full z-50 transition-all duration-300 backdrop-blur-sm ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-primary/95 shadow-lg py-3' 
-          : 'bg-primary/80 py-5'
+          ? 'bg-background/95 backdrop-blur-md shadow-lg py-3' 
+          : 'bg-transparent py-5'
       }`}
     >
       <div className="container-custom">
         <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link to="/" className="flex items-center group">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center"
-            >
-              <span className="text-2xl font-bold text-background">
-                Yield<span className="text-cta group-hover:text-accent transition-colors duration-300">core</span>
-              </span>
-              <span className="ml-1 text-xs tracking-[0.25em] mt-1 text-background/70">
-                SYSTEMS
-              </span>
-            </motion.div>
+          {/* Logo with improved visibility - Changed gradient to teal */}
+          <Link to="/" className="flex items-center z-10">
+            <div className="font-bold text-2xl text-primary flex items-center">
+              <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] bg-clip-text text-transparent drop-shadow-sm">Yield</span>
+              <span className="text-white drop-shadow-sm">core</span>
+              <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] w-2 h-2 rounded-full ml-1 shadow-glow"></span>
+            </div>
           </Link>
           
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-1 lg:space-x-2">
-            {['Services', 'Case Studies', 'Blog', 'About', 'Contact'].map((item, index) => (
-              <motion.div
-                key={item}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-              >
-                <NavLink 
-                  to={`/${item.toLowerCase().replace(' ', '-')}`}
+          {/* Desktop Navigation with improved text styling - Changed active color to teal */}
+          <nav className="hidden lg:flex items-center">
+            <div className="flex bg-background-50 rounded-full p-1 border border-background-100 shadow-sm mr-4">
+              {navItems.map((item, index) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
                   className={({ isActive }) => `
-                    relative px-4 py-2 text-sm font-medium transition-all duration-200
+                    px-5 py-2 rounded-full transition-all duration-300 relative font-medium tracking-wide
                     ${isActive 
-                      ? 'text-cta' 
-                      : 'text-background hover:text-cta'}
+                      ? 'text-[#1ee8a1] font-semibold' 
+                      : 'text-primary/90 hover:text-primary'
+                    }
                   `}
                 >
                   {({ isActive }) => (
                     <>
-                      <span>{item}</span>
                       {isActive && (
-                        <motion.span 
-                          className="absolute bottom-0 left-0 w-full h-0.5 bg-cta rounded-full"
-                          layoutId="underline"
+                        <motion.span
+                          className="absolute inset-0 bg-background-200/50 rounded-full -z-10"
+                          layoutId="navBackground"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.3 }}
                         />
                       )}
+                      {item.name}
                     </>
                   )}
                 </NavLink>
-              </motion.div>
-            ))}
+              ))}
+            </div>
+            
+            {/* CTA Button with improved text styling - Changed to teal */}
+            <Link 
+              to="/contact" 
+              className="bg-[#1ee8a1] hover:bg-[#1ee8a1]/90 text-white px-6 py-2.5 rounded-full hover:shadow-lg hover:shadow-[#1ee8a1]/20 transition-all duration-300 flex items-center font-semibold tracking-wide text-shadow"
+            >
+              Get Started <FiArrowRight className="ml-2" />
+            </Link>
           </nav>
           
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: 0.5 }}
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`p-2 rounded-full focus:outline-none transition-colors duration-300 ${
+                mobileMenuOpen 
+                  ? 'bg-background-100 text-primary' 
+                  : scrolled ? 'text-primary' : 'text-primary'
+              }`}
+              aria-label="Toggle menu"
             >
-              <Link 
-                to="/contact"
-                className="bg-cta hover:bg-accent text-background px-6 py-2.5 rounded-md font-medium transition-colors relative overflow-hidden group"
-              >
-                <span className="relative z-10">Get Started</span>
-                <span className="absolute inset-0 bg-accent transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200"></span>
-              </Link>
-            </motion.div>
+              {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+            </button>
           </div>
-          
-          {/* Mobile menu button */}
-          <motion.button 
-            className="md:hidden p-2 text-background focus:outline-none"
-            onClick={() => setIsOpen(!isOpen)}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-          </motion.button>
         </div>
       </div>
       
-      {/* Mobile Navigation */}
+      {/* Mobile Menu with improved text styling - Changed active colors to teal */}
       <AnimatePresence>
-        {isOpen && (
+        {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-card overflow-hidden"
+            className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-xl border-t border-background-100"
           >
-            <div className="container-custom py-5">
-              <motion.nav 
-                className="flex flex-col space-y-4"
-                initial="closed"
-                animate="open"
-                variants={{
-                  open: {
-                    transition: { staggerChildren: 0.1, delayChildren: 0.1 }
-                  },
-                  closed: {}
-                }}
-              >
-                {['Services', 'Case Studies', 'Blog', 'About', 'Contact'].map((item) => (
-                  <motion.div
-                    key={item}
-                    variants={{
-                      open: { opacity: 1, y: 0 },
-                      closed: { opacity: 0, y: 20 }
-                    }}
+            <div className="container-custom py-6">
+              <div className="grid gap-1">
+                {navItems.map((item) => (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) => `
+                      px-4 py-3 rounded-lg transition-all duration-200 flex justify-between items-center
+                      ${isActive 
+                        ? 'bg-[#1ee8a1]/10 text-[#1ee8a1] font-semibold border-l-4 border-[#1ee8a1]' 
+                        : 'text-primary hover:bg-background-100/80 hover:text-[#1ee8a1] font-medium'}
+                    `}
                   >
-                    <NavLink 
-                      to={`/${item.toLowerCase().replace(' ', '-')}`}
-                      className={({ isActive }) => `
-                        block px-4 py-3 rounded-lg font-medium transition-colors
-                        ${isActive 
-                          ? 'text-cta bg-primary/30' 
-                          : 'text-background hover:text-cta hover:bg-primary/10'}
-                      `}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item}
-                    </NavLink>
-                  </motion.div>
+                    <span className="tracking-wide">{item.name}</span>
+                    {location.pathname === item.path && <span className="text-xs bg-[#1ee8a1]/20 text-[#1ee8a1] rounded-full px-2 py-0.5 font-bold">Active</span>}
+                  </NavLink>
                 ))}
-                <motion.div
-                  variants={{
-                    open: { opacity: 1, y: 0 },
-                    closed: { opacity: 0, y: 20 }
-                  }}
-                  className="pt-2"
+                
+                <div className="h-px bg-gradient-to-r from-background-200 via-background-100 to-background-200 my-4"></div>
+                
+                <Link 
+                  to="/contact" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="bg-[#1ee8a1] hover:bg-[#1ee8a1]/90 text-white px-4 py-3 rounded-lg transition-all duration-300 flex items-center justify-center font-semibold tracking-wide hover:shadow-lg hover:shadow-[#1ee8a1]/20 mt-1 text-shadow"
                 >
-                  <Link 
-                    to="/contact"
-                    className="block bg-cta text-background px-4 py-3 rounded-lg font-medium text-center hover:bg-accent transition-colors"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Get Started
-                  </Link>
-                </motion.div>
-              </motion.nav>
+                  Get Started <FiArrowRight className="ml-2" />
+                </Link>
+                
+                <a 
+                  href="https://yieldcore.com" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 text-sm text-subtext flex items-center justify-center hover:text-primary transition-colors"
+                >
+                  Visit Yieldcore Homepage <FiExternalLink className="ml-1" />
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

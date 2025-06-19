@@ -9,8 +9,7 @@ import Loader from './components/Loader';
 // Admin Components
 import AdminLogin from './components/admin/AdminLogin';
 import AdminDashboard from './components/admin/AdminDashboard';
-import BlogEditor from './components/admin/BlogEditor';
-import BlogManager from './components/admin/BlogManager';
+import SimpleBlogEditor from './components/admin/SimpleBlogEditor';
 import AdminRoute from './components/admin/AdminRoute';
 
 // Pages
@@ -19,8 +18,6 @@ import About from './pages/About';
 import Services from './pages/Services';
 import CaseStudies from './pages/CaseStudies';
 import CaseStudyDetail from './pages/CaseStudyDetail';
-import Blog from './pages/Blog';
-import BlogDetail from './pages/BlogDetail';
 import Contact from './pages/Contact';
 
 function App() {
@@ -94,8 +91,6 @@ function App() {
               <Route path="/services" element={<Services />} />
               <Route path="/case-studies" element={<CaseStudies />} />
               <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:id" element={<BlogDetail />} />
               <Route path="/contact" element={<Contact />} />
               
               {/* Admin routes */}
@@ -106,15 +101,11 @@ function App() {
               />
               <Route 
                 path="/admin/create-blog" 
-                element={<AdminRoute><BlogEditor /></AdminRoute>} 
+                element={<AdminRoute><SimpleBlogEditor /></AdminRoute>} 
               />
               <Route 
                 path="/admin/edit-blog/:id" 
-                element={<AdminRoute><BlogEditor /></AdminRoute>} 
-              />
-              <Route 
-                path="/admin/blog-manager" 
-                element={<AdminRoute><BlogManager /></AdminRoute>} 
+                element={<AdminRoute><SimpleBlogEditor /></AdminRoute>} 
               />
             </Routes>
           </motion.div>
@@ -127,4 +118,5 @@ function App() {
 }
 
 export default App;
+
 

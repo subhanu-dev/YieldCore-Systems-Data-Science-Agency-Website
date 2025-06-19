@@ -136,37 +136,6 @@ const Home = () => {
     }
   ];
 
-  // Blog posts
-  const blogPosts = [
-    {
-      id: 1,
-      title: 'How AI is Revolutionizing Financial Forecasting',
-      excerpt: 'Discover how machine learning models are providing unprecedented accuracy in financial predictions and market analysis.',
-      category: 'Artificial Intelligence',
-      date: '2023-11-15',
-      image: 'https://dummyimage.com/600x400/083675/ffffff&text=AI+Finance',
-      slug: 'ai-financial-forecasting'
-    },
-    {
-      id: 2,
-      title: 'The Power of Real-time Analytics in E-commerce',
-      excerpt: 'Real-time data processing enables e-commerce businesses to personalize customer experiences and optimize operations instantly.',
-      category: 'Big Data',
-      date: '2023-11-08',
-      image: 'https://dummyimage.com/600x400/083675/ffffff&text=Ecommerce+Analytics',
-      slug: 'real-time-ecommerce-analytics'
-    },
-    {
-      id: 3,
-      title: 'Building Scalable Data Pipelines: Best Practices',
-      excerpt: 'Learn proven approaches to designing data infrastructure that grows with your business needs.',
-      category: 'Data Engineering',
-      date: '2023-11-01',
-      image: 'https://dummyimage.com/600x400/083675/ffffff&text=Data+Pipelines',
-      slug: 'scalable-data-pipelines'
-    }
-  ];
-
   // Stats counter animation
   const stats = [
     { value: 97, symbol: "%", label: "Client Satisfaction" },
@@ -706,50 +675,6 @@ const Home = () => {
         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
       </section>
 
-      {/* Blog Section with image loading animations */}
-      <section className="section bg-white relative" id="blog">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="section-title">Latest Insights</h2>
-            <p className="section-subtitle">
-              Stay informed with our latest articles on data science, AI, and analytics.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            {blogPosts.map((post, index) => (
-              <BlogCard 
-                key={post.id} 
-                post={post} 
-                index={index} 
-              />
-            ))}
-          </div>
-
-          <div className="text-center mt-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <Button to="/blog" variant="outline" className="group">
-                View All Articles <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </motion.div>
-          </div>
-        </div>
-        
-        {/* Background elements */}
-        <div className="absolute top-1/3 right-0 h-64 w-64 rounded-full bg-primary-100 opacity-20 blur-3xl"></div>
-        <div className="absolute bottom-1/3 left-0 h-64 w-64 rounded-full bg-primary-100 opacity-20 blur-3xl"></div>
-      </section>
-
       {/* Contact CTA with glass card effect */}
       <section className="section bg-gray-50">
         <div className="container-custom">
@@ -792,3 +717,4 @@ const Home = () => {
 };
 
 export default Home;
+             

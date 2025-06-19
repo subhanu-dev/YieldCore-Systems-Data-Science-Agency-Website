@@ -123,7 +123,7 @@
   /* Modern card styles */
   .card {
     @apply bg-white rounded-xl shadow-xl overflow-hidden transition-all duration-300 
-    hover:shadow-2xl hover:shadow-primary-500/10 hover:translate-y-[-5px];
+    hover:shadow-2xl hover:shadow-[#1ee8a1]/10 hover:translate-y-[-5px];
   }
   
   /* Gradient text */
@@ -139,7 +139,7 @@
   
   .animated-underline::after {
     content: '';
-    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-primary-600 transition-all duration-300;
+    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-[#1ee8a1] transition-all duration-300;
   }
   
   .animated-underline:hover::after {
@@ -157,7 +157,7 @@
   
   /* Backdrop shapes */
   .shape-blob {
-    @apply absolute rounded-full bg-primary-100 opacity-50 blur-3xl;
+    @apply absolute rounded-full bg-[#1ee8a1]/10 opacity-50 blur-3xl;
   }
   
   /* Split layout */
@@ -237,4 +237,59 @@
     0% { clip-path: inset(0 0 100% 0); }
     100% { clip-path: inset(0 0 0 0); }
   }
+}
+
+/* Add these styles to your existing CSS file */
+
+/* Text shadow utility for better contrast on gradients */
+.text-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Glowing effect for accent elements */
+.shadow-glow {
+  box-shadow: 0 0 8px rgba(var(--color-accent), 0.5);
+}
+
+/* Enhanced typography */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-weight: 800;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+/* High contrast text for accessibility */
+.high-contrast {
+  color: rgba(var(--color-primary), 0.95);
+}
+
+/* Modern gradient text utility */
+.gradient-text {
+  background: linear-gradient(to right, rgba(var(--color-cta), 1), rgba(var(--color-accent), 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tailwind doesn't always apply these properly for some reason */
+.font-normal {
+  font-weight: 400 !important;
+}
+.font-medium {
+  font-weight: 500 !important;
+}
+.font-semibold {
+  font-weight: 600 !important;
+}
+.font-bold {
+  font-weight: 700 !important;
+}
+.font-extrabold {
+  font-weight: 800 !important;
 }
