@@ -24,7 +24,7 @@ const Services = () => {
         "ROI analysis for data initiatives"
       ],
       color: "from-blue-500 to-cyan-400",
-      image: "https://dummyimage.com/720x480/083675/ffffff&text=Data+Strategy"
+      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80"
     },
     {
       id: 'machine-learning',
@@ -39,7 +39,7 @@ const Services = () => {
         "Anomaly detection systems"
       ],
       color: "from-violet-500 to-purple-500",
-      image: "https://dummyimage.com/720x480/083675/ffffff&text=Machine+Learning"
+      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
     },
     {
       id: 'business-intelligence',
@@ -54,7 +54,7 @@ const Services = () => {
         "Executive reporting systems"
       ],
       color: "from-amber-500 to-orange-400",
-      image: "https://dummyimage.com/720x480/083675/ffffff&text=Business+Intelligence"
+      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
     },
     {
       id: 'big-data',
@@ -69,7 +69,7 @@ const Services = () => {
         "Cloud-based data platforms"
       ],
       color: "from-emerald-500 to-green-400",
-      image: "https://dummyimage.com/720x480/083675/ffffff&text=Big+Data"
+      image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=800&q=80"
     },
     {
       id: 'ai-automation',
@@ -84,7 +84,7 @@ const Services = () => {
         "Robotic process automation"
       ],
       color: "from-rose-500 to-pink-500",
-      image: "https://dummyimage.com/720x480/083675/ffffff&text=AI+Automation"
+      image: "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80"
     }
   ];
 
@@ -148,6 +148,7 @@ const Services = () => {
           <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary-600 rounded-full opacity-20 blur-3xl"></div>
           <div className="absolute -bottom-48 -left-48 w-96 h-96 bg-primary-500 rounded-full opacity-20 blur-3xl"></div>
           <div className="absolute top-0 left-0 w-full h-full bg-[url('https://dummyimage.com/1920x600/000000/ffffff&text=+')] opacity-10 mix-blend-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80" className="absolute inset-0 w-full h-full object-cover opacity-20 z-0" alt="Services background" />
         </div>
         
         <div className="container-custom relative z-10">
@@ -219,8 +220,7 @@ const Services = () => {
                   </ul>
                   
                   <Button to={`/contact?service=${service.id}`} variant="outline" className="group">
-                    Learn more about this service
-                    <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    <span className="flex items-center gap-2">Learn more about this service <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" /></span>
                   </Button>
                 </div>
               </motion.div>
@@ -310,7 +310,7 @@ const Services = () => {
                   size="lg"
                   className="bg-white text-primary-700 hover:bg-primary-50"
                 >
-                  Schedule a Consultation
+                  <span className="flex items-center gap-2 text-black">Schedule a Consultation</span>
                 </Button>
               </motion.div>
             </div>

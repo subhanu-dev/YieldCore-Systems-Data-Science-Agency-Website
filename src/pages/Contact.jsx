@@ -110,6 +110,7 @@ const Contact = () => {
               Ready to transform your business with data science? Get in touch with our team today.
             </p>
           </div>
+          <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?auto=format&fit=crop&w=1500&q=80" className="absolute inset-0 w-full h-full object-cover opacity-20 z-0" alt="Contact background" />
         </div>
       </section>
 
