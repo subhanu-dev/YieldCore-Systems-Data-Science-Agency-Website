@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { v4 as uuidv4 } from '../../utils/uuid';
-import { getAllBlogs, saveBlog, deleteBlog, getBlog } from '../../services/blogService';
+import { getAllBlogs, createBlog, deleteBlog, getBlogById } from '../../services/blogService';
 import { useParams, useNavigate } from 'react-router-dom';
 
 const BlogManager = () => {
@@ -35,7 +35,7 @@ const BlogManager = () => {
 
   const loadBlogForEdit = async (id) => {
     try {
-      const blog = await getBlog(id);
+      const blog = await getBlogById(id);
       if (blog) {
         setFormData({
           title: blog.title,
@@ -74,7 +74,7 @@ const BlogManager = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const blogToSave = {
@@ -92,7 +92,7 @@ const BlogManager = () => {
     };
 
     // Save blog
-    saveBlog(blogToSave);
+    await createBlog(blogToSave);
 
     // Reset form
     setFormData({

@@ -682,38 +682,3 @@ const Home = () => {
 };
 
 export default Home;
-viewport = {{ once: true }}
-transition = {{ duration: 0.8 }}
-          >
-  {/* Background design elements */ }
-  < div className = "absolute -top-16 -right-16 w-32 h-32 bg-primary-500 rounded-full opacity-10" ></div >
-            <div className="absolute -bottom-16 -left-16 w-32 h-32 bg-primary-500 rounded-full opacity-10"></div>
-            
-            <div className="flex flex-col lg:flex-row items-center justify-between relative z-10">
-              <div className="lg:w-2/3 mb-8 lg:mb-0">
-                <h3 className="text-2xl md:text-3xl font-bold mb-4 gradient-text">
-                  Transform your business with data-driven insights
-                </h3>
-                <p className="text-lg text-secondary-600">
-                  Schedule a free consultation with our data science experts to explore how 
-                  we can help you achieve your business goals.
-                </p>
-              </div>
-              <Button 
-                to="/contact" 
-                variant="primary"
-                size="lg"
-                className="group"
-              >
-                Contact Us Today
-                <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </div>
-          </motion.div >
-        </div >
-      </section >
-    </>
-  );
-};
-
-export default Home;
