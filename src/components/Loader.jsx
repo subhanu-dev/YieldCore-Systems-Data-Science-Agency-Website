@@ -68,7 +68,7 @@ const Loader = () => {
           <motion.div 
             className="absolute w-full h-full rounded-full"
             style={{
-              background: `conic-gradient(from 0deg, #FF5722, #B02E0C, transparent)`,
+              background: `conic-gradient(from 0deg, #34C88B, #34C88B, transparent)`,
               backgroundSize: '100% 100%'
             }}
             animate={{ rotate: 360 }}
