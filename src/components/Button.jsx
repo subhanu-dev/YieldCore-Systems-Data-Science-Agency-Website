@@ -24,13 +24,13 @@ const Button = ({
   
   // Variant styles with consistent color palette
   const variantStyles = {
-    primary: "bg-cta border border-cta text-background hover:bg-accent hover:border-accent shadow-sm",
-    secondary: "bg-background border border-cta text-primary hover:bg-background-50 hover:border-accent hover:text-accent",
-    outline: "bg-transparent border border-current text-cta hover:text-accent hover:border-accent",
-    dark: "bg-primary border border-primary text-background hover:bg-card hover:border-card shadow-sm",
-    light: "bg-background hover:bg-background-50 text-primary border border-background-200 hover:border-accent hover:text-accent",
-    accent: "bg-accent border border-accent text-background hover:bg-accent/80 shadow-sm",
-    ghost: "bg-transparent hover:bg-cta/10 text-cta hover:text-accent"
+    primary: "bg-[#34C88B] border-[#34C88B] text-background hover:bg-[#34C88B]/90 hover:border-[#34C88B] shadow-sm",
+    secondary: "bg-background border-[#34C88B] text-primary hover:bg-background-50 hover:border-[#34C88B] hover:text-[#34C88B]",
+    outline: "bg-transparent border border-current text-[#34C88B] hover:text-[#34C88B] hover:border-[#34C88B]",
+    dark: "bg-primary border-primary text-background hover:bg-card hover:border-card shadow-sm",
+    light: "bg-background hover:bg-background-50 text-primary border-background-200 hover:border-[#34C88B] hover:text-[#34C88B]",
+    accent: "bg-[#34C88B] border-[#34C88B] text-background hover:bg-[#34C88B]/80 shadow-sm",
+    ghost: "bg-transparent hover:bg-[#34C88B]/10 text-[#34C88B] hover:text-[#34C88B]"
   };
   
   // Combine all styles

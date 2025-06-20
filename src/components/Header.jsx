@@ -27,7 +27,6 @@ const Header = () => {
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Services", path: "/services" },
-    { name: "Case Studies", path: "/case-studies" },
     { name: "Contact", path: "/contact" }
   ];
   
@@ -35,7 +34,7 @@ const Header = () => {
     <header 
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-background/95 backdrop-blur-md shadow-lg py-3' 
+          ? 'bg-background/95 backdrop-blur-md shadow-lg py-3 border-b-4 border-[#34C88B]' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -45,7 +44,7 @@ const Header = () => {
           <Link to="/" className="flex items-center z-10">
             <div className="font-bold text-2xl text-primary flex items-center">
               <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] bg-clip-text text-transparent drop-shadow-sm">Yield</span>
-              <span className="text-white drop-shadow-sm">core</span>
+              <span className={scrolled ? 'text-[#0B0B0B] drop-shadow-sm' : 'text-white drop-shadow-sm'}>core</span>
               <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] w-2 h-2 rounded-full ml-1 shadow-glow"></span>
             </div>
           </Link>
@@ -60,7 +59,7 @@ const Header = () => {
                   className={({ isActive }) => `
                     px-5 py-2 rounded-full transition-all duration-300 relative font-medium tracking-wide
                     ${isActive 
-                      ? 'text-[#1ee8a1] font-semibold' 
+                      ? 'text-[#34C88B] font-semibold' 
                       : 'text-primary/90 hover:text-primary'
                     }
                   `}
@@ -86,7 +85,7 @@ const Header = () => {
             {/* CTA Button with improved text styling - Changed to teal */}
             <Link 
               to="/contact" 
-              className="bg-[#1ee8a1] hover:bg-[#1ee8a1]/90 text-white px-6 py-2.5 rounded-full hover:shadow-lg hover:shadow-[#1ee8a1]/20 transition-all duration-300 flex items-center font-semibold tracking-wide text-shadow"
+              className="bg-[#34C88B] hover:bg-[#34C88B]/90 text-white px-6 py-2.5 rounded-full hover:shadow-lg hover:shadow-[#34C88B]/20 transition-all duration-300 flex items-center font-semibold tracking-wide text-shadow"
             >
               Get Started <FiArrowRight className="ml-2" />
             </Link>
@@ -129,12 +128,12 @@ const Header = () => {
                     className={({ isActive }) => `
                       px-4 py-3 rounded-lg transition-all duration-200 flex justify-between items-center
                       ${isActive 
-                        ? 'bg-[#1ee8a1]/10 text-[#1ee8a1] font-semibold border-l-4 border-[#1ee8a1]' 
-                        : 'text-primary hover:bg-background-100/80 hover:text-[#1ee8a1] font-medium'}
+                        ? 'bg-[#34C88B]/10 text-[#34C88B] font-semibold border-l-4 border-[#34C88B]' 
+                        : 'text-primary hover:bg-background-100/80 hover:text-[#34C88B] font-medium'}
                     `}
                   >
                     <span className="tracking-wide">{item.name}</span>
-                    {location.pathname === item.path && <span className="text-xs bg-[#1ee8a1]/20 text-[#1ee8a1] rounded-full px-2 py-0.5 font-bold">Active</span>}
+                    {location.pathname === item.path && <span className="text-xs bg-[#34C88B]/20 text-[#34C88B] rounded-full px-2 py-0.5 font-bold">Active</span>}
                   </NavLink>
                 ))}
                 
@@ -143,7 +142,7 @@ const Header = () => {
                 <Link 
                   to="/contact" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="bg-[#1ee8a1] hover:bg-[#1ee8a1]/90 text-white px-4 py-3 rounded-lg transition-all duration-300 flex items-center justify-center font-semibold tracking-wide hover:shadow-lg hover:shadow-[#1ee8a1]/20 mt-1 text-shadow"
+                  className="bg-[#34C88B] hover:bg-[#34C88B]/90 text-white px-4 py-3 rounded-lg transition-all duration-300 flex items-center justify-center font-semibold tracking-wide hover:shadow-lg hover:shadow-[#34C88B]/20 mt-1 text-shadow"
                 >
                   Get Started <FiArrowRight className="ml-2" />
                 </Link>

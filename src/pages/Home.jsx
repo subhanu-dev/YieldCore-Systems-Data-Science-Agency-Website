@@ -230,14 +230,7 @@ const Home = () => {
                   size="lg"
                   className="bg-cta text-background hover:bg-accent shadow-lg shadow-accent/20 group"
                 >
-                  Explore Our Services
-                  <motion.span
-                    className="inline-block ml-2"
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <FiArrowRight />
-                  </motion.span>
+                  <span className="flex items-center gap-2">Explore Our Services <FiArrowRight /></span>
                 </Button>
 
                 <Button
@@ -308,7 +301,7 @@ const Home = () => {
                             <motion.path
                               d="M0,50 C20,30 40,70 60,40 S80,50 100,30"
                               fill="none"
-                              stroke="#FF5722"
+                              stroke="#34C88B"
                               strokeWidth="2"
                               strokeLinecap="round"
                               initial={{ pathLength: 0, opacity: 0 }}
@@ -318,7 +311,7 @@ const Home = () => {
                             <motion.path
                               d="M0,70 C20,60 40,90 60,60 S80,70 100,50"
                               fill="none"
-                              stroke="#B02E0C"
+                              stroke="#34C88B"
                               strokeWidth="2"
                               strokeLinecap="round"
                               initial={{ pathLength: 0, opacity: 0 }}
@@ -343,7 +336,7 @@ const Home = () => {
                               cx="50"
                               cy="50"
                               r="40"
-                              stroke="#FF5722"
+                              stroke="#34C88B"
                               strokeWidth="12"
                               fill="transparent"
                               initial={{ pathLength: 0 }}
@@ -354,7 +347,7 @@ const Home = () => {
                               cx="50"
                               cy="50"
                               r="40"
-                              stroke="#B02E0C"
+                              stroke="#34C88B"
                               strokeWidth="12"
                               fill="transparent"
                               initial={{ pathLength: 0 }}
@@ -489,7 +482,7 @@ const Home = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
             >
               <Button to="/services" variant="outline" className="group">
-                View All Services <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                <span className="flex items-center gap-2">View All Services <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" /></span>
               </Button>
             </motion.div>
           </div>
@@ -599,10 +592,9 @@ const Home = () => {
                 to="/contact"
                 variant="primary"
                 size="lg"
-                className="bg-white text-primary-700 hover:bg-primary-50 group"
+                className="bg-white text-black hover:bg-primary-50 group"
               >
-                Start Your Data Journey
-                <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                <span className="flex items-center gap-2">Start Your Data Journey <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" /></span>
               </Button>
             </motion.div>
           </div>
@@ -656,7 +648,7 @@ const Home = () => {
 
             <div className="flex flex-col lg:flex-row items-center justify-between relative z-10">
               <div className="lg:w-2/3 mb-8 lg:mb-0">
-                <h3 className="text-2xl md:text-3xl font-bold mb-4 gradient-text">
+                <h3 className="text-2xl md:text-3xl font-bold mb-4 text-black">
                   Transform your business with data-driven insights
                 </h3>
                 <p className="text-lg text-secondary-600">
@@ -670,8 +662,7 @@ const Home = () => {
                 size="lg"
                 className="group"
               >
-                Contact Us Today
-                <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                <span className="flex items-center gap-2">Contact Us Today <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" /></span>
               </Button>
             </div>
           </motion.div>

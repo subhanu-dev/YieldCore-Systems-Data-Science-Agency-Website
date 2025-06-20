@@ -42,8 +42,8 @@ export default {
         subtext: {
           DEFAULT: '#A3A3A3',  // Smokey Silver
         },
-        accent: '#1ee8a1', // Changed from orange to teal
-        cta: '#1ee8a1',    // Changed from orange to teal
+        accent: '#34C88B', // Turquoise
+        cta: '#34C88B',    // Turquoise
         // Keep compatibility with existing classes
         secondary: {
           DEFAULT: '#A3A3A3',

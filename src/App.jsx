@@ -16,11 +16,7 @@ import AdminRoute from './components/admin/AdminRoute';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
-import CaseStudies from './pages/CaseStudies';
-import CaseStudyDetail from './pages/CaseStudyDetail';
 import Contact from './pages/Contact';
-import Blog from './pages/Blog';
-import BlogDetail from './components/admin/SimpleBlogEditor';
 
 function App() {
   const location = useLocation();
@@ -86,15 +82,11 @@ function App() {
             exit="exit"
             variants={pageVariants}
           >
-            <Routes location={location}>
+            <Routes>
               {/* Public routes */}
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
-              <Route path="/case-studies" element={<CaseStudies />} />
-              <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:id" element={<BlogDetail />} />
               <Route path="/contact" element={<Contact />} />
 
               {/* Admin routes */}

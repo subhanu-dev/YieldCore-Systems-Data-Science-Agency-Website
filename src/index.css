@@ -4,9 +4,9 @@
 
 :root {
   --color-primary: #0B0B0B;  /* Jet Black */
-  --color-accent: #B02E0C;   /* Burnt Crimson */
+  --color-accent: #34C88B;   /* Turquoise */
   --color-background: #F8F5F2; /* Bone White */
-  --color-cta: #FF5722;      /* Solar Orange */
+  --color-cta: #34C88B;      /* Turquoise */
   --color-card: #2B2B2B;     /* Dark Graphite */
   --color-subtext: #A3A3A3;  /* Smokey Silver */
 }
