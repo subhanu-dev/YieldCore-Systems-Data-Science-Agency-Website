@@ -12,7 +12,7 @@ import AnimatedSection, {
 import AnimatedButton from '../components/AnimatedButton';
 import Button from '../components/Button';
 import { useAnimations } from '../context/AnimationsContext';
-import TechStack from '../components/TechStack';
+import TechStack from '../components/TechStack.jsx';
 
 const About = () => {
   const { registerParallaxElements } = useAnimations();

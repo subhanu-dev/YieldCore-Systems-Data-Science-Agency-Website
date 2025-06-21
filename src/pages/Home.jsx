@@ -23,6 +23,7 @@ import TestimonialsCarousel from '../components/TestimonialsCarousel';
 // Import technology and client logos
 import TechLogos from '../components/TechLogos';
 import ClientLogos from '../components/ClientLogos';
+import TechStack from '../components/TechStack.jsx';
 
 // Import animation utilities
 import { 
