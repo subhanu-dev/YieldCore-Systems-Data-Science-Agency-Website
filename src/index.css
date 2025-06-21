@@ -39,7 +39,7 @@ body {
 
 /* CSS Variables for theme colors */
 :root {
-  --color-primary: #1ee8a1;  /* Changed from #B02E0C to #1ee8a1 */
+  --color-primary: #1ee8a1;  
   --color-secondary: #2D3748;
 }
 
