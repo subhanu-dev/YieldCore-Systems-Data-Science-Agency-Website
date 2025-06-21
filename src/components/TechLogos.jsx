@@ -3,12 +3,12 @@ import React from 'react';
 const TechLogos = () => {
   // Tech stack logos (replace with actual tech logos)
   const techs = [
-    { name: 'Python', logo: 'https://dummyimage.com/120x60/e0e0e0/333333&text=Python' },
-    { name: 'TensorFlow', logo: 'https://dummyimage.com/120x60/e0e0e0/333333&text=TensorFlow' },
-    { name: 'PyTorch', logo: 'https://dummyimage.com/120x60/e0e0e0/333333&text=PyTorch' },
-    { name: 'AWS', logo: 'https://dummyimage.com/120x60/e0e0e0/333333&text=AWS' },
-    { name: 'Google Cloud', logo: 'https://dummyimage.com/120x60/e0e0e0/333333&text=GCP' },
-    { name: 'Kubernetes', logo: 'https://dummyimage.com/120x60/e0e0e0/333333&text=K8s' }
+    { name: 'Python', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg' },
+    { name: 'TensorFlow', logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg' },
+    { name: 'PyTorch', logo: 'https://upload.wikimedia.org/wikipedia/commons/1/10/PyTorch_logo_icon.svg' },
+    { name: 'AWS', logo: 'https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png' },
+    { name: 'Google Cloud', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/Google_Cloud_logo.svg' },
+    { name: 'Kubernetes', logo: 'https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg' }
   ];
 
   return (
