@@ -41,7 +41,7 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4 text-background">Company</h3>
             <ul className="space-y-3">
-              {['About', 'Careers', 'Contact'].map((item) => (
+              {['About', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link
                     to={`/${item.toLowerCase()}`}
@@ -57,6 +57,14 @@ const Footer = () => {
                   className="text-subtext hover:text-cta transition-colors"
                 >
                   Team
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/careers"
+                  className="text-subtext hover:text-cta transition-colors"
+                >
+                  Careers
                 </Link>
               </li>
             </ul>

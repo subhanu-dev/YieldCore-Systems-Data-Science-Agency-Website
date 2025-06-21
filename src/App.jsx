@@ -17,6 +17,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
+import Careers from './pages/Careers';
 
 function App() {
   const location = useLocation();
@@ -88,6 +89,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/careers" element={<Careers />} />
 
               {/* Admin routes */}
               <Route path="/admin" element={<AdminLogin />} />

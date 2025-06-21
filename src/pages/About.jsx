@@ -334,10 +334,10 @@ const About = () => {
                   to="/careers"
                   variant="primary"
                   size="lg"
-                  className="bg-white text-primary-700 hover:bg-primary-50 group"
+                  className="bg-[#1ee8a1] text-black hover:bg-opacity-90 group inline-flex items-center justify-center gap-2"
                 >
                   View Open Positions
-                  <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  <FiArrowRight className="inline-block group-hover:translate-x-1 transition-transform" />
                 </Button>
               </motion.div>
             </div>

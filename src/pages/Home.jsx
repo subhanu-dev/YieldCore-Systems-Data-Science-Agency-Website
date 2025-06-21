@@ -384,67 +384,7 @@ const Home = () => {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <div className="w-8 h-14 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
-            <motion.div
-              className="w-1.5 h-3 bg-white rounded-full"
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Client Logos Section with infinite marquee animation */}
-      <section className="py-16 bg-gray-50 relative overflow-hidden">
-        <div className="container-custom">
-          <motion.h3
-            className="text-center text-secondary-600 mb-12 font-medium"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Trusted by leading companies worldwide
-          </motion.h3>
-
-          {/* Infinite logo marquee */}
-          <div className="overflow-hidden relative">
-            <motion.div
-              className="flex gap-12 items-center"
-              animate={{
-                x: [0, -1500],
-              }}
-              transition={{
-                x: {
-                  duration: 30,
-                  repeat: Infinity,
-                  ease: "linear",
-                },
-              }}
-            >
-              {/* Double the logos to create seamless loop */}
-              {[...clientLogos, ...clientLogos].map((client, index) => (
-                <div key={`${client.name}-${index}`} className="flex-shrink-0">
-                  <img
-                    src={client.image}
-                    alt={client.name}
-                    className="h-10 w-auto filter grayscale hover:grayscale-0 transition-all duration-300 hover:scale-110"
-                  />
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Background elements */}
-        <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
-        <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary-100 rounded-full opacity-20 blur-3xl"></div>
+       
       </section>
 
       {/* Services Section with hover effects */}
