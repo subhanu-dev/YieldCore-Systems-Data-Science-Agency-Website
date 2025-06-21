@@ -12,6 +12,7 @@ import AnimatedSection, {
 import AnimatedButton from '../components/AnimatedButton';
 import Button from '../components/Button';
 import { useAnimations } from '../context/AnimationsContext';
+import TechStack from '../components/TechStack';
 
 const About = () => {
   const { registerParallaxElements } = useAnimations();
@@ -401,10 +402,46 @@ const About = () => {
         )}
       </AnimatedSection>
 
+      {/* Tech Stack Section */}
+      <AnimatedSection
+        id="tech-stack"
+        className="py-20 bg-white"
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="text-center mb-16">
+              <AnimatedBadge 
+                text="Our Technology Stack" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedHeading
+                text="Tools We Use"
+                variants={itemVariants}
+                className="text-center"
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="max-w-2xl mx-auto text-lg text-gray-600"
+              >
+                We leverage cutting-edge technologies and frameworks to deliver powerful, scalable solutions.
+              </AnimatedItem>
+            </div>
+            
+            {/* Tech stack grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <TechStack />
+            </div>
+          </div>
+        )}
+      </AnimatedSection>
+
       {/* Team Section */}
       <AnimatedSection 
         id="team" 
-        className="py-20 bg-white"
+        className="py-20 bg-gray-50"
       >
         {(itemVariants) => (
           <div className="container-custom">

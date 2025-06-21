@@ -1,124 +1,104 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { processButtonChildren } from '../utils/buttonUtils';
+import ButtonArrow from './ButtonArrow';
 
-/**
- * Button - Animated button component with proper arrow positioning
- * 
- * @param {Object} props
- * @param {String} props.href - Link destination
- * @param {String} props.variant - Button style variant ('primary', 'outline', 'text')
- * @param {String} props.size - Button size ('sm', 'md', 'lg')
- * @param {Boolean} props.fullWidth - Whether button should take full width
- * @param {Function} props.onClick - Click handler function
- * @param {String} props.className - Additional CSS classes
- * @param {React.ReactNode} props.children - Button content
- */
 const Button = ({ 
+  children, 
+  to, 
   href, 
   variant = 'primary', 
-  size = 'md',
-  fullWidth = false,
-  onClick,
-  className = '',
-  children,
+  size = 'md', 
+  className = '', 
+  onClick, 
   ...props 
 }) => {
-  // Determine button styles based on variant
-  const variantStyles = {
-    primary: 'bg-[#1ee8a1] hover:bg-[#19cc8f] text-black font-medium shadow-md hover:shadow-lg',
-    secondary: 'bg-gray-700 hover:bg-gray-800 text-white font-medium shadow-md hover:shadow-lg',
-    outline: 'bg-transparent border-2 border-white hover:bg-white/10 text-white font-medium',
-    text: 'bg-transparent text-[#1ee8a1] hover:underline font-medium',
+  // Base button styles
+  const baseStyles = "inline-flex items-center justify-center rounded-md font-medium focus:outline-none transition-all duration-300 relative overflow-hidden group";
+  
+  // Size variations
+  const sizeStyles = {
+    sm: "px-4 py-2 text-sm",
+    md: "px-6 py-3 text-base",
+    lg: "px-8 py-4 text-lg"
   };
   
-  // Determine button size
-  const sizeStyles = {
-    sm: 'text-xs px-3 py-1.5 rounded-lg',
-    md: 'text-sm px-5 py-2.5 rounded-lg',
-    lg: 'text-base px-6 py-3 rounded-xl',
+  // Variant styles with consistent color palette
+  const variantStyles = {
+    primary: "bg-[#34C88B] border-[#34C88B] text-background hover:bg-[#34C88B]/90 hover:border-[#34C88B] shadow-sm",
+    secondary: "bg-background border-[#34C88B] text-primary hover:bg-background-50 hover:border-[#34C88B] hover:text-[#34C88B]",
+    outline: "bg-transparent border border-current text-[#34C88B] hover:text-[#34C88B] hover:border-[#34C88B]",
+    dark: "bg-primary border-primary text-background hover:bg-card hover:border-card shadow-sm",
+    light: "bg-background hover:bg-background-50 text-primary border-background-200 hover:border-[#34C88B] hover:text-[#34C88B]",
+    accent: "bg-[#34C88B] border-[#34C88B] text-background hover:bg-[#34C88B]/80 shadow-sm",
+    ghost: "bg-transparent hover:bg-[#34C88B]/10 text-[#34C88B] hover:text-[#34C88B]"
   };
   
   // Combine all styles
-  const buttonStyles = `
-    ${variantStyles[variant] || variantStyles.primary}
-    ${sizeStyles[size] || sizeStyles.md}
-    ${fullWidth ? 'w-full' : ''}
-    transition-all duration-300 ease-in-out
-    inline-flex items-center justify-center
-    ${className}
-  `;
+  const buttonStyles = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
   
-  // Animation variants
-  const buttonVariants = {
-    hover: { 
-      scale: 1.03,
-      transition: { type: 'spring', stiffness: 400, damping: 10 }
-    },
-    tap: { scale: 0.97 }
-  };
-  
-  // Animation for the arrow icon (if present)
-  const arrowVariants = {
-    initial: { x: 0 },
-    hover: { 
-      x: 4,
-      transition: { 
-        type: 'spring',
-        stiffness: 300,
-        damping: 10
+  // Process children to extract and handle arrow icons
+  const processedChildren = React.useMemo(() => {
+    const childArray = React.Children.toArray(children);
+    let hasArrow = false;
+    
+    // Find if there's an arrow icon and remove it
+    const filteredChildren = childArray.filter(child => {
+      if (React.isValidElement(child) && 
+          child.type && 
+          ((child.type.displayName === 'FiArrowRight') || 
+           (typeof child.type === 'function' && child.type.name === 'FiArrowRight') ||
+           (typeof child.type === 'object' && child.type.render && 
+            (child.type.render.displayName === 'FiArrowRight' || child.type.render.name === 'FiArrowRight')))) {
+        hasArrow = true;
+        return false;
       }
-    }
-  };
+      return true;
+    });
+    
+    return { filteredChildren, hasArrow };
+  }, [children]);
   
-  // Process children to properly handle arrow spacing using utility function
-  const processedChildren = processButtonChildren(children, arrowVariants);
+  // Button content with potential hover effect
+  const buttonContent = (
+    <>
+      <div className="relative z-10 flex items-center justify-center">
+        <span className="inline-flex items-center">
+          {processedChildren.filteredChildren}
+          {processedChildren.hasArrow && (
+            <ButtonArrow 
+              className="ml-2" 
+              size={size === 'sm' ? 14 : size === 'lg' ? 20 : 16} 
+            />
+          )}
+        </span>
+      </div>
+      {variant === 'primary' && (
+        <span className="absolute inset-0 bg-accent transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></span>
+      )}
+    </>
+  );
   
-  // Return link or button
-  if (href) {
+  // Render based on whether it's a link or button
+  if (to) {
     return (
-      <motion.div
-        whileHover="hover"
-        whileTap="tap"
-        variants={buttonVariants}
-        className="inline-block"
-      >
-        {href.startsWith('http') ? (
-          <a 
-            href={href} 
-            className={buttonStyles}
-            target="_blank"
-            rel="noopener noreferrer"
-            {...props}
-          >
-            {processedChildren}
-          </a>
-        ) : (
-          <Link 
-            to={href} 
-            className={buttonStyles}
-            {...props}
-          >
-            {processedChildren}
-          </Link>
-        )}
-      </motion.div>
+      <Link to={to} className={buttonStyles} {...props}>
+        {buttonContent}
+      </Link>
+    );
+  } else if (href) {
+    return (
+      <a href={href} className={buttonStyles} {...props}>
+        {buttonContent}
+      </a>
+    );
+  } else {
+    return (
+      <button className={buttonStyles} onClick={onClick} {...props}>
+        {buttonContent}
+      </button>
     );
   }
-  
-  return (
-    <motion.button
-      whileHover="hover"
-      whileTap="tap"
-      variants={buttonVariants}
-      className={buttonStyles}
-      onClick={onClick}
-      {...props}
-    >
-      {processedChildren}
-    </motion.button>
-  );
 };
 
 export default Button;
