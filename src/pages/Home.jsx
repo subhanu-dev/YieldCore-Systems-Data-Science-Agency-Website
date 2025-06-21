@@ -215,293 +215,229 @@ const Home = () => {
   }, []);
 
   return (
-    <>
-      {/* Hero Section */}
-      <section ref={heroRef} className="pt-32 pb-20 bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-        {/* Animated background elements */}
+    <>      {/* Hero Section - Modern Minimal Design */}
+      <section ref={heroRef} className="pt-32 pb-24 bg-[#0B0F19] text-white relative overflow-hidden">
+        {/* Subtle background elements */}
         <div className="absolute inset-0 overflow-hidden">
-          {/* Modern animated grid pattern */}
-          <div className="absolute inset-0 animated-grid opacity-10"></div>
+          {/* Simple grid pattern */}
+          <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
           
-          {/* Dynamic particle system */}
-          <Suspense fallback={<div className="particles-container"></div>}>
-            <ParticleFlow 
-              particleCount={80}
-              particleColor="#1ee8a1"
-              particleSize={3}
-              particleSpeed={1}
-              interactive={true}
-              connectionRadius={150}
-              connectionColor="#1ee8a1"
-            />
-          </Suspense>
-
-          {/* Animated gradient blobs */}
-          <div className="absolute top-1/4 -right-48 w-96 h-96 bg-[#1ee8a1] rounded-full opacity-20 blur-[100px] animate-pulse-slow"></div>
-          <div className="absolute -bottom-48 -left-48 w-96 h-96 bg-gradient-to-br from-[#1ee8a1] to-blue-500 opacity-10 blur-[120px] animate-pulse-slow"></div>
-          
-          {/* Data flow patterns */}
-          <div className="absolute inset-0 data-flow opacity-5"></div>
-          
-          {/* Floating elements with advanced animations */}
-          <AnimatePresence>
-            {isHeroInView && floatingElements.map((el, index) => (
-              <motion.div
-                key={index}
-                className="absolute z-10"
-                style={{
-                  top: el.top || 'auto',
-                  left: el.left || 'auto', 
-                  right: el.right || 'auto', 
-                  bottom: el.bottom || 'auto'
-                }}
-                initial={{ opacity: 0, scale: 0, rotate: -20 }}
-                animate={{ 
-                  opacity: 0.8, 
-                  scale: 1,
-                  rotate: 0,
-                  filter: "drop-shadow(0 0 8px rgba(30, 232, 161, 0.3))"
-                }}
-                exit={{ opacity: 0, scale: 0.5 }}
-                transition={{ 
-                  delay: el.delay, 
-                  duration: 0.8,
-                  type: "spring",
-                  stiffness: 100,
-                  damping: 10
-                }}
-              >
-                <div className={`${el.animation} text-4xl text-[#1ee8a1]`}>
-                  <el.icon size={36} color={el.color} />
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-
-          {/* Advanced animated circling particles with glow */}
-          <div className="absolute top-1/4 left-1/4 w-64 h-64">
-            <div className="absolute w-4 h-4 bg-[#1ee8a1] rounded-full animate-orbit" 
-              style={{ boxShadow: "0 0 10px rgba(30, 232, 161, 0.5)" }}></div>
-          </div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48">
-            <div className="absolute w-3 h-3 bg-[#1ee8a1] rounded-full animate-orbit-reverse"
-              style={{ boxShadow: "0 0 10px rgba(30, 232, 161, 0.5)" }}></div>
-          </div>
+          {/* Subtle gradient accent */}
+          <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-[#1ee8a1] opacity-10 blur-[150px]"></div>
+          <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-[#4dabf7] opacity-10 blur-[150px]"></div>
         </div>
 
-        <div className="container-custom relative z-10">
-          <motion.div
-            className="flex flex-col lg:flex-row items-center justify-between gap-12"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
+        <div className="container mx-auto px-6 max-w-7xl relative z-10">
+          <div 
+            className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="lg:w-1/2">
+            {/* Left content */}
+            <div>
               <motion.div
-                variants={containerVariants}
-                className="space-y-6"
+                className="space-y-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
               >
-                <motion.span 
-                  variants={itemVariants} 
-                  className="inline-block px-4 py-2 bg-gradient-to-r from-[#1ee8a1] to-[#4dabf7] bg-opacity-20 text-white rounded-full text-sm font-medium mb-2 pulse-glow"
-                >
-                  Leading Data Science & AI Services
-                </motion.span>
+                <div className="inline-block px-3 py-1.5 bg-[#1E2538] border border-[#2A3347] rounded-full text-sm font-medium text-[#1ee8a1]">
+                  Leading Data Science & AI Solutions
+                </div>
                 
-                <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
                   Transform Your Business Through{" "}
-                  <motion.div 
-                    className="inline-block relative"
-                    animate={{
-                      filter: ["drop-shadow(0 0 8px rgba(30, 232, 161, 0))", "drop-shadow(0 0 8px rgba(30, 232, 161, 0.5))", "drop-shadow(0 0 8px rgba(30, 232, 161, 0))"]
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      repeatType: "reverse"
-                    }}
-                  >
-                    <div className="relative z-10 min-h-[1.2em]" style={{ minWidth: "280px" }}>
-                      <span ref={typingTextRef} className="inline-block text-white font-bold bg-gradient-to-r from-[#1ee8a1] to-[#4dabf7] text-transparent bg-clip-text">Data Science</span>
-                    </div>
-                    <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 358 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3 9C118.957 4.47226 242.456 3 355 3" stroke="url(#gradient-line)" strokeWidth="6" strokeLinecap="round" className="svg-path-draw"/>
-                      <defs>
-                        <linearGradient id="gradient-line" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#1ee8a1" />
-                          <stop offset="50%" stopColor="#4dabf7" />
-                          <stop offset="100%" stopColor="#1ee8a1" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </motion.div>
-                </motion.h1>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1ee8a1] to-[#4dabf7]">
+                    <span ref={typingTextRef}>Data Science</span>
+                  </span>
+                </h1>
                 
-                <motion.p 
-                  variants={itemVariants} 
-                  className="text-xl text-gray-300 max-w-lg"
-                  ref={el => parallaxItemsRef.current[0] = el}
-                  data-speed="0.03"
-                >
+                <p className="text-xl text-gray-300 max-w-lg">
                   Unlock the power of your data with our expert data science and AI solutions. From advanced analytics to machine learning, we help businesses make smarter decisions.
-                </motion.p>
+                </p>
                 
-                <motion.div 
-                  variants={itemVariants} 
-                  className="flex flex-col sm:flex-row gap-4"
-                >
-                  <div ref={magneticBtnRef}>
-                    <Button 
-                      to="/contact" 
-                      variant="primary" 
-                      size="lg" 
-                      className="btn-3d bg-[#1ee8a1] text-black hover:bg-opacity-90 group flex items-center spotlight"
-                    >
-                      Get Started
-                      <motion.div
-                        animate={{
-                          x: [0, 5, 0],
-                        }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          repeatType: "reverse"
-                        }}
-                      >
-                        <FiArrowRight className="ml-2" />
-                      </motion.div>
-                    </Button>
-                  </div>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button 
+                    to="/contact" 
+                    variant="primary" 
+                    size="lg" 
+                    className="bg-[#1ee8a1] hover:bg-[#19cc90] text-[#0B0F19] font-semibold px-8 py-4 rounded-md flex items-center justify-center transition-all"
+                  >
+                    Get Started
+                    <FiArrowRight className="ml-2" />
+                  </Button>
+                  
                   <Button 
                     to="/services" 
                     variant="outline" 
                     size="lg" 
-                    className="border-white text-white hover:bg-white hover:bg-opacity-10 transition-all duration-300"
+                    className="border border-gray-600 text-white hover:border-white transition-all rounded-md px-8 py-4"
                   >
-                    Our Services
+                    Explore Services
                   </Button>
-                </motion.div>
+                </div>
               </motion.div>
             </div>
 
+            {/* Right content - Data Dashboard */}
             <motion.div 
-              className="lg:w-1/2 relative"
-              variants={itemVariants}
+              className="relative"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
-              {/* Hero image/graphic with animations */}
-              <div className="relative w-full aspect-[4/3]">
-                {/* Main image */}
-                <motion.div 
-                  className="w-full h-full rounded-lg overflow-hidden relative shadow-xl"
-                  animate={{ y: [0, -10, 0] }} 
-                  transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-black opacity-50 z-10"></div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" 
-                    alt="Data Analytics Dashboard" 
-                    className="w-full h-full object-cover"
-                  />
+              <div className="relative aspect-[5/3] rounded-xl overflow-hidden border border-gray-800">
+                {/* Dashboard container */}
+                <div className="absolute inset-0 bg-[#101525] flex flex-col p-5">
+                  {/* Dashboard Header */}
+                  <div className="flex justify-between items-center mb-4">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#1ee8a1]"></div>
+                      <div className="text-sm font-medium text-white">Analytics Dashboard</div>
+                    </div>
+                    <div className="bg-[#1E2538] rounded-full px-2.5 py-0.5 text-xs font-medium text-[#1ee8a1]">Live</div>
+                  </div>
                   
-                  {/* Overlay with animated gradient border */}
-                  <div className="absolute inset-0 rounded-lg z-20">
-                    <div className="absolute inset-0 rounded-lg overflow-hidden">
-                      <div className="absolute inset-[2px] rounded-md bg-gray-900 z-10"></div>
-                      <div className="absolute -inset-[10px] bg-gradient-to-r from-[#1ee8a1] to-blue-500 animate-spin-slow opacity-70 blur-sm"></div>
+                  {/* Dashboard Content */}
+                  <div className="flex-1 grid grid-cols-3 gap-4">
+                    {/* Sales Data Chart */}
+                    <div className="bg-[#1E2538] p-4 rounded-lg flex flex-col">
+                      <div className="h-20 w-full flex items-end justify-around mb-3">
+                        <motion.div 
+                          className="w-3 bg-[#1ee8a1] rounded-t-sm" 
+                          style={{ height: '60%' }}
+                          initial={{ height: '0%' }}
+                          animate={{ height: '60%' }}
+                          transition={{ duration: 0.8 }}
+                        ></motion.div>
+                        <motion.div 
+                          className="w-3 bg-[#1ee8a1] rounded-t-sm" 
+                          style={{ height: '40%' }}
+                          initial={{ height: '0%' }}
+                          animate={{ height: '40%' }}
+                          transition={{ duration: 0.8 }}
+                        ></motion.div>
+                        <motion.div 
+                          className="w-3 bg-[#1ee8a1] rounded-t-sm" 
+                          style={{ height: '80%' }}
+                          initial={{ height: '0%' }}
+                          animate={{ height: '80%' }}
+                          transition={{ duration: 0.8 }}
+                        ></motion.div>
+                        <motion.div 
+                          className="w-3 bg-[#1ee8a1] rounded-t-sm" 
+                          style={{ height: '50%' }}
+                          initial={{ height: '0%' }}
+                          animate={{ height: '50%' }}
+                          transition={{ duration: 0.8 }}
+                        ></motion.div>
+                        <motion.div 
+                          className="w-3 bg-[#1ee8a1] rounded-t-sm" 
+                          style={{ height: '65%' }}
+                          initial={{ height: '0%' }}
+                          animate={{ height: '65%' }}
+                          transition={{ duration: 0.8 }}
+                        ></motion.div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="text-white text-sm font-medium">Sales Data</div>
+                        <div className="text-gray-400 text-xs">+12.4%</div>
+                      </div>
+                    </div>
+                    
+                    {/* User Growth Chart */}
+                    <div className="bg-[#1E2538] p-4 rounded-lg flex flex-col">
+                      <div className="h-20 w-full relative flex items-center mb-3">
+                        <svg viewBox="0 0 100 50" className="w-full h-full">
+                          <motion.path
+                            d="M 0,50 C 20,30 40,40 60,20 S 80,10 100,15"
+                            fill="none"
+                            stroke="#FF5733"
+                            strokeWidth="2"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 1.5 }}
+                          />
+                        </svg>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="text-white text-sm font-medium">User Growth</div>
+                        <div className="text-gray-400 text-xs">+24.8%</div>
+                      </div>
+                    </div>
+                    
+                    {/* Market Share Chart */}
+                    <div className="bg-[#1E2538] p-4 rounded-lg flex flex-col">
+                      <div className="h-20 w-full relative flex items-center justify-center mb-3">
+                        <svg viewBox="0 0 100 100" className="w-16 h-16">
+                          <motion.circle
+                            cx="50"
+                            cy="50"
+                            r="40"
+                            fill="none"
+                            stroke="#FF5733"
+                            strokeWidth="8"
+                            strokeDasharray="251.2"
+                            strokeLinecap="round"
+                            initial={{ strokeDashoffset: 251.2 }}
+                            animate={{ strokeDashoffset: 75 }}
+                            transition={{ duration: 1.5 }}
+                          />
+                        </svg>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="text-white text-sm font-medium">Market Share</div>
+                        <div className="text-gray-400 text-xs">76%</div>
+                      </div>
                     </div>
                   </div>
-
-                  {/* Animated data points */}
-                  <div className="absolute inset-0 z-30">
-                    <motion.div 
-                      className="absolute top-1/4 left-1/4 w-3 h-3 bg-[#1ee8a1] rounded-full"
-                      animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
-                      transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                    ></motion.div>
-                    <motion.div 
-                      className="absolute top-1/3 right-1/4 w-2 h-2 bg-blue-400 rounded-full"
-                      animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
-                      transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut", delay: 0.5 }}
-                    ></motion.div>
-                    <motion.div 
-                      className="absolute bottom-1/4 right-1/3 w-3 h-3 bg-purple-400 rounded-full"
-                      animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
-                      transition={{ repeat: Infinity, duration: 3, ease: "easeInOut", delay: 1 }}
-                    ></motion.div>
-                    <motion.div 
-                      className="absolute bottom-1/3 left-1/3 w-2 h-2 bg-[#1ee8a1] rounded-full"
-                      animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
-                      transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut", delay: 1.5 }}
-                    ></motion.div>
+                  
+                  {/* Dashboard Footer */}
+                  <div className="mt-4 grid grid-cols-2 gap-4">
+                    <div className="bg-[#1E2538] rounded-lg p-3 flex items-center space-x-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#1ee8a1]"></div>
+                      <div className="text-sm text-white">Q3 Results</div>
+                      <div className="text-green-400 text-xs ml-auto">Completed</div>
+                    </div>
+                    
+                    <div className="bg-[#1E2538] rounded-lg p-3 flex items-center space-x-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#1ee8a1]"></div>
+                      <div className="text-sm text-white">Q4 Projections</div>
+                      <div className="text-blue-400 text-xs ml-auto">In Progress</div>
+                    </div>
                   </div>
-                </motion.div>
-
-                {/* Floating dashboard elements */}
-                <motion.div 
-                  className="absolute -bottom-6 -right-6 w-2/3 bg-black bg-opacity-80 backdrop-blur-sm rounded-lg p-3 border border-gray-800 shadow-xl"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.8 }}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="text-xs font-semibold text-[#1ee8a1]">Predictive Performance</div>
-                    <div className="text-xs text-gray-400">+24.8%</div>
-                  </div>
-                  <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
-                    <motion.div 
-                      className="h-full bg-[#1ee8a1]" 
-                      style={{ width: '70%' }}
-                      initial={{ width: '0%' }}
-                      animate={{ width: '70%' }}
-                      transition={{ delay: 1, duration: 1.5 }}
-                    ></motion.div>
-                  </div>
-                </motion.div>
-
-                <motion.div 
-                  className="absolute -top-6 -left-6 bg-black bg-opacity-80 backdrop-blur-sm rounded-lg p-4 border border-gray-800 shadow-xl"
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8, duration: 0.8 }}
-                >
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-[#1ee8a1] animate-pulse"></div>
-                    <div className="text-sm font-semibold text-white">AI System Active</div>
-                  </div>
-                </motion.div>
+                </div>
+                
+                {/* Subtle border glow */}
+                <div className="absolute inset-0 border border-[#1ee8a1] opacity-20 rounded-xl pointer-events-none"></div>
+                
+                {/* Reflection effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
 
-          {/* Stats */}
-          <motion.div 
-            className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
-            initial={{ opacity: 0, y: 30 }}
+          {/* Stats Row */}
+          <div 
+            className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
             {stats.map((stat, index) => (
-              <div key={index} className="p-4 backdrop-blur-sm bg-white bg-opacity-5 rounded-lg border border-gray-800">
-                <motion.div 
-                  className="text-3xl md:text-4xl font-bold text-[#1ee8a1] mb-2"
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1 + index * 0.2, duration: 0.5 }}
-                >
+              <div key={index} className="bg-[#1E2538] border border-gray-800 rounded-lg p-6">
+                <div className="text-2xl md:text-3xl font-bold text-[#1ee8a1]">
                   {stat.value}
-                </motion.div>
-                <div className="text-sm text-gray-300">{stat.label}</div>
+                </div>
+                <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
-        {/* Animated wave divider */}
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden -mb-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" className="w-full">
-            <path fill="#ffffff" fillOpacity="1" d="M0,128L48,144C96,160,192,192,288,192C384,192,480,160,576,149.3C672,139,768,149,864,165.3C960,181,1056,203,1152,197.3C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-          </svg>
-        </div>
+        {/* Simple divider */}
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
       </section>
 
       {/* Services/Features Section */}
