@@ -1,0 +1,372 @@
+/**
+ * DS-Agency Animation Styles
+ * Modern animations for the entire application
+ */
+
+/* ===== Basic Animation Keyframes ===== */
+
+/* Floating animations at different speeds */
+@keyframes animate-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes animate-float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes animate-float-fast {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Spin animations */
+@keyframes animate-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes animate-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes animate-spin-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Pulse animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 232, 161, 0); }
+  50% { box-shadow: 0 0 15px 2px rgba(30, 232, 161, 0.4); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+/* Orbit animations */
+@keyframes animate-orbit {
+  0% { transform: rotate(0deg) translateX(32px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(32px) rotate(-360deg); }
+}
+
+@keyframes animate-orbit-reverse {
+  0% { transform: rotate(0deg) translateX(24px) rotate(0deg); }
+  100% { transform: rotate(-360deg) translateX(24px) rotate(360deg); }
+}
+
+/* Path drawing animation */
+@keyframes svg-path-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Blob morphing animation */
+@keyframes animate-morph {
+  0%, 100% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+  25% {
+    border-radius: 50% 50% 40% 60% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+  75% {
+    border-radius: 60% 40% 30% 70% / 60% 40% 70% 30%;
+  }
+}
+
+/* Slide for logo marquee */
+@keyframes animate-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Data flow animation */
+@keyframes data-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 100%; }
+}
+
+/* Cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Grid animation */
+@keyframes animated-grid {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 40px 40px; }
+}
+
+/* ===== Complex Animations ===== */
+
+/* Spotlight effect */
+@keyframes spotlight {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Conic gradient rotation */
+@keyframes rotate-gradient {
+  0% {
+    --angle: 0deg;
+  }
+  100% {
+    --angle: 360deg;
+  }
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+  2% {
+    transform: translate(-3px, 1px);
+    text-shadow: 2px 0 #ff00cc;
+  }
+  4% {
+    transform: translate(3px, -1px);
+    text-shadow: -2px 0 #00ffff;
+  }
+  5% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+  90% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+  92% {
+    transform: translate(5px, 1px);
+    text-shadow: 3px 0 #ff00cc;
+  }
+  94% {
+    transform: translate(-5px, -1px);
+    text-shadow: -3px 0 #00ffff;
+  }
+  95% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+}
+
+/* ===== Animation Utility Classes ===== */
+
+/* Floating elements at different speeds */
+.animate-float {
+  animation: animate-float 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: animate-float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: animate-float-fast 3s ease-in-out infinite;
+}
+
+/* Rotating elements */
+.animate-spin {
+  animation: animate-spin 10s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: animate-spin-slow 20s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: animate-spin-reverse 15s linear infinite;
+}
+
+/* Pulsating elements */
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+/* Orbiting elements */
+.animate-orbit {
+  animation: animate-orbit 8s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: animate-orbit-reverse 12s linear infinite;
+}
+
+/* SVG path drawing animation */
+.svg-path-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: svg-path-draw 2s ease forwards;
+}
+
+/* Morphing blobs */
+.animate-morph {
+  animation: animate-morph 15s ease-in-out infinite;
+}
+
+/* Slide animation for logo carousel */
+.animate-slide {
+  animation: animate-slide 30s linear infinite;
+}
+
+/* Moving animated grid */
+.animated-grid {
+  background-size: 40px 40px;
+  animation: animated-grid 20s linear infinite;
+}
+
+/* Data flow animation */
+.data-flow {
+  background-image: linear-gradient(45deg, 
+    rgba(30, 232, 161, 0.05) 25%, 
+    transparent 25%, 
+    transparent 50%, 
+    rgba(30, 232, 161, 0.05) 50%, 
+    rgba(30, 232, 161, 0.05) 75%, 
+    transparent 75%, 
+    transparent);
+  background-size: 100px 100px;
+  animation: data-flow 20s linear infinite;
+}
+
+/* Text gradient animation */
+.text-gradient {
+  background: linear-gradient(90deg, #1ee8a1, #4dabf7, #1ee8a1);
+  background-size: 200% auto;
+  background-clip: text;
+  text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+/* Moving gradient background */
+.moving-gradient {
+  background: linear-gradient(
+    -45deg,
+    rgba(30, 232, 161, 0.1),
+    rgba(77, 171, 247, 0.1),
+    rgba(30, 232, 161, 0.05),
+    rgba(0, 0, 0, 0)
+  );
+  background-size: 400% 400%;
+  animation: data-flow 15s ease infinite;
+}
+
+/* Spotlight effect on buttons */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
+              rgba(255, 255, 255, 0.3) 0%, 
+              rgba(255, 255, 255, 0) 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* 3D Card Effect */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform;
+}
+
+.card-3d:hover {
+  transform: translateZ(10px);
+}
+
+.card-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.06),
+    transparent 40%
+  );
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card-3d:hover::before {
+  opacity: 1;
+}
+
+/* 3D Button Effect */
+.btn-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.2s;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px);
+}
+
+.btn-3d:active {
+  transform: translateY(1px);
+}
+
+/* Typing cursor animation */
+.typing-cursor {
+  display: inline-block;
+  margin-left: 0.1em;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Glass effect */
+.glass-effect {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Text glitch effect */
+.text-glitch {
+  animation: glitch 6s ease-in-out infinite;
+}

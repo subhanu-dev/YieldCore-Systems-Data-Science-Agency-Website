@@ -1,376 +1,552 @@
-import React, { useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { IoMail, IoLocationSharp, IoCall, IoCheckmarkCircle, IoWarning } from 'react-icons/io5';
+import { 
+  FiMapPin, FiPhone, FiMail, FiCheckCircle,
+  FiClock, FiUser, FiMessageSquare
+} from 'react-icons/fi';
+import AnimatedSection, { 
+  AnimatedBadge, 
+  AnimatedHeading, 
+  AnimatedGradientText,
+  AnimatedItem
+} from '../components/AnimatedSection';
+import AnimatedButton from '../components/AnimatedButton';
+import { useAnimations } from '../context/AnimationsContext';
 
 const Contact = () => {
+  const { registerParticleContainer, registerParallaxElements } = useAnimations();
+  const parallaxRefs = useRef([]);
+  const particlesRef = useRef(null);
+  const formRef = useRef(null);
+  
   const [formState, setFormState] = useState({
     name: '',
     email: '',
     phone: '',
-    company: '',
     subject: '',
-    message: ''
-  });
-
-  const [formStatus, setFormStatus] = useState({
+    message: '',
     submitted: false,
-    success: false
+    error: null,
+    loading: false
   });
-
-  const handleChange = (e) => {
-    setFormState({
-      ...formState,
-      [e.target.id]: e.target.value
-    });
+  
+  useEffect(() => {
+    // Setup particle effect for form section
+    let cleanupParticles;
+    if (particlesRef.current) {
+      cleanupParticles = registerParticleContainer('contact-particles', particlesRef.current, {
+        count: 12,
+        colorBase: '#1ee8a1',
+        opacityMax: 0.4
+      });
+    }
+    
+    // Setup parallax elements
+    const validElements = parallaxRefs.current.filter(el => el !== null);
+    let cleanupParallax;
+    if (validElements.length > 0) {
+      cleanupParallax = registerParallaxElements('contact-parallax', validElements);
+    }
+    
+    return () => {
+      if (cleanupParticles) cleanupParticles();
+      if (cleanupParallax) cleanupParallax();
+    };
+  }, [registerParticleContainer, registerParallaxElements]);
+  
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormState(prev => ({ ...prev, [name]: value }));
   };
-
+  
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Form submitted:', formState);
-    // In a real application, you would send this data to your server or a form handling service
-    setFormStatus({ submitted: true, success: true });
-    // Reset form
-    setFormState({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      subject: '',
-      message: ''
-    });
-
-    // Reset submission state after delay
+    setFormState(prev => ({ ...prev, loading: true }));
+    
+    // Simulate API call
     setTimeout(() => {
-      setFormStatus({ submitted: false, success: false });
-    }, 5000);
+      setFormState(prev => ({ 
+        ...prev, 
+        submitted: true, 
+        loading: false 
+      }));
+      
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        setFormState({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: '',
+          submitted: false,
+          error: null,
+          loading: false
+        });
+      }, 3000);
+    }, 1500);
   };
-
-  // Office locations
-  const offices = [
+  
+  // Contact info data
+  const contactInfo = [
     {
-      id: 1,
-      city: 'San Francisco',
-      address: '525 Market St, Suite 1000, San Francisco, CA 94105',
-      phone: '+1 (415) 555-1234',
-      email: 'sf@yieldcoresystems.com',
-      coordinates: { lat: 37.789925, lng: -122.399015 }
+      icon: <FiMapPin className="text-[#1ee8a1] text-xl" />,
+      title: 'Our Location',
+      details: [
+        '123 Data Science Avenue',
+        'Tech District, San Francisco, CA 94105',
+        'United States'
+      ]
     },
     {
-      id: 2,
-      city: 'London',
-      address: '30 St Mary Axe, London, EC3A 8BF, United Kingdom',
-      phone: '+44 20 7123 4567',
-      email: 'london@yieldcoresystems.com',
-      coordinates: { lat: 51.5194, lng: -0.0871 }
+      icon: <FiPhone className="text-[#1ee8a1] text-xl" />,
+      title: 'Phone Numbers',
+      details: [
+        'Main: +1 (555) 123-4567',
+        'Support: +1 (555) 765-4321',
+        'Fax: +1 (555) 987-6543'
+      ]
     },
     {
-      id: 3,
-      city: 'Singapore',
-      address: '1 Raffles Quay, #20-01, Singapore 048583',
-      phone: '+65 6123 4567',
-      email: 'singapore@yieldcoresystems.com',
-      coordinates: { lat: 1.2825, lng: 103.8501 }
+      icon: <FiMail className="text-[#1ee8a1] text-xl" />,
+      title: 'Email Addresses',
+      details: [
+        'General: info@dsagency.com',
+        'Support: support@dsagency.com',
+        'Careers: careers@dsagency.com'
+      ]
+    },
+    {
+      icon: <FiClock className="text-[#1ee8a1] text-xl" />,
+      title: 'Working Hours',
+      details: [
+        'Monday - Friday: 9:00 AM - 6:00 PM',
+        'Saturday: 10:00 AM - 4:00 PM',
+        'Sunday: Closed'
+      ]
     }
   ];
-
-  const [activeOffice, setActiveOffice] = useState(offices[0]);
-
-  // FAQ items
-  const faqItems = [
-    {
-      question: "What services does Yieldcore Systems provide?",
-      answer: "Yieldcore Systems offers a comprehensive range of data science and AI services including data strategy consulting, machine learning model development, business intelligence dashboards, big data solutions, and AI automation. We work across industries to help businesses leverage their data assets for growth and efficiency."
+  
+  // Form input animation variants
+  const inputVariants = {
+    focus: { 
+      scale: 1.02,
+      boxShadow: '0 0 0 2px rgba(30, 232, 161, 0.3)',
+      transition: { duration: 0.3 }
     },
-    {
-      question: "How long does a typical project take?",
-      answer: "Project timelines vary based on scope and complexity. A data strategy engagement might take 4-6 weeks, while implementation of ML models or BI dashboards typically ranges from 2-6 months depending on requirements and data readiness. We provide detailed timelines during our consultation phase."
-    },
-    {
-      question: "Do you work with companies of all sizes?",
-      answer: "Yes, we work with organizations ranging from mid-sized businesses to large enterprises. Our solutions are scalable and can be tailored to meet the specific needs and budget constraints of different sized companies."
-    },
-    {
-      question: "What industries do you specialize in?",
-      answer: "We have expertise across multiple industries including financial services, healthcare, retail, manufacturing, telecommunications, and technology. Our team includes domain experts who understand the unique challenges and opportunities in these sectors."
-    },
-    {
-      question: "What's your approach to data security and privacy?",
-      answer: "Data security and privacy are paramount in all our engagements. We adhere to industry best practices and compliance requirements (GDPR, CCPA, HIPAA, etc.) and implement robust security measures throughout our development process. We're happy to discuss specific security needs during consultation."
+    blur: { 
+      scale: 1,
+      boxShadow: '0 0 0 0px rgba(30, 232, 161, 0)',
+      transition: { duration: 0.3 }
     }
-  ];
+  };
 
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-primary-900 to-primary-700 text-white">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="mb-6 font-bold text-white">Contact Us</h1>
-            <p className="text-xl text-primary-100">
-              Ready to transform your business with data science? Get in touch with our team today.
-            </p>
-          </div>
-          <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?auto=format&fit=crop&w=1500&q=80" className="absolute inset-0 w-full h-full object-cover opacity-20 z-0" alt="Contact background" />
-        </div>
-      </section>
-
-      {/* Contact Information Section */}
-      <section className="py-16 bg-white">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              className="text-center p-8 bg-gray-50 rounded-lg"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="inline-block text-primary-600 p-3 bg-primary-50 rounded-full mb-4">
-                <IoMail size={28} />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Email Us</h3>
-              <p className="text-secondary-600 mb-4">Our team will respond within 24 hours</p>
-              <a href="mailto:info@yieldcoresystems.com" className="text-primary-600 font-medium hover:text-primary-700">
-                info@yieldcoresystems.com
-              </a>
-            </motion.div>
-
-            <motion.div
-              className="text-center p-8 bg-gray-50 rounded-lg"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <div className="inline-block text-primary-600 p-3 bg-primary-50 rounded-full mb-4">
-                <IoLocationSharp size={28} />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Visit Us</h3>
-              <p className="text-secondary-600 mb-4">Global headquarters</p>
-              <address className="not-italic text-primary-600">
-                525 Market St, Suite 1000<br />
-                San Francisco, CA 94105
-              </address>
-            </motion.div>
-
-            <motion.div
-              className="text-center p-8 bg-gray-50 rounded-lg"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <div className="inline-block text-primary-600 p-3 bg-primary-50 rounded-full mb-4">
-                <IoCall size={28} />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Call Us</h3>
-              <p className="text-secondary-600 mb-4">Monday-Friday, 9am-6pm PST</p>
-              <a href="tel:+14155551234" className="text-primary-600 font-medium hover:text-primary-700">
-                +1 (415) 555-1234
-              </a>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form & Map Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-3xl font-bold mb-6">Get in Touch</h2>
-              <p className="text-lg text-secondary-600 mb-8">
-                Fill out the form below, and one of our data science experts will reach out to discuss how we can help solve your business challenges.
-              </p>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-secondary-700 mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      value={formState.name}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-secondary-700 mb-1">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      value={formState.email}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-secondary-700 mb-1">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      value={formState.phone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="company" className="block text-sm font-medium text-secondary-700 mb-1">
-                      Company
-                    </label>
-                    <input
-                      type="text"
-                      id="company"
-                      value={formState.company}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-secondary-700 mb-1">
-                    Subject *
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    value={formState.subject}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-secondary-700 mb-1">
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={6}
-                    value={formState.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                    required
-                  ></textarea>
-                </div>
-
-                <div>
-                  <button
-                    type="submit"
-                    className="w-full md:w-auto bg-primary-600 text-white font-medium py-3 px-8 rounded-md hover:bg-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
-                  >
-                    Send Message
-                  </button>
-
-                  {formStatus.submitted && formStatus.success && (
-                    <span className="ml-4 text-green-600">
-                      Thank you! Your message has been sent successfully.
-                    </span>
-                  )}
-                </div>
-              </form>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="h-full"
-            >
-              <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
-                <div className="h-[400px] w-full relative">
-                  <iframe
-                    src={`https://maps.google.com/maps?q=${activeOffice.coordinates.lat},${activeOffice.coordinates.lng}&z=15&output=embed`}
-                    className="w-full h-full"
-                    title={`${activeOffice.city} office location`}
-                    loading="lazy"
-                  ></iframe>
-                </div>
-              </div>
-
-              <h3 className="text-xl font-bold mb-6">Our Offices</h3>
-
-              <div className="flex flex-wrap gap-4">
-                {offices.map((office) => (
-                  <motion.div
-                    key={office.id}
-                    className={`p-4 rounded-lg cursor-pointer transition-all ${activeOffice.id === office.id ? 'bg-primary-50 shadow-md border-l-4 border-primary-600' : 'bg-white shadow-sm hover:shadow-md'}`}
-                    onClick={() => setActiveOffice(office)}
-                    whileHover={{ y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <h4 className="font-semibold mb-2">{office.city}</h4>
-                    <address className="not-italic text-sm text-secondary-600 mb-2">
-                      {office.address}
-                    </address>
-                    <div className="flex text-sm text-primary-600">
-                      <span className="flex items-center mr-4">
-                        <IoCall className="mr-1" /> {office.phone}
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 bg-white">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <h2 className="section-title">Frequently Asked Questions</h2>
-              <p className="section-subtitle">Find answers to common questions about our services and how we work.</p>
-            </motion.div>
-
-            <div className="space-y-6">
-              {faqItems.map((item, index) => (
-                <motion.div
-                  key={index}
-                  className="card py-6 px-8"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+      <AnimatedSection 
+        id="contact-hero"
+        className="pt-32 pb-20 bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white"
+        enableParticles
+        enableGrid
+        enableBlobs
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="max-w-3xl mx-auto text-center">
+              <AnimatedBadge 
+                text="Get In Touch" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedGradientText
+                text="Contact Us"
+                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
+                variants={itemVariants}
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="text-xl text-gray-300 mb-8"
+                ref={el => parallaxRefs.current[0] = el}
+                data-speed="0.03"
+              >
+                Have questions about our services? Looking to partner with us? Our team is ready to assist you with any inquiries or requests.
+              </AnimatedItem>
+              
+              <AnimatedItem variants={itemVariants} className="flex justify-center gap-6 flex-wrap">
+                <a 
+                  href="tel:+15551234567" 
+                  className="flex items-center gap-2 text-white hover:text-[#1ee8a1] transition-colors"
                 >
-                  <h3 className="text-lg font-semibold mb-3 text-primary-800">{item.question}</h3>
-                  <p className="text-secondary-600">{item.answer}</p>
-                </motion.div>
-              ))}
+                  <FiPhone />
+                  <span>+1 (555) 123-4567</span>
+                </a>
+                
+                <a 
+                  href="mailto:info@dsagency.com" 
+                  className="flex items-center gap-2 text-white hover:text-[#1ee8a1] transition-colors"
+                >
+                  <FiMail />
+                  <span>info@dsagency.com</span>
+                </a>
+              </AnimatedItem>
             </div>
           </div>
-        </div>
-      </section>
+        )}
+      </AnimatedSection>
+
+      {/* Contact Form & Info Section */}
+      <AnimatedSection 
+        id="contact-form"
+        className="py-20 bg-white relative"
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+              {/* Contact Info */}
+              <div className="lg:col-span-1 order-2 lg:order-1">
+                <AnimatedItem variants={itemVariants} className="mb-8">
+                  <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
+                  <p className="text-gray-600">
+                    Reach out to us through any of the following channels or use our contact form to send us a message.
+                  </p>
+                </AnimatedItem>
+                
+                {/* Contact Info Cards */}
+                <div className="space-y-6">
+                  {contactInfo.map((item, index) => (
+                    <AnimatedItem 
+                      key={index}
+                      variants={itemVariants}
+                      className="bg-gray-50 p-6 rounded-lg border border-gray-100 hover:border-[#1ee8a1] transition-all group"
+                      whileHover={{ 
+                        y: -5,
+                        boxShadow: "0 15px 30px rgba(0,0,0,0.1)",
+                      }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-full bg-[#1ee8a1] bg-opacity-10 flex items-center justify-center group-hover:bg-opacity-20 transition-all">
+                          {item.icon}
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-bold mb-2 group-hover:text-[#1ee8a1] transition-colors">
+                            {item.title}
+                          </h3>
+                          <ul className="space-y-1">
+                            {item.details.map((detail, i) => (
+                              <li key={i} className="text-gray-600">{detail}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </AnimatedItem>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Form */}
+              <div className="lg:col-span-2 order-1 lg:order-2">
+                <AnimatedItem 
+                  variants={itemVariants}
+                  className="bg-white p-8 rounded-xl shadow-xl border border-gray-100 relative overflow-hidden"
+                >
+                  {/* Background effects */}
+                  <div ref={particlesRef} className="absolute inset-0 particles-container"></div>
+                  <div className="absolute inset-0 bg-white opacity-95"></div>
+                  
+                  {/* Form content */}
+                  <div className="relative z-10">
+                    <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
+                    
+                    {formState.submitted ? (
+                      <motion.div 
+                        className="bg-green-50 border border-green-200 text-green-700 rounded-lg p-6 text-center"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <FiCheckCircle className="mx-auto text-green-500 text-4xl mb-4" />
+                        <h3 className="text-xl font-bold mb-2">Message Sent!</h3>
+                        <p>Thank you for contacting us. We'll get back to you shortly.</p>
+                      </motion.div>
+                    ) : (
+                      <form ref={formRef} onSubmit={handleSubmit}>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                          <div>
+                            <label className="block mb-2 text-sm font-medium text-gray-700">Your Name</label>
+                            <motion.div 
+                              className="relative"
+                              initial="blur"
+                              whileFocus="focus"
+                              animate={formState.name ? "focus" : "blur"}
+                            >
+                              <motion.span 
+                                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                variants={{
+                                  focus: { opacity: 1 },
+                                  blur: { opacity: formState.name ? 1 : 0 }
+                                }}
+                              >
+                                <FiUser />
+                              </motion.span>
+                              <motion.input
+                                type="text"
+                                name="name"
+                                value={formState.name}
+                                onChange={handleInputChange}
+                                required
+                                className={`w-full px-${formState.name ? '10' : '4'} py-3 border border-gray-200 rounded-lg focus:border-[#1ee8a1] focus:outline-none transition-all`}
+                                placeholder="John Doe"
+                                variants={inputVariants}
+                              />
+                            </motion.div>
+                          </div>
+                          
+                          <div>
+                            <label className="block mb-2 text-sm font-medium text-gray-700">Your Email</label>
+                            <motion.input
+                              type="email"
+                              name="email"
+                              value={formState.email}
+                              onChange={handleInputChange}
+                              required
+                              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:border-[#1ee8a1] focus:outline-none"
+                              placeholder="john@example.com"
+                              variants={inputVariants}
+                              whileFocus="focus"
+                              initial="blur"
+                              animate={formState.email ? "focus" : "blur"}
+                            />
+                          </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                          <div>
+                            <label className="block mb-2 text-sm font-medium text-gray-700">Phone Number (Optional)</label>
+                            <motion.input
+                              type="tel"
+                              name="phone"
+                              value={formState.phone}
+                              onChange={handleInputChange}
+                              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:border-[#1ee8a1] focus:outline-none"
+                              placeholder="+1 (123) 456-7890"
+                              variants={inputVariants}
+                              whileFocus="focus"
+                              initial="blur"
+                              animate={formState.phone ? "focus" : "blur"}
+                            />
+                          </div>
+                          
+                          <div>
+                            <label className="block mb-2 text-sm font-medium text-gray-700">Subject</label>
+                            <motion.input
+                              type="text"
+                              name="subject"
+                              value={formState.subject}
+                              onChange={handleInputChange}
+                              required
+                              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:border-[#1ee8a1] focus:outline-none"
+                              placeholder="How can we help you?"
+                              variants={inputVariants}
+                              whileFocus="focus"
+                              initial="blur"
+                              animate={formState.subject ? "focus" : "blur"}
+                            />
+                          </div>
+                        </div>
+                        
+                        <div className="mb-6">
+                          <label className="block mb-2 text-sm font-medium text-gray-700">Your Message</label>
+                          <motion.div 
+                            className="relative"
+                            initial="blur"
+                            whileFocus="focus"
+                            animate={formState.message ? "focus" : "blur"}
+                          >
+                            <motion.span 
+                              className="absolute left-4 top-4 text-gray-400"
+                              variants={{
+                                focus: { opacity: 1 },
+                                blur: { opacity: formState.message ? 1 : 0 }
+                              }}
+                            >
+                              <FiMessageSquare />
+                            </motion.span>
+                            <motion.textarea
+                              name="message"
+                              value={formState.message}
+                              onChange={handleInputChange}
+                              required
+                              rows={5}
+                              className={`w-full px-${formState.message ? '10' : '4'} py-3 border border-gray-200 rounded-lg focus:border-[#1ee8a1] focus:outline-none resize-none transition-all`}
+                              placeholder="Please describe how we can assist you..."
+                              variants={inputVariants}
+                            />
+                          </motion.div>
+                        </div>
+                        
+                        <AnimatedButton 
+                          id="contact-submit" 
+                          magnetic
+                          spotlight
+                        >
+                          <button
+                            type="submit"
+                            className={`w-full px-6 py-3 text-white font-medium rounded-lg transition-all ${
+                              formState.loading 
+                                ? 'bg-gray-400 cursor-not-allowed' 
+                                : 'bg-[#1ee8a1] hover:bg-opacity-90'
+                            } btn-3d`}
+                            disabled={formState.loading}
+                          >
+                            {formState.loading ? (
+                              <span className="flex items-center justify-center gap-2">
+                                <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Sending...
+                              </span>
+                            ) : (
+                              'Send Message'
+                            )}
+                          </button>
+                        </AnimatedButton>
+                      </form>
+                    )}
+                  </div>
+                </AnimatedItem>
+              </div>
+            </div>
+          </div>
+        )}
+      </AnimatedSection>
+
+      {/* Map Section */}
+      <AnimatedSection 
+        id="map-section"
+        className="py-20 bg-gray-50"
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="text-center mb-12">
+              <AnimatedBadge 
+                text="Our Location" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedHeading
+                text="Visit Our Office"
+                variants={itemVariants}
+                className="text-center"
+              />
+            </div>
+            
+            <AnimatedItem 
+              variants={itemVariants}
+              className="relative rounded-xl overflow-hidden shadow-xl border border-gray-200 h-[400px]"
+            >
+              {/* Replace with your actual map embed */}
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50470.09396252854!2d-122.43310998235582!3d37.77493664397641!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858081680d494d%3A0x5cfc0b2682d70607!2sDowntown%20San%20Francisco%2C%20San%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1688130602033!5m2!1sen!2sus"
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen=""
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                title="DS Agency Office Location"
+              ></iframe>
+              
+              {/* Office card overlay */}
+              <motion.div 
+                className="absolute top-6 right-6 bg-white p-6 rounded-lg shadow-lg max-w-sm pointer-events-auto"
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+                whileHover={{ y: -5, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
+              >
+                <h3 className="text-lg font-bold flex items-center gap-2 mb-2">
+                  <FiMapPin className="text-[#1ee8a1]" />
+                  DS Agency Headquarters
+                </h3>
+                <p className="text-gray-600">
+                  123 Data Science Avenue<br />
+                  Tech District, San Francisco, CA 94105<br />
+                  United States
+                </p>
+                <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                  <span className="text-sm text-gray-500">Need directions?</span>
+                  <a 
+                    href="https://maps.google.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-[#1ee8a1] font-medium hover:underline"
+                  >
+                    Get Directions
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatedItem>
+          </div>
+        )}
+      </AnimatedSection>
+
+      {/* CTA Section */}
+      <AnimatedSection 
+        id="contact-cta"
+        className="py-20 bg-gradient-to-br from-gray-900 to-black text-white"
+        enableParticles
+        particleOptions={{ count: 15 }}
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="max-w-3xl mx-auto text-center">
+              <AnimatedGradientText
+                text="Ready to Start Your Data Journey?"
+                className="text-3xl md:text-4xl font-bold mb-6"
+                variants={itemVariants}
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="text-lg text-gray-300 mb-8"
+              >
+                Our team is excited to collaborate with you on your next data science project. Let's transform your data into actionable insights together.
+              </AnimatedItem>
+              
+              <AnimatedItem variants={itemVariants} className="flex flex-wrap justify-center gap-4">
+                <AnimatedButton 
+                  id="contact-schedule" 
+                  magnetic 
+                  animateArrow
+                >
+                  <a 
+                    href="#contact-form" 
+                    className="inline-flex items-center px-6 py-3 bg-[#1ee8a1] text-black rounded-lg font-medium hover:bg-opacity-90 btn-3d"
+                  >
+                    Contact Us Now
+                  </a>
+                </AnimatedButton>
+                
+                <AnimatedButton id="contact-phone">
+                  <a 
+                    href="tel:+15551234567" 
+                    className="inline-flex items-center px-6 py-3 border border-white text-white rounded-lg font-medium hover:bg-white hover:bg-opacity-10"
+                  >
+                    <FiPhone className="mr-2" /> Call Us
+                  </a>
+                </AnimatedButton>
+              </AnimatedItem>
+            </div>
+          </div>
+        )}
+      </AnimatedSection>
     </>
   );
 };

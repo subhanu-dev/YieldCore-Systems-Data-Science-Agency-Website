@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const Loader = () => {
   return (
-    <div className="fixed inset-0 bg-primary z-50 flex flex-col items-center justify-center">
+    <div className="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center">
       {/* Background elements */}
       <motion.div
         className="absolute w-64 h-64 rounded-full bg-accent opacity-5 blur-3xl"
@@ -80,7 +80,7 @@ const Loader = () => {
           />
           
           {/* Inner circle with bg */}
-          <div className="absolute w-36 h-36 rounded-full bg-primary flex items-center justify-center">
+          <div className="absolute w-36 h-36 rounded-full bg-black flex items-center justify-center">
             {/* Logo */}
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}

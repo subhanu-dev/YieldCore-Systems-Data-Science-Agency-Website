@@ -1,322 +1,564 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { FiArrowRight, FiBarChart2, FiCpu, FiDatabase, FiPieChart, FiTrendingUp } from 'react-icons/fi';
+import React, { useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { 
+  FiDatabase, FiBriefcase, FiTrendingUp, FiLayers, 
+  FiCpu, FiBarChart2, FiActivity, FiPieChart, 
+  FiServer, FiCode, FiMonitor, FiZap
+} from 'react-icons/fi';
+import AnimatedSection, { 
+  AnimatedBadge, 
+  AnimatedHeading, 
+  AnimatedGradientText,
+  AnimatedCard,
+  AnimatedItem,
+  AnimatedIcon
+} from '../components/AnimatedSection';
+import AnimatedButton from '../components/AnimatedButton';
 import Button from '../components/Button';
+import { useAnimations } from '../context/AnimationsContext';
+import TypedText from '../components/TypedText';
 
 const Services = () => {
-  // Animation references
-  const servicesRef = useRef(null);
-  const isServicesInView = useInView(servicesRef, { once: true, amount: 0.2 });
+  const { registerTypingElement, registerCircleProgress } = useAnimations();
+  const typingTextRef = useRef(null);
+  const serviceProgressRefs = useRef(Array(4).fill(null));
+  const parallaxRefs = useRef([]);
   
-  // Services data
-  const services = [
+  useEffect(() => {
+    // Initialize typing effect for hero section
+    let typingCleanup;
+    if (typingTextRef.current) {
+      typingCleanup = registerTypingElement('services-typing', typingTextRef.current, [
+        'Advanced Analytics', 
+        'Machine Learning',
+        'AI Development',
+        'Data Infrastructure',
+        'Predictive Modeling'
+      ]);
+    }
+    
+    // Initialize circular progress charts
+    serviceProgressRefs.current.forEach((ref, index) => {
+      if (ref) {
+        const values = [92, 87, 95, 89];
+        registerCircleProgress(`service-progress-${index}`, ref, values[index % values.length], {
+          color: '#1ee8a1',
+          bgColor: 'rgba(30, 232, 161, 0.2)'
+        });
+      }
+    });
+    
+    return () => {
+      if (typingCleanup) typingCleanup();
+    };
+  }, [registerTypingElement, registerCircleProgress]);
+
+  // Main services data
+  const mainServices = [
     {
-      id: 'data-strategy',
-      icon: <FiBarChart2 className="w-8 h-8" />,
-      title: "Data Strategy & Consulting",
-      description: "Building comprehensive data roadmaps aligned with your business objectives to maximize the value of your data assets.",
-      features: [
-        "Data maturity assessments",
-        "Data governance frameworks",
-        "Technology stack evaluation",
-        "Data integration strategies",
-        "ROI analysis for data initiatives"
-      ],
-      color: "from-blue-500 to-cyan-400",
-      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80"
+      icon: <FiDatabase />,
+      title: 'Data Analytics',
+      description: 'Transform raw data into actionable insights with our comprehensive analytics solutions.',
+      features: ['Exploratory Data Analysis', 'Business Intelligence', 'Custom Dashboards', 'Trend Analysis']
     },
     {
-      id: 'machine-learning',
-      icon: <FiCpu className="w-8 h-8" />,
-      title: "Machine Learning Model Development",
-      description: "Creating custom AI solutions trained on your specific business data to solve complex problems and automate decision-making.",
-      features: [
-        "Predictive analytics models", 
-        "Natural language processing",
-        "Computer vision solutions", 
-        "Recommendation engines",
-        "Anomaly detection systems"
-      ],
-      color: "from-violet-500 to-purple-500",
-      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
+      icon: <FiCpu />,
+      title: 'Machine Learning',
+      description: 'Leverage ML algorithms to identify patterns, make predictions, and automate decisions.',
+      features: ['Supervised Learning', 'Unsupervised Learning', 'Neural Networks', 'Model Deployment']
     },
     {
-      id: 'business-intelligence',
-      icon: <FiPieChart className="w-8 h-8" />,
-      title: "Business Intelligence Dashboards",
-      description: "Transforming raw data into actionable insights through interactive dashboards and visualizations that drive better decisions.",
-      features: [
-        "Interactive data visualizations",
-        "Real-time KPI tracking",
-        "Custom dashboard development",
-        "Data storytelling",
-        "Executive reporting systems"
-      ],
-      color: "from-amber-500 to-orange-400",
-      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+      icon: <FiServer />,
+      title: 'Data Engineering',
+      description: 'Build robust data pipelines and infrastructure to handle your organization\'s data needs.',
+      features: ['ETL Development', 'Database Design', 'Data Warehousing', 'Big Data Processing']
     },
     {
-      id: 'big-data',
-      icon: <FiDatabase className="w-8 h-8" />,
-      title: "Big Data Solutions",
-      description: "Harnessing the power of large-scale data processing to extract valuable insights from massive and complex datasets.",
-      features: [
-        "Distributed computing architectures",
-        "Data lake implementation",
-        "Stream processing systems",
-        "Scalable ETL pipelines",
-        "Cloud-based data platforms"
-      ],
-      color: "from-emerald-500 to-green-400",
-      image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 'ai-automation',
-      icon: <FiTrendingUp className="w-8 h-8" />,
-      title: "AI Automation Solutions",
-      description: "Leveraging artificial intelligence to automate repetitive tasks, optimize workflows, and increase operational efficiency.",
-      features: [
-        "Intelligent process automation",
-        "Document processing with AI",
-        "Conversational AI assistants",
-        "Automated decision systems",
-        "Robotic process automation"
-      ],
-      color: "from-rose-500 to-pink-500",
-      image: "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80"
+      icon: <FiBriefcase />,
+      title: 'Data Strategy',
+      description: 'Develop comprehensive data strategies aligned with your business objectives.',
+      features: ['Data Maturity Assessment', 'Roadmap Development', 'Data Governance', 'Policy Creation']
     }
   ];
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-      }
+  // All services data
+  const allServices = [
+    {
+      icon: <FiPieChart />,
+      title: 'Predictive Analytics',
+      description: 'Forecast future trends and behaviors to make proactive business decisions.'
+    },
+    {
+      icon: <FiBarChart2 />,
+      title: 'Business Intelligence',
+      description: 'Transform data into interactive dashboards and reports for better decision making.'
+    },
+    {
+      icon: <FiLayers />,
+      title: 'Data Architecture',
+      description: 'Design scalable data infrastructure that grows with your organization.'
+    },
+    {
+      icon: <FiActivity />,
+      title: 'Real-time Analytics',
+      description: 'Monitor and analyze data streams as events happen for immediate insights.'
+    },
+    {
+      icon: <FiCode />,
+      title: 'MLOps',
+      description: 'Streamline the deployment, monitoring, and management of ML models in production.'
+    },
+    {
+      icon: <FiTrendingUp />,
+      title: 'Performance Optimization',
+      description: 'Enhance operational efficiency through data-powered process improvements.'
+    },
+    {
+      icon: <FiMonitor />,
+      title: 'Computer Vision',
+      description: 'Extract insights from images and videos using advanced CV algorithms.'
+    },
+    {
+      icon: <FiZap />,
+      title: 'NLP Solutions',
+      description: 'Process and analyze natural language data for text analytics and conversational AI.'
     }
-  };
+  ];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-      }
-    }
-  };
-
-  // Define process steps separately to avoid syntax issues in JSX
+  // Process steps
   const processSteps = [
-    { 
-      title: "Discovery & Planning", 
-      description: "We start by understanding your business goals and data environment to define clear objectives and success metrics.",
-      icon: "🔍"
+    {
+      title: 'Discovery',
+      description: 'We analyze your business objectives and existing data landscape.',
+      icon: <FiDatabase size={24} />
     },
-    { 
-      title: "Data Acquisition & Integration", 
-      description: "We collect, clean, and integrate data from various sources to create a unified foundation for analysis.",
-      icon: "📊"
+    {
+      title: 'Solution Design',
+      description: 'Our experts design a tailored approach to meet your specific needs.',
+      icon: <FiLayers size={24} />
     },
-    { 
-      title: "Model Development & Testing", 
-      description: "Our experts develop and rigorously test custom algorithms and models tailored to your specific needs.",
-      icon: "⚙️"
+    {
+      title: 'Implementation',
+      description: 'We build and deploy your solution using agile methodologies.',
+      icon: <FiCode size={24} />
     },
-    { 
-      title: "Deployment & Integration", 
-      description: "We implement solutions into your existing infrastructure with minimal disruption to your operations.",
-      icon: "🚀"
-    },
-    { 
-      title: "Monitoring & Optimization", 
-      description: "We continuously monitor performance and refine models to ensure long-term success and ROI.",
-      icon: "📈"
+    {
+      title: 'Optimization',
+      description: 'Continuous refinement ensures optimal performance and ROI.',
+      icon: <FiTrendingUp size={24} />
     }
   ];
 
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-primary-900 to-primary-700 text-white relative overflow-hidden">
-        {/* Background elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary-600 rounded-full opacity-20 blur-3xl"></div>
-          <div className="absolute -bottom-48 -left-48 w-96 h-96 bg-primary-500 rounded-full opacity-20 blur-3xl"></div>
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://dummyimage.com/1920x600/000000/ffffff&text=+')] opacity-10 mix-blend-overlay"></div>
-          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80" className="absolute inset-0 w-full h-full object-cover opacity-20 z-0" alt="Services background" />
-        </div>
+      <section className="pt-32 pb-20 bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+        {/* Background animations */}
         
         <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <h1 className="mb-6 font-bold text-white leading-tight">Our Services</h1>
-            <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-              Comprehensive data science solutions designed to transform your business with cutting-edge technology and expert insights.
-            </p>
-          </motion.div>
-        </div>
-        
-        {/* Wave decoration */}
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none transform rotate-180">
-          <svg className="relative w-full h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-white"></path>
-          </svg>
-        </div>
-      </section>
-      
-      {/* Services Overview */}
-      <section className="py-20 bg-white" id="services">
-        <div className="container-custom">
-          <motion.div 
-            ref={servicesRef}
-            variants={containerVariants}
-            initial="hidden"
-            animate={isServicesInView ? "visible" : "hidden"}
-            className="space-y-32"
-          >
-            {services.map((service, index) => (
-              <motion.div 
-                key={service.id} 
-                id={service.id} 
-                variants={itemVariants} 
-                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-16 items-center`}
-              >
-                {/* Service image */}
-                <div className="lg:w-1/2 relative">
-                  <div className={`absolute -top-10 -left-10 w-24 h-24 rounded-xl bg-gradient-to-r ${service.color} opacity-20`}></div>
-                  <div className={`absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-r ${service.color} opacity-10`}></div>
-                  <img 
-                    src={service.image} 
-                    alt={service.title} 
-                    className="w-full h-auto rounded-xl shadow-xl relative z-10"
-                  />
-                </div>
-                
-                {/* Service content */}
-                <div className="lg:w-1/2">
-                  <div className={`inline-flex items-center justify-center p-4 rounded-lg bg-gradient-to-r ${service.color} text-white mb-6`}>
-                    {service.icon}
-                  </div>
-                  <h2 className="text-3xl font-bold mb-4">{service.title}</h2>
-                  <p className="text-lg text-secondary-600 mb-6">{service.description}</p>
-                  
-                  <h3 className="text-xl font-semibold mb-3">Key Features</h3>
-                  <ul className="space-y-2 mb-8">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center">
-                        <div className={`h-2 w-2 rounded-full bg-gradient-to-r ${service.color} mr-3`}></div>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Button to={`/contact?service=${service.id}`} variant="outline" className="group">
-                    <span className="flex items-center gap-2">Learn more about this service <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" /></span>
-                  </Button>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-      
-      {/* Process Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="max-w-3xl mx-auto text-center">
+            <motion.span 
+              className="inline-block px-3 py-1 bg-[#1ee8a1] bg-opacity-20 text-[#1ee8a1] rounded-full text-sm font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              OUR SERVICES
+            </motion.span>
+            
+            <motion.h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              Advanced <span className="text-[#1ee8a1]">
+                <TypedText 
+                  phrases={[
+                    'Machine Learning', 
+                    'Big Data Analytics', 
+                    'Business Intelligence', 
+                    'Artificial Intelligence'
+                  ]}
+                  typingSpeed={80}
+                  deletingSpeed={40}
+                  delayAfterType={2000}
+                  delayAfterDelete={500}
+                />
+              </span> Solutions
+            </motion.h1>
+            
+            <motion.p 
+              className="text-xl text-gray-300 mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              We help businesses harness the power of their data through custom solutions
+              designed to drive growth, efficiency, and innovation.
+            </motion.p>
+            
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex flex-col sm:flex-row justify-center gap-4"
             >
-              <h2 className="section-title">Our Data Science Process</h2>
-              <p className="section-subtitle">
-                We follow a systematic approach to solving complex data problems, ensuring reliable 
-                and valuable insights for your business.
-              </p>
-            </motion.div>
-          </div>
-          
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary-100"></div>
-            
-            {/* Timeline items */}
-            {processSteps.map((step, index) => (
-              <motion.div 
-                key={index}
-                className={`flex items-center mb-16 last:mb-0 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+              <AnimatedButton 
+                id="services-consultation" 
+                magnetic 
+                animateArrow 
+                spotlight
               >
-                {/* Step content */}
-                <div className={`md:w-5/12 ${index % 2 === 0 ? 'md:text-right md:pr-16' : 'md:text-left md:pl-16'}`}>
-                  <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
-                  <p className="text-secondary-600">{step.description}</p>
-                </div>
-                
-                {/* Center icon */}
-                <div className="hidden md:flex w-2/12 justify-center">
-                  <div className="bg-primary-600 w-12 h-12 rounded-full flex items-center justify-center text-white text-xl shadow-lg">
-                    <span>{step.icon}</span>
-                  </div>
-                </div>
-                
-                {/* Right space for even items, left space for odd items */}
-                <div className="md:w-5/12"></div>
-              </motion.div>
-            ))}
+                <Button 
+                  to="/contact" 
+                  variant="primary" 
+                  className="bg-[#1ee8a1] text-black hover:bg-opacity-90"
+                >
+                  Request Consultation
+                </Button>
+              </AnimatedButton>
+              
+              <AnimatedButton id="services-process">
+                <Button 
+                  to="#process" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white hover:bg-opacity-10"
+                >
+                  Our Process
+                </Button>
+              </AnimatedButton>
+            </motion.div>
           </div>
         </div>
       </section>
       
-      {/* CTA Section */}
-      <section className="py-20 bg-white">
-        <div className="container-custom">
-          <div className="bg-gradient-to-br from-primary-800 to-primary-900 text-white rounded-2xl p-8 md:p-12 lg:p-16 relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute inset-0 overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full opacity-10 blur-3xl"></div>
-              <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary-600 rounded-full opacity-20 blur-3xl"></div>
+      {/* Main Services Section */}
+      <AnimatedSection 
+        id="main-services"
+        className="py-20 bg-white"
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="text-center mb-16">
+              <AnimatedBadge 
+                text="Core Expertise" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedHeading
+                text="Our Primary Service Offerings"
+                variants={itemVariants}
+                className="text-center"
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="max-w-2xl mx-auto text-lg text-gray-600"
+              >
+                We deliver end-to-end solutions across the entire data science lifecycle, from strategy and infrastructure to algorithm development and deployment.
+              </AnimatedItem>
             </div>
             
-            <div className="relative z-10 max-w-3xl mx-auto text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Ready to Transform Your Data?</h2>
-                <p className="text-lg text-primary-100 mb-10">
-                  Schedule a free consultation with our data science experts to explore how
-                  our services can drive innovation and growth for your business.
-                </p>
-                <Button 
-                  to="/contact" 
-                  variant="primary"
-                  size="lg"
-                  className="bg-white text-primary-700 hover:bg-primary-50"
+            {/* Main services cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+              {mainServices.map((service, index) => (
+                <AnimatedCard
+                  key={index}
+                  variants={itemVariants}
+                  className="p-8 flex flex-col h-full"
+                  transition={{ delay: index * 0.1 }}
                 >
-                  <span className="flex items-center gap-2 text-black">Schedule a Consultation</span>
+                  <div className="flex items-start gap-6">
+                    <AnimatedIcon 
+                      icon={service.icon} 
+                      className="text-[#1ee8a1] flex-shrink-0" 
+                    />
+                    
+                    <div>
+                      <h3 className="text-2xl font-bold mb-3 group-hover:text-[#1ee8a1] transition-colors">
+                        {service.title}
+                      </h3>
+                      
+                      <p className="text-gray-600 mb-6">
+                        {service.description}
+                      </p>
+                      
+                      <ul className="space-y-2 mb-6">
+                        {service.features.map((feature, i) => (
+                          <li key={i} className="flex items-center">
+                            <span className="w-1.5 h-1.5 bg-[#1ee8a1] rounded-full mr-2"></span>
+                            <span className="text-gray-700">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-auto pt-6 border-t border-gray-100">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-medium">Success Rate</span>
+                      <span className="text-sm text-[#1ee8a1] font-medium">{90 + index}%</span>
+                    </div>
+                    <div className="h-2 bg-gray-100 rounded-full mt-2">
+                      <motion.div 
+                        className="h-full bg-[#1ee8a1] rounded-full"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${90 + index}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.5 }}
+                      ></motion.div>
+                    </div>
+                  </div>
+                </AnimatedCard>
+              ))}
+            </div>
+            
+            <div className="text-center">
+              <AnimatedButton 
+                id="services-all"
+                variants={itemVariants}
+              >
+                <Button 
+                  to="#all-services" 
+                  variant="outline" 
+                  className="border-[#1ee8a1] text-[#1ee8a1] hover:bg-[#1ee8a1] hover:bg-opacity-5"
+                >
+                  Explore All Services
                 </Button>
-              </motion.div>
+              </AnimatedButton>
             </div>
           </div>
-        </div>
-      </section>
+        )}
+      </AnimatedSection>
+
+      {/* Process Section */}
+      <AnimatedSection 
+        id="process"
+        className="py-20 bg-gray-50"
+        enableDataFlow
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="text-center mb-16">
+              <AnimatedBadge 
+                text="Our Approach" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedHeading
+                text="Our Proven Delivery Process"
+                variants={itemVariants}
+                className="text-center"
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="max-w-2xl mx-auto text-lg text-gray-600"
+              >
+                We follow a structured yet flexible methodology that ensures successful outcomes for every project we undertake.
+              </AnimatedItem>
+            </div>
+            
+            {/* Process steps timeline */}
+            <div className="max-w-4xl mx-auto">
+              <div className="relative">
+                {/* Connector line */}
+                <motion.div 
+                  className="absolute top-0 left-12 h-full w-1 bg-gradient-to-b from-[#1ee8a1] to-blue-500 md:left-1/2 md:-translate-x-1/2"
+                  initial={{ height: 0 }}
+                  whileInView={{ height: "100%" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.5, ease: "easeOut" }}
+                ></motion.div>
+                
+                {/* Steps */}
+                {processSteps.map((step, index) => (
+                  <div 
+                    key={index}
+                    className={`flex flex-col md:flex-row items-center gap-8 mb-16 last:mb-0 ${
+                      index % 2 !== 0 ? 'md:flex-row-reverse' : ''
+                    }`}
+                  >
+                    {/* Step circle */}
+                    <motion.div 
+                      className="flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-[#1ee8a1] to-[#4dabf7] text-white z-10 flex-shrink-0"
+                      initial={{ opacity: 0, scale: 0.5 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.2 }}
+                      whileHover={{ 
+                        scale: 1.1,
+                        boxShadow: "0 0 20px rgba(30, 232, 161, 0.5)"
+                      }}
+                    >
+                      <div className="text-center">
+                        <div className="text-3xl font-bold">{index + 1}</div>
+                        <div className="text-sm font-medium">{step.title}</div>
+                      </div>
+                    </motion.div>
+                    
+                    {/* Step content */}
+                    <motion.div
+                      className={`flex-1 md:max-w-[calc(50%-3rem)] p-6 bg-white rounded-lg shadow-lg ${
+                        index % 2 === 0 ? 'md:text-right' : ''
+                      }`}
+                      initial={{ opacity: 0, x: index % 2 === 0 ? 50 : -50 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.2 + 0.2 }}
+                      whileHover={{ y: -5, boxShadow: "0 12px 20px rgba(0,0,0,0.1)" }}
+                    >
+                      <div className="flex items-center gap-3 mb-4 justify-start md:justify-start">
+                        <span className={`inline-block ${index % 2 === 0 ? 'md:order-1' : ''}`}>
+                          {step.icon}
+                        </span>
+                        <h3 className="text-xl font-bold">{step.title}</h3>
+                      </div>
+                      <p className="text-gray-600">{step.description}</p>
+                      
+                      {/* Service success rate circular progress */}
+                      <div className="mt-6 flex justify-center">
+                        <svg 
+                          className="w-20 h-20" 
+                          ref={el => serviceProgressRefs.current[index] = el}
+                        ></svg>
+                      </div>
+                    </motion.div>
+                    
+                    <div className="hidden md:block md:w-[calc(50%-3rem)]"></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </AnimatedSection>
+
+      {/* All Services Section */}
+      <AnimatedSection 
+        id="all-services"
+        className="py-20 bg-white"
+        enableBlobs
+        blobColor="rgba(30, 232, 161, 0.5)"
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="text-center mb-16">
+              <AnimatedBadge 
+                text="All Services" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedHeading
+                text="Our Complete Service Catalog"
+                variants={itemVariants}
+                className="text-center"
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="max-w-2xl mx-auto text-lg text-gray-600"
+              >
+                We offer a wide range of specialized data science services to meet diverse business needs.
+              </AnimatedItem>
+            </div>
+            
+            {/* All services grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {allServices.map((service, index) => (
+                <AnimatedCard
+                  key={index}
+                  variants={itemVariants}
+                  transition={{ delay: index * 0.05 }}
+                  whileHover={{
+                    y: -10,
+                    boxShadow: "0 15px 30px rgba(0,0,0,0.1)",
+                    backgroundColor: "rgba(30, 232, 161, 0.03)"
+                  }}
+                >
+                  <AnimatedIcon 
+                    icon={service.icon} 
+                    className="text-[#1ee8a1]"
+                    variants={itemVariants}
+                  />
+                  
+                  <h3 className="text-xl font-bold mb-3 group-hover:text-[#1ee8a1] transition-colors">
+                    {service.title}
+                  </h3>
+                  
+                  <p className="text-gray-600">
+                    {service.description}
+                  </p>
+                  
+                  <div className="mt-6 flex justify-end">
+                    <motion.div
+                      className="w-8 h-8 rounded-full bg-[#1ee8a1] bg-opacity-10 flex items-center justify-center text-[#1ee8a1] cursor-pointer"
+                      whileHover={{ scale: 1.2, backgroundColor: "rgba(30, 232, 161, 0.2)" }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <span className="text-lg font-bold">+</span>
+                    </motion.div>
+                  </div>
+                </AnimatedCard>
+              ))}
+            </div>
+          </div>
+        )}
+      </AnimatedSection>
+
+      {/* CTA Section */}
+      <AnimatedSection 
+        id="services-cta"
+        className="py-20 bg-gradient-to-br from-gray-900 to-black text-white"
+        enableParticles
+        particleOptions={{ count: 15, colorBase: '#1ee8a1' }}
+        enableDataFlow
+      >
+        {(itemVariants) => (
+          <div className="container-custom">
+            <div className="max-w-3xl mx-auto text-center">
+              <AnimatedBadge 
+                text="Get Started" 
+                variants={itemVariants}
+                className="mx-auto"
+              />
+              
+              <AnimatedGradientText
+                text="Ready to Transform Your Data Strategy?"
+                className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
+                variants={itemVariants}
+              />
+              
+              <AnimatedItem 
+                variants={itemVariants}
+                className="text-lg text-gray-300 mb-8"
+              >
+                Schedule a consultation with our data science experts to discuss your unique challenges and how we can help you achieve your business objectives.
+              </AnimatedItem>
+              
+              <AnimatedButton 
+                id="services-cta-button" 
+                magnetic 
+                animateArrow 
+                spotlight
+                variants={itemVariants}
+              >
+                <Button 
+                  to="/contact" 
+                  variant="primary" 
+                  className="bg-gradient-to-r from-[#1ee8a1] to-[#4dabf7] text-white hover:shadow-lg hover:shadow-[#1ee8a1]/20"
+                >
+                  Book a Free Consultation
+                </Button>
+              </AnimatedButton>
+            </div>
+          </div>
+        )}
+      </AnimatedSection>
     </>
   );
 };

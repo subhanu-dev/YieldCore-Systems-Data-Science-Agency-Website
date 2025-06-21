@@ -1,14 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Import base styles and tailwind */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
+/* Import custom animations */
+@import './styles/animations.css';
+
+/* Root variables and base styles */
 :root {
-  --color-primary: #0B0B0B;  /* Jet Black */
-  --color-accent: #34C88B;   /* Turquoise */
-  --color-background: #F8F5F2; /* Bone White */
-  --color-cta: #34C88B;      /* Turquoise */
-  --color-card: #2B2B2B;     /* Dark Graphite */
-  --color-subtext: #A3A3A3;  /* Smokey Silver */
+  --primary-color: #1ee8a1;
+  --primary-gradient: linear-gradient(90deg, #1ee8a1, #4dabf7);
+  --text-color: #333333;
+  --background-color: #ffffff;
+  --dark-bg: #111827;
+}
+
+/* Global styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  overflow-x: hidden;
+}
+
+/* Container styles */
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* CSS Variables for theme colors */
+:root {
+  --color-primary: #1ee8a1;  /* Changed from #B02E0C to #1ee8a1 */
+  --color-secondary: #2D3748;
+}
+
+/* Global Styles */
+html, body {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+}
+
+@layer components {
+  /* Typography */
+  h1 {
+    @apply text-4xl md:text-5xl font-bold;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl font-bold;
+  }
+  
+  h3 {
+    @apply text-2xl font-bold;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-4;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-secondary-600;
+  }
+  
+  /* Container Custom */
+  .container-custom {
+    @apply container mx-auto px-4 md:px-8;
+  }
 }
 
 @layer base {

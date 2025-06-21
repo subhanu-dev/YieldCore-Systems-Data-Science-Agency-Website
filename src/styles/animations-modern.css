@@ -1,0 +1,261 @@
+/* Modern animations for DS-Agency */
+
+/* Text gradient animation */
+.text-gradient {
+  background: linear-gradient(-45deg, #1ee8a1, #4dabf7, #1ee8a1, #6366f1);
+  background-size: 300% 300%;
+  animation: gradient-shift 6s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* Typing cursor animation */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: #1ee8a1;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+  vertical-align: text-top;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 3D floating card effect */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.card-3d-inner {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateZ(0) rotateX(0) rotateY(0);
+}
+
+/* Particle animation */
+.particles-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(30, 232, 161, 0.3);
+  pointer-events: none;
+}
+
+/* Moving gradient */
+.moving-gradient {
+  background: linear-gradient(-45deg, rgba(30, 232, 161, 0.15), rgba(59, 130, 246, 0.15), rgba(30, 232, 161, 0.15));
+  background-size: 200% 200%;
+  animation: gradient-movement 15s ease infinite;
+}
+
+@keyframes gradient-movement {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* Pulse glow */
+.pulse-glow {
+  box-shadow: 0 0 0 0 rgba(30, 232, 161, 1);
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 232, 161, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(30, 232, 161, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 232, 161, 0);
+  }
+}
+
+/* Animated background grid */
+.animated-grid {
+  background-image: 
+    linear-gradient(rgba(30, 232, 161, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 232, 161, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: grid-movement 15s linear infinite;
+}
+
+@keyframes grid-movement {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+/* SVG path animation */
+.svg-path-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-path 3s ease forwards;
+}
+
+@keyframes draw-path {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Reveal text animation */
+.reveal-text {
+  position: relative;
+  display: inline-block;
+}
+
+.reveal-text::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1ee8a1;
+  transform-origin: right;
+  animation: reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes reveal {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Spotlight hover effect */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  transform: skewX(-25deg);
+  animation: spotlight 3s infinite;
+}
+
+@keyframes spotlight {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+/* Floating animation with parallax depth */
+.float-1 {
+  animation: float-with-shadow 4s ease-in-out infinite;
+}
+.float-2 {
+  animation: float-with-shadow 6s ease-in-out infinite;
+}
+.float-3 {
+  animation: float-with-shadow 8s ease-in-out infinite;
+}
+
+@keyframes float-with-shadow {
+  0% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+  }
+  50% {
+    transform: translateY(-20px);
+    filter: drop-shadow(0 25px 15px rgba(0, 0, 0, 0.1));
+  }
+  100% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+  }
+}
+
+/* Magnetic button effect (requires JS) */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Data flow animation for background */
+.data-flow {
+  background-image: linear-gradient(0deg, rgba(30, 232, 161, 0.1) 25%, transparent 25%),
+                    linear-gradient(90deg, transparent 75%, rgba(30, 232, 161, 0.1) 75%);
+  background-size: 20px 20px;
+  animation: data-movement 2s linear infinite;
+}
+
+@keyframes data-movement {
+  0% { background-position: 0 0; }
+  100% { background-position: 20px 20px; }
+}
+
+/* Animated number counter */
+.counter-anim {
+  animation: count-up 2s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3D button effect */
+.btn-3d {
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(0) scale(1);
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn-3d:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Circular progress animation */
+.circular-progress {
+  transform: rotate(-90deg);
+  transition: stroke-dashoffset 0.5s ease;
+}
