@@ -17,7 +17,7 @@ import AnimatedButton from '../components/AnimatedButton';
 import Button from '../components/Button';
 import { useAnimations } from '../context/AnimationsContext';
 import TypedText from '../components/TypedText';
-import TechStack from '../components/TechStack.jsx';
+import TechStack from '../components/TechStack';
 
 const Services = () => {
   const { registerTypingElement, registerCircleProgress } = useAnimations();

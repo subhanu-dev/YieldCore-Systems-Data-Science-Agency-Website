@@ -23,7 +23,7 @@ import TestimonialsCarousel from '../components/TestimonialsCarousel';
 // Import technology and client logos
 import TechLogos from '../components/TechLogos';
 import ClientLogos from '../components/ClientLogos';
-import TechStack from '../components/TechStack.jsx';
+import TechStackGrid from '../components/TechStackGrid';
 
 // Import animation utilities
 import { 
@@ -768,29 +768,20 @@ const Home = () => {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="py-16 bg-gray-50">
+      <ScrollAnimatedSection
+        title="Cutting-Edge Technologies For Modern Solutions"
+        subtitle="Our Tech Stack"
+        description="We leverage the latest technologies and frameworks to create scalable, efficient solutions for our clients."
+        background="bg-gray-50"
+        titleColor="text-gray-900"
+        subtitleColor="text-[#1ee8a1]"
+        descriptionColor="text-gray-600"
+        animationType="fade"
+      >
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="text-gray-600">Built with cutting-edge technology</span>
-              <h3 className="text-2xl font-bold mt-2">Our Tech Stack</h3>
-            </motion.div>
-          </div>
-
-          {/* Scrolling logo marquee (reverse direction) */}
-          <div className="w-full overflow-hidden">
-            <div className="animate-slide inline-flex whitespace-nowrap" style={{ animationDirection: 'reverse' }}>
-              <TechLogos />
-              <TechLogos />
-            </div>
-          </div>
+          <TechStackGrid />
         </div>
-      </section>
+      </ScrollAnimatedSection>
 
       {/* Advanced CTA Section with modern animations */}
       <section 
