@@ -34,7 +34,7 @@ const Header = () => {
     <header 
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-background/95 backdrop-blur-md shadow-lg py-3 border-b-4 border-[#34C88B]' 
+          ? 'bg-black/95 backdrop-blur-md shadow-lg py-3 border-b-4 border-[#34C88B]' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -44,7 +44,7 @@ const Header = () => {
           <Link to="/" className="flex items-center z-10">
             <div className="font-bold text-2xl text-primary flex items-center">
               <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] bg-clip-text text-transparent drop-shadow-sm">Yield</span>
-              <span className={scrolled ? 'text-[#0B0B0B] drop-shadow-sm' : 'text-white drop-shadow-sm'}>core</span>
+              <span className={scrolled ? 'text-[#ffffff] drop-shadow-sm' : 'text-white drop-shadow-sm'}>core</span>
               <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] w-2 h-2 rounded-full ml-1 shadow-glow"></span>
             </div>
           </Link>
