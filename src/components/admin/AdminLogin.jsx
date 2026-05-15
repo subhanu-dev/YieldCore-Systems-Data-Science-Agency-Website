@@ -26,7 +26,7 @@ const AdminLogin = () => {
       <div className="max-w-md w-full bg-white rounded-lg shadow-xl overflow-hidden">
         <div className="bg-primary p-6 text-center">
           <h2 className="text-2xl font-bold text-background">Admin Login</h2>
-          <p className="text-background/70 mt-1">Yieldcore Systems Blog Management</p>
+          <p className="text-background/70 mt-1">Axisdatatech Blog Management</p>
         </div>
         
         <div className="p-6">

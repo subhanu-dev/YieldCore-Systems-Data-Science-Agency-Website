@@ -1,4 +1,4 @@
-# Yieldcore - Data Science Agency Website
+# Axisdatatech - Data Science Agency Website
 
 A modern, responsive website for a data science agency built with React and Tailwind CSS. Designed with a professional, elegant, futuristic corporate aesthetic similar to Sitecore.com, featuring smooth scroll animations, hero banners, clear calls to action, and strong typography.
 
@@ -79,10 +79,10 @@ npm run preview
 ## 🎨 Design System
 
 ### Color Palette
-- **Primary**: Blue (#0057E6) with variations
-- **Secondary**: Dark blue (#0C1C4D)
-- **Accent**: Light blue (#0099FF)
-- **Neutral**: Grays and white for backgrounds
+- **Primary**: Dark (#0B0B0B) with variations
+- **Secondary**: Dark gray (#333333)
+- **Accent**: Teal (#34C88B)
+- **Neutral**: Grays and warm background for backgrounds
 
 ### Typography
 - **Font Family**: Inter (Google Fonts)

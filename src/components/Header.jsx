@@ -44,8 +44,8 @@ const Header = () => {
           {/* Logo with improved visibility - Changed gradient to teal */}
           <Link to="/" className="flex items-center z-10">
             <div className="font-bold text-2xl text-primary flex items-center">
-              <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] bg-clip-text text-transparent drop-shadow-sm">Yield</span>
-              <span className={scrolled ? 'text-[#ffffff] drop-shadow-sm' : 'text-white drop-shadow-sm'}>core</span>
+              <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] bg-clip-text text-transparent drop-shadow-sm">Axis</span>
+              <span className={scrolled ? 'text-[#ffffff] drop-shadow-sm' : 'text-white drop-shadow-sm'}>datatech</span>
               <span className="bg-gradient-to-r from-[#1ee8a1] to-[#1ee8a1] w-2 h-2 rounded-full ml-1 shadow-glow"></span>
             </div>
           </Link>
@@ -149,12 +149,12 @@ const Header = () => {
                 </Link>
                 
                 <a 
-                  href="https://yieldcore.com" 
+                  href="https://axisdatatech.com" 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 text-sm text-subtext flex items-center justify-center hover:text-primary transition-colors"
                 >
-                  Visit Yieldcore Homepage <FiExternalLink className="ml-1" />
+                  Visit Axisdatatech Homepage <FiExternalLink className="ml-1" />
                 </a>
               </div>
             </div>

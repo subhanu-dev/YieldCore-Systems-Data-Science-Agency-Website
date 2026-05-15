@@ -99,7 +99,7 @@ const Careers = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="section-title">Why Join Yieldcore Systems?</h2>
+              <h2 className="section-title">Why Join Axisdatatech?</h2>
               <p className="section-subtitle">
                 Work with a team of industry experts on challenging problems at the cutting edge of AI and data science.
               </p>
@@ -233,13 +233,13 @@ const Careers = () => {
                 <h3 className="text-2xl font-bold mb-4">Send Us Your Resume</h3>
                 <p className="text-secondary-600 mb-6">
                   If you don't see a position that matches your skills but believe you'd be a great fit for our team, 
-                  we encourage you to send your resume and a cover letter explaining why you want to join Yieldcore Systems.
+                  we encourage you to send your resume and a cover letter explaining why you want to join Axisdatatech.
                 </p>
                 <div className="bg-white p-6 rounded-lg border border-gray-200 flex items-center space-x-4">
                   <FiMail className="text-3xl text-[#1ee8a1]" />
                   <div>
                     <p className="font-bold">Send your CV to:</p>
-                    <a href="mailto:careers@yieldcore.com" className="text-[#1ee8a1] hover:underline">careers@yieldcore.com</a>
+                    <a href="mailto:careers@axisdatatech.com" className="text-[#1ee8a1] hover:underline">careers@axisdatatech.com</a>
                   </div>
                 </div>
               </div>

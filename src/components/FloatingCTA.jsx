@@ -49,7 +49,7 @@ const FloatingCTA = () => {
                   </div>
 
                   <p className="text-subtext mb-4">
-                    Let's discuss how Yieldcore Systems can help you transform your business with advanced data science solutions.
+                    Let's discuss how Axisdatatech can help you transform your business with advanced data science solutions.
                   </p>
 
                   <Link

@@ -1,68 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yieldcore Systems - Advanced Data Solutions</title>
-    <meta name="description" content="Yieldcore Systems - Advanced Data Science & AI Solutions for Enterprise" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Add Tailwind CSS from CDN as a fallback -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axisdatatech - Advanced Data Solutions</title>
+  <meta name="description" content="Axisdatatech - Advanced Data Science & AI Solutions for Enterprise" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Add Tailwind CSS from CDN as a fallback -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#0B0B0B',
+              900: '#0B0B0B',
+              800: '#333333',
+              700: '#4d4d4d',
+              600: '#666666',
+              500: '#808080',
+              400: '#999999',
+              300: '#b3b3b3',
+              200: '#cccccc',
+              100: '#e6e6e6',
+              50: '#f2f2f2',
             },
-            colors: {
-              primary: {
-                DEFAULT: '#0B0B0B',
-                900: '#0B0B0B',
-                800: '#333333',
-                700: '#4d4d4d',
-                600: '#666666',
-                500: '#808080',
-                400: '#999999',
-                300: '#b3b3b3',
-                200: '#cccccc',
-                100: '#e6e6e6',
-                50: '#f2f2f2',
-              },
-              accent: {
-                DEFAULT: '#34C88B',
-                900: '#6d1c07',
-                800: '#8c2409',
-                700: '#34C88B',
-                600: '#d93520',
-                500: '#f14d36',
-                400: '#f47361',
-                300: '#f7998c',
-                200: '#fac0b7',
-                100: '#fde6e2',
-                50: '#fef2f0',
-              },
-              background: {
-                DEFAULT: '#F8F5F2',
-              },
-              cta: {
-                DEFAULT: '#FF5722',
-              },
-              card: {
-                DEFAULT: '#2B2B2B',
-              },
-              subtext: {
-                DEFAULT: '#A3A3A3',
-              }
+            accent: {
+              DEFAULT: '#34C88B',
+              900: '#6d1c07',
+              800: '#8c2409',
+              700: '#34C88B',
+              600: '#d93520',
+              500: '#f14d36',
+              400: '#f47361',
+              300: '#f7998c',
+              200: '#fac0b7',
+              100: '#fde6e2',
+              50: '#fef2f0',
             },
-          }
+            background: {
+              DEFAULT: '#F8F5F2',
+            },
+            cta: {
+              DEFAULT: '#FF5722',
+            },
+            card: {
+              DEFAULT: '#2B2B2B',
+            },
+            subtext: {
+              DEFAULT: '#A3A3A3',
+            }
+          },
         }
       }
-    </script>
-  </head>
-  <body class="bg-background">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    }
+  </script>
+</head>
+
+<body class="bg-background">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

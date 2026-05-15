@@ -11,9 +11,8 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center mb-6 group">
               <span className="text-3xl font-bold text-background">
-                Yield<span className="text-cta group-hover:text-accent transition-colors duration-300">core</span>
+                Axis<span className="text-cta group-hover:text-accent transition-colors duration-300">datatech</span>
               </span>
-              <span className="ml-1 text-xs tracking-[0.25em] mt-1 text-background/70">SYSTEMS</span>
             </Link>
             <p className="text-subtext mb-6 max-w-md">
               Empowering businesses with advanced data science and AI solutions that deliver measurable results and drive strategic growth.
@@ -92,8 +91,8 @@ const Footer = () => {
             <h3 className="font-semibold text-lg mb-4 text-background">Contact</h3>
             <ul className="space-y-3 text-subtext">
               <li>
-                <a href="mailto:info@yieldcoresystems.com" className="hover:text-cta transition-colors">
-                  info@yieldcoresystems.com
+                <a href="mailto:info@axisdatatech.com" className="hover:text-cta transition-colors">
+                  info@axisdatatech.com
                 </a>
               </li>
               <li>
@@ -113,7 +112,7 @@ const Footer = () => {
 
         <div className="border-t border-card/30 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-subtext text-sm mb-4 md:mb-0">
-            &copy; {new Date().getFullYear()} Yieldcore Systems. All rights reserved.
+            &copy; {new Date().getFullYear()} Axisdatatech. All rights reserved.
           </p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-subtext hover:text-cta text-sm transition-colors">
